@@ -166,6 +166,21 @@ def run(root):
         require(count == 1, 'Duplicate id #'+key)
     expected = ['paper-'+str(i) for i in range(1,13)]
     require(sorted(page.papers) == sorted(expected), 'Expected 12 article.paper IDs, found '+str(page.papers))
+    import json
+    from html import escape
+    from xml.etree import ElementTree
+    about = json.loads((root/'data/about.json').read_text(encoding="utf-8"))
+    bio = html.partition('<section id="about"')[2].partition('<section id="research"')[0]
+    require(bool(bio) and 'id="about-title"' in bio and 'led seven' in bio, 'About must precede Research')
+    require(len(about['profiles']) == 7, 'Expected seven profile links')
+    guide = (root/'README.md').read_text(encoding='utf-8')
+    for key,label,href in about['profiles']:
+        require(('href="'+escape(href)+'"') in bio, 'Missing profile link '+key)
+        require(('href="'+escape(href)+'"') in guide, 'Missing GitHub profile link '+key)
+        icon = root/'assets/icons'/(key+'.svg')
+        require(ElementTree.parse(icon).getroot().tag.endswith('svg'), 'Invalid icon '+key)
+    require(bio.count('<svg ')==7, 'Missing inline icons')
+    print('About section and seven profile icons verified')
     topics = len(page.topics) or page.counts['focus']
     require(topics == 3, 'Expected 3 topics, found '+str(page.topics))
     for label, count in [('talk',54), ('poster',8)]:

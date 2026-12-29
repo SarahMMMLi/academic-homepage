@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 import json
 from guide import write_guide
+from profile_section import header
 import subprocess
 import sys
 import shutil
@@ -49,7 +50,7 @@ def main():
     papers = json.loads(read('data/papers.json'))
     assert len(set(p['id'] for p in papers)) == len(papers)
     html = read('tools/layout.html')
-    pieces = {'PAPERS': '\n'.join(map(article,papers)), 'TALKS':read('data/talks.html'),
+    pieces = {'PROFILE':header(), 'PAPERS': '\n'.join(map(article,papers)), 'TALKS':read('data/talks.html'),
               'POSTERS':read('data/posters.html'), 'STYLES':read('tools/illustrations.css')}
     for name,value in pieces.items():
         key = '@@'+name+'@@'

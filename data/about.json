@@ -1,0 +1,44 @@
+{
+  "profiles": [
+    [
+      "linkedin",
+      "LinkedIn",
+      "https://www.linkedin.com/in/sarah-li/"
+    ],
+    [
+      "email",
+      "sarah.li@uva.nl",
+      "mailto:sarah.li@uva.nl"
+    ],
+    [
+      "googlescholar",
+      "Google Scholar",
+      "https://scholar.google.com/citations?user=PvIx1RcAAAAJ&hl=en"
+    ],
+    [
+      "x",
+      "X",
+      "https://x.com/SarahMMMLi"
+    ],
+    [
+      "youtube",
+      "YouTube",
+      "https://www.youtube.com/@sarah-meng-li"
+    ],
+    [
+      "github",
+      "GitHub",
+      "https://github.com/SarahMMMLi"
+    ],
+    [
+      "website",
+      "Personal website",
+      "https://sarahmengli.com/"
+    ]
+  ],
+  "paragraphs": [
+    "I work on **fault-tolerant quantum compilation**. How can we simplify a quantum circuit without changing what it does? How can we keep a single fault from spreading? I use algebra and ZX diagrams to study both questions.",
+    "I’ve co-authored [12 papers](#papers). I **led seven of these projects** and was a primary contributor to three others. My collaborators and I found [complete rewrite rules for Clifford circuits](#paper-2) in every odd prime dimension. I set the research direction for [EquaCert](#paper-1), which checks proofs about circuit identities. For fault-tolerant state preparation, I led the implementation of [SpiderCat](#paper-9) and co-developed the theory behind [SpiderCSS](#paper-8).",
+    "I created and curate the [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/), an interactive guide to circuit synthesis, rewrite rules and open problems."
+  ]
+}

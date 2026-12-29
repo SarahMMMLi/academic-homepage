@@ -1,14 +1,14 @@
 """Generate the private GitHub front page from the same material as the site."""
 from pathlib import Path
 import json
+from profile_section import guide_profile
 ROOT=Path(__file__).resolve().parents[1]
 def write_guide():
     papers=json.loads((ROOT/'data/papers.json').read_text(encoding="utf-8"))
     sections={'circuits':'Quantum circuits','qec':'Quantum error correction','ftqc':'Fault-tolerant quantum computing'}
-    out=['# Sarah Meng Li','University of Amsterdam & QuSoft',
-         'How do we turn a quantum operation into a circuit we can build, check and trust when gates can fail?',
+    out=['# Sarah Meng Li', *guide_profile(),
          '[![A mouse and a cat cross a river, protect a star and inspect a fault in a strand of yarn.](assets/cover.webp)](illustrated/Research-in-Pictures.pdf)',
-         '[All illustrated papers](illustrated/Research-in-Pictures.pdf) · [CV](assets/Sarah-Meng-Li-CV.pdf) · [Personal website](https://sarahmengli.com/) · [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/)',
+         '[All illustrated papers](illustrated/Research-in-Pictures.pdf) · [CV](assets/Sarah-Meng-Li-CV.pdf)',
          ' · '.join(f'[{title}](#{title.lower().replace(" ","-")})' for title in sections.values())]
     for topic,title in sections.items():
         out.append('## '+title)

@@ -1,12 +1,22 @@
 # Sarah Meng Li
 
-University of Amsterdam & QuSoft
+PhD student in Computer Science · University of Amsterdam, QuSoft & CWI
 
-How do we turn a quantum operation into a circuit we can build, check and trust when gates can fail?
+<a href="https://www.linkedin.com/in/sarah-li/" title="LinkedIn"><img width="34" height="34" src="assets/icons/linkedin.svg" alt="LinkedIn"></a> &nbsp; <a href="mailto:sarah.li@uva.nl" title="sarah.li@uva.nl"><img width="34" height="34" src="assets/icons/email.svg" alt="sarah.li@uva.nl"></a> &nbsp; <a href="https://scholar.google.com/citations?user=PvIx1RcAAAAJ&amp;hl=en" title="Google Scholar"><img width="34" height="34" src="assets/icons/googlescholar.svg" alt="Google Scholar"></a> &nbsp; <a href="https://x.com/SarahMMMLi" title="X"><img width="34" height="34" src="assets/icons/x.svg" alt="X"></a> &nbsp; <a href="https://www.youtube.com/@sarah-meng-li" title="YouTube"><img width="34" height="34" src="assets/icons/youtube.svg" alt="YouTube"></a> &nbsp; <a href="https://github.com/SarahMMMLi" title="GitHub"><img width="34" height="34" src="assets/icons/github.svg" alt="GitHub"></a> &nbsp; <a href="https://sarahmengli.com/" title="Personal website"><img width="34" height="34" src="assets/icons/website.svg" alt="Personal website"></a>
+
+## About
+
+I work on **fault-tolerant quantum compilation**. How can we simplify a quantum circuit without changing what it does? How can we keep a single fault from spreading? I use algebra and ZX diagrams to study both questions.
+
+I’ve co-authored [12 papers](illustrated/Research-in-Pictures.pdf). I **led seven of these projects** and was a primary contributor to three others. My collaborators and I found [complete rewrite rules for Clifford circuits](illustrated/02.pdf) in every odd prime dimension. I set the research direction for [EquaCert](illustrated/01.pdf), which checks proofs about circuit identities. For fault-tolerant state preparation, I led the implementation of [SpiderCat](illustrated/09.pdf) and co-developed the theory behind [SpiderCSS](illustrated/08.pdf).
+
+I created and curate the [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/), an interactive guide to circuit synthesis, rewrite rules and open problems.
+
+## Research
 
 [![A mouse and a cat cross a river, protect a star and inspect a fault in a strand of yarn.](assets/cover.webp)](illustrated/Research-in-Pictures.pdf)
 
-[All illustrated papers](illustrated/Research-in-Pictures.pdf) · [CV](assets/Sarah-Meng-Li-CV.pdf) · [Personal website](https://sarahmengli.com/) · [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/)
+[All illustrated papers](illustrated/Research-in-Pictures.pdf) · [CV](assets/Sarah-Meng-Li-CV.pdf)
 
 [Quantum circuits](#quantum-circuits) · [Quantum error correction](#quantum-error-correction) · [Fault-tolerant quantum computing](#fault-tolerant-quantum-computing)
 
