@@ -28,11 +28,14 @@ strong,b{font-weight:600;color:var(--ink)}
 html{scroll-padding-top:72px}
 body{overflow-wrap:anywhere}
 nav,.sections,.links,.links a,.filter,.footer,.resources{display:flex;align-items:center}
-nav{position:sticky;top:0;z-index:5;min-height:68px;justify-content:space-between;border-bottom:1px solid var(--rule);background:var(--paper);gap:.5rem}
+nav{position:sticky;top:0;z-index:5;min-height:68px;justify-content:space-between;border-bottom:1px solid var(--rule);background:var(--paper);gap:0 .5rem;flex-wrap:wrap}
 .sections{gap:clamp(1.05rem,3vw,2.4rem)}
 nav a{font-size:1.04rem;display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:550;text-decoration:none}
 nav a[aria-current]{color:var(--berry);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.42rem}
-nav .cv{color:var(--blue);gap:.4rem}
+nav .cv,nav .personal{color:var(--blue)}
+nav .cv{gap:.4rem}
+.personal{white-space:nowrap}
+nav .personal{gap:.22em}
 .cv span{font-size:.76rem;letter-spacing:.04em}
 .profile{display:flex;gap:clamp(1.4rem,3.8vw,3rem);align-items:center;padding:1.65rem 0 1.6rem}
 .portrait{flex:0 0 clamp(104px,11vw,126px);aspect-ratio:1/1;border-radius:50%;overflow:hidden}
@@ -244,8 +247,13 @@ nav .cv{color:var(--blue);gap:.4rem}
  nav .sections{gap:clamp(.65rem,3.8vw,1.3rem)}
  nav a{font-size:clamp(.89rem,3.7vw,1rem)}
 }
+@media(max-width:480px){
+ nav .sections{gap:2.4vw}
+ nav .cv span{display:none}
+}
 @media(max-width:370px){
- nav .sections{gap:.58rem}
+ nav{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}
+ nav .sections{display:contents}
  nav a{font-size:.875rem}
  .profile .contacts{margin:.44rem 0 0}
  .focus-line{gap:.3rem}
@@ -260,7 +268,10 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="wrap">
 <nav aria-label="Main">
 <div class="sections"><a data-page="about" href="#about">About</a><a data-page="research" href="#research">Research</a><a data-page="papers" href="#papers">Papers</a><a data-page="talks" href="#talks">Talks</a></div>
+<div class="sections">
 <a class="cv" href="assets/Sarah-Meng-Li-CV.pdf" download="Sarah-Meng-Li-CV.pdf" aria-label="Download Sarah Meng Li’s CV as a PDF">CV <span>PDF</span></a>
+<a class="personal" href="https://sarahmengli.com/" target="_blank" rel="noopener noreferrer">Personal <span aria-hidden="true">↗</span></a>
+</div>
 </nav>
 <main>
 <section id="home" class="page">
@@ -285,6 +296,7 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <p class="lead">I work on <strong>fault-tolerant quantum compilation</strong>. How can we simplify a quantum circuit without changing what it does? How can we keep a single fault from spreading? I use algebra and ZX diagrams to study both questions.</p>
 <p>I’ve co-authored <a href="#papers">12 papers</a>. I <strong>led seven of these projects</strong> and was a primary contributor to three others. My collaborators and I found <a href="#paper-2">complete rewrite rules for Clifford circuits</a> in every odd prime dimension. I set the research direction for <a href="#paper-1">EquaCert</a>, which checks proofs about circuit identities. For fault-tolerant state preparation, I led the implementation of <a href="#paper-9">SpiderCat</a> and co-developed the theory behind <a href="#paper-8">SpiderCSS</a>.</p>
 <p class="zoo"><span class="gold-star" aria-hidden="true">★</span>I created and curate the <a href="https://qc-outreach.github.io/quantum-circuit-zoo/">Quantum Circuit Zoo</a>, an interactive guide to circuit synthesis, rewrite rules and open problems.</p>
+<p>Beyond research, I enjoy photography, travelling, and cooking. You can find more on my <a class="personal" href="https://sarahmengli.com/" target="_blank" rel="noopener noreferrer">personal website <span aria-hidden="true">↗</span></a>.</p>
 </div></div></section>
 <section id="research" aria-labelledby="focus">
 <div class="focus-line"><h2 class="focus-title" id="focus">Research focus</h2><a href="#papers">All illustrated papers&nbsp; →</a></div>
