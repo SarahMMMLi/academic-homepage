@@ -2,7 +2,6 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
 <title>Sarah Meng Li · Research</title>
@@ -28,11 +27,14 @@ strong,b{font-weight:600;color:var(--ink)}
 html{scroll-padding-top:72px}
 body{overflow-wrap:anywhere}
 nav,.sections,.links,.links a,.filter,.footer,.resources{display:flex;align-items:center}
-nav{position:sticky;top:0;z-index:5;min-height:68px;justify-content:space-between;border-bottom:1px solid var(--rule);background:var(--paper);gap:.5rem}
+nav{position:sticky;top:0;z-index:5;min-height:68px;justify-content:space-between;border-bottom:1px solid var(--rule);background:var(--paper);gap:0 .5rem;flex-wrap:wrap}
 .sections{gap:clamp(1.05rem,3vw,2.4rem)}
 nav a{font-size:1.04rem;display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:550;text-decoration:none}
 nav a[aria-current]{color:var(--berry);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.42rem}
-nav .cv{color:var(--blue);gap:.4rem}
+nav .cv,nav .personal{color:var(--blue)}
+nav .cv{gap:.4rem}
+.personal{white-space:nowrap}
+nav .personal{gap:.22em}
 .cv span{font-size:.76rem;letter-spacing:.04em}
 .profile{display:flex;gap:clamp(1.4rem,3.8vw,3rem);align-items:center;padding:1.65rem 0 1.6rem}
 .portrait{flex:0 0 clamp(104px,11vw,126px);aspect-ratio:1/1;border-radius:50%;overflow:hidden}
@@ -154,7 +156,10 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="wrap">
 <nav aria-label="Main">
 <div class="sections"><a data-page="about" href="#about">About</a><a data-page="research" href="#research">Research</a><a data-page="papers" href="#papers">Papers</a><a data-page="talks" href="#talks">Talks</a></div>
+<div class="sections">
 <a class="cv" href="assets/Sarah-Meng-Li-CV.pdf" download="Sarah-Meng-Li-CV.pdf" aria-label="Download Sarah Meng Li’s CV as a PDF">CV <span>PDF</span></a>
+<a class="personal" href="https://sarahmengli.com/" target="_blank" rel="noopener noreferrer">Personal <span aria-hidden="true">↗</span></a>
+</div>
 </nav>
 <main>
 <section id="home" class="page">

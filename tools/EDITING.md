@@ -1,6 +1,6 @@
 # Editing this website
 
-The website works offline. Open `index.html` from the project directory. Links to original papers, videos and outside websites need an internet connection. No tracking, external fonts, build service or public deployment is configured.
+The website works offline. Open `index.html` from the project directory. Links to original papers, videos and outside websites need an internet connection. GitHub Pages serves the static site from the root of the main branch. Rebuild the website before committing source changes. The site uses no tracking or external fonts.
 
 ## Sources
 

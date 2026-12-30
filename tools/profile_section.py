@@ -37,6 +37,7 @@ def header():
 <p class="lead">{lead}</p>
 <p>{body}</p>
 <p class="zoo"><span class="gold-star" aria-hidden="true">★</span>{zoo}</p>
+<p>Beyond research, I enjoy photography, travelling, and cooking. You can find more on my <a class="personal" href="https://sarahmengli.com/" target="_blank" rel="noopener noreferrer">personal website <span aria-hidden="true">↗</span></a>.</p>
 </div></div></section>"""
 
 def guide_profile():
