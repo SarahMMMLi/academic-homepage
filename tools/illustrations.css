@@ -100,7 +100,6 @@
 }
 @media(max-width:580px){
  nav .sections{gap:2.4vw;flex:1 0 auto;justify-content:space-evenly}
- nav .cv span{display:none}
 }
 @media(max-width:370px){
  nav a{font-size:.875rem}

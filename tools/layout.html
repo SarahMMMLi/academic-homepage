@@ -32,10 +32,8 @@ nav{position:sticky;top:0;z-index:5;min-height:68px;justify-content:space-betwee
 nav a{font-size:1.04rem;display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:550;text-decoration:none}
 nav a[aria-current]{color:var(--berry);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.42rem}
 nav .cv,nav .personal{color:var(--blue)}
-nav .cv{gap:.4rem}
 .personal{white-space:nowrap}
 nav .personal{gap:.22em}
-.cv span{font-size:.76rem;letter-spacing:.04em}
 .profile{display:flex;gap:clamp(1.4rem,3.8vw,3rem);align-items:center;padding:1.65rem 0 1.6rem}
 .portrait{flex:0 0 clamp(104px,11vw,126px);aspect-ratio:1/1;border-radius:50%;overflow:hidden}
 .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:31% 50%;transform:scale(1.31);transform-origin:42% 34%}
@@ -133,7 +131,7 @@ nav .personal{gap:.22em}
  .filter{gap:.1rem 1.3rem}.filter button{font-size:.95rem;text-align:left;min-height:44px}
  .intro{padding:1.8rem 0 .8rem}
 }
-@media(max-width:420px){.profile{grid-template-columns:4.6rem minmax(0,1fr);column-gap:.8rem}.profile .links{font-size:.91rem;column-gap:.85rem}.cv span{display:none}.links{column-gap:.95rem}.identity p{font-size:.9rem}.focus-title{gap:.8rem}}
+@media(max-width:420px){.profile{grid-template-columns:4.6rem minmax(0,1fr);column-gap:.8rem}.profile .links{font-size:.91rem;column-gap:.85rem}.links{column-gap:.95rem}.identity p{font-size:.9rem}.focus-title{gap:.8rem}}
 @media print{nav,.footer,.filter{display:none!important}.wrap{width:100%}.work,.appearance,.paper,.focus-area{break-inside:avoid}a{text-decoration:none}body{font-size:11pt}}
 @@STYLES@@
 </style>
@@ -146,7 +144,7 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <nav aria-label="Main">
 <div class="sections"><a data-page="about" href="#about">About</a><a data-page="research" href="#research">Research</a><a data-page="papers" href="#papers">Papers</a><a data-page="talks" href="#talks">Talks</a></div>
 <div class="sections">
-<a class="cv" href="assets/Sarah-Meng-Li-CV.pdf" download="Sarah-Meng-Li-CV.pdf" aria-label="Download Sarah Meng Li’s CV as a PDF">CV <span>PDF</span></a>
+<a class="cv" href="assets/Sarah-Meng-Li-CV.pdf" download="Sarah-Meng-Li-CV.pdf" aria-label="Download Sarah Meng Li’s CV as a PDF">CV</a>
 <a class="personal" href="https://sarahmengli.com/" target="_blank" rel="noopener noreferrer">Beyond Research <span aria-hidden="true">↗</span></a>
 </div>
 </nav>
