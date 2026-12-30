@@ -39,7 +39,7 @@ A checked proof needs both a faithful statement and a valid chain of steps. A pr
 
 **[1] EquaCert: Verifying Completeness Results for Quantum Circuits in Agda**  
 X. Bian, S.M. Li, J. van de Wetering, Y. Feng  
-[One-page illustration](illustrated/01.pdf) · [Read the paper](https://arxiv.org/pdf/2612.27300) · [Full-resolution PNG](assets/originals/01.png)
+[One-page illustration](illustrated/01.pdf) · [Read the paper](https://arxiv.org/pdf/2612.27300) · [Full-resolution PNG](assets/originals/01.png) · [EquaCert on GitHub](https://github.com/qc-outreach/EquaCert)
 
 ### Can one rule book work for both five and seven levels?
 
@@ -58,7 +58,7 @@ The clock size stands for p. In each circuit all wires have the same odd prime d
 
 **[2] A Complete and Natural Rule Set for Multi-Qudit Clifford Circuits in All Odd Prime Dimensions**  
 X. Bian, S.M. Li, N.J. Ross, J. van de Wetering, Y. Zhao  
-[One-page illustration](illustrated/02.pdf) · [Read the paper](https://arxiv.org/pdf/2609.40106) · [Full-resolution PNG](assets/originals/02.png)
+[One-page illustration](illustrated/02.pdf) · [Read the paper](https://arxiv.org/pdf/2609.40106) · [Full-resolution PNG](assets/originals/02.png) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda) · [Slides](https://sarahmengli.com/s/qudit-slides-sarah.pdf)
 
 ### Can equivalent qutrit Clifford circuits be rewritten alike?
 
@@ -77,7 +77,7 @@ The tray stands for one standard form per operation. Here we consider qutrit Cli
 
 **[3] A Complete and Natural Rule Set for Multi-Qutrit Clifford Circuits**  
 S.M. Li, M. Mosca, N.J. Ross, J. van de Wetering, Y. Zhao  
-[One-page illustration](illustrated/03.pdf) · [Read the paper](https://arxiv.org/pdf/2508.14670) · [Full-resolution PNG](assets/originals/03.png)
+[One-page illustration](illustrated/03.pdf) · [Read the paper](https://arxiv.org/pdf/2508.14670) · [Full-resolution PNG](assets/originals/03.png) · [Slides](https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda)
 
 ### When is a longer route more reliable?
 
@@ -96,7 +96,7 @@ The shaky bridge is a noisy link. Our estimate assumes sequential CNOTs, Pauli n
 
 **[4] Improving the Fidelity of CNOT Circuits on NISQ Hardware**  
 D. Kim, M. Kim, S.M. Li, M. Mosca  
-[One-page illustration](illustrated/04.pdf) · [Read the paper](https://arxiv.org/pdf/2405.19891) · [Full-resolution PNG](assets/originals/04.png)
+[One-page illustration](illustrated/04.pdf) · [Read the paper](https://arxiv.org/pdf/2405.19891) · [Full-resolution PNG](assets/originals/04.png) · [Slides](https://sarahmengli.com/s/IWQC_2024_final_version.pdf)
 
 ### How can we hit a target exactly with a small set of gates?
 
@@ -115,7 +115,7 @@ The mirrors stand for Householder reflections. Each uses an original column, so 
 
 **[5] Improved Synthesis of Toffoli-Hadamard Circuits**  
 M. Amy, A.N. Glaudell, S.M. Li, N.J. Ross  
-[One-page illustration](illustrated/05.pdf) · [Read the paper](https://arxiv.org/pdf/2305.11305) · [Full-resolution PNG](assets/originals/05.png)
+[One-page illustration](illustrated/05.pdf) · [Read the paper](https://arxiv.org/pdf/2305.11305) · [Full-resolution PNG](assets/originals/05.png) · [Slides](https://sarahmengli.com/s/PCMI_ImpSyn.pdf)
 
 ### How can we prove that two recipes give the same matrix?
 
@@ -134,7 +134,7 @@ The square jig represents a four-coordinate operation. These are matrix identiti
 
 **[6] Generators and Relations for the Group Oₙ(ℤ[1/2])**  
 S.M. Li, N.J. Ross, P. Selinger  
-[One-page illustration](illustrated/06.pdf) · [Read the paper](https://arxiv.org/pdf/2106.01175) · [Full-resolution PNG](assets/originals/06.png)
+[One-page illustration](illustrated/06.pdf) · [Read the paper](https://arxiv.org/pdf/2106.01175) · [Full-resolution PNG](assets/originals/06.png) · [Slides](https://sarahmengli.com/s/intrel_QPL2021.pdf) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda)
 
 ### Can we connect distant qubits without swapping them back and forth?
 
@@ -153,7 +153,7 @@ The ribbon marks one section of the circuit. A branching tree connects the requi
 
 **[10] Reducing the CNOT Count for Clifford+T Circuits on NISQ Architectures**  
 V. Gheorghiu, J. Huang, S.M. Li, M. Mosca, P. Mukhopadhyay  
-[One-page illustration](illustrated/10.pdf) · [Read the paper](https://arxiv.org/pdf/2011.12191) · [Full-resolution PNG](assets/originals/10.png)
+[One-page illustration](illustrated/10.pdf) · [Read the paper](https://arxiv.org/pdf/2011.12191) · [Full-resolution PNG](assets/originals/10.png) · [Slides](https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf) · [Benchmark data on GitHub](https://github.com/SarahMLi/cnotcount)
 
 ### Why move the outputs back if we know where they are?
 
@@ -172,7 +172,7 @@ The parcels stay in their cubbies. Only their labels move. The compiler must car
 
 **[12] Dynamic Qubit Routing with CNOT Circuit Synthesis for Quantum Compilation**  
 A. Meijer-van de Griend, S.M. Li  
-[One-page illustration](illustrated/12.pdf) · [Read the paper](https://arxiv.org/pdf/2205.00724) · [Full-resolution PNG](assets/originals/12.png)
+[One-page illustration](illustrated/12.pdf) · [Read the paper](https://arxiv.org/pdf/2205.00724) · [Full-resolution PNG](assets/originals/12.png) · [PyZX on GitHub](https://github.com/Aerylia/pyzx/tree/rowcol) · [Slides](https://sarahmengli.com/s/IQC_2022_QubitMapping.pptx)
 
 ## Quantum error correction
 
@@ -193,7 +193,7 @@ The star is the unknown state. Switching changes its container. Morphing changes
 
 **[7] Graphical CSS Code Transformation Using ZX Calculus**  
 J. Huang, S.M. Li, L. Yeh, A. Kissinger, M. Mosca, M. Vasmer  
-[One-page illustration](illustrated/07.pdf) · [Read the paper](https://arxiv.org/pdf/2307.02437) · [Full-resolution PNG](assets/originals/07.png)
+[One-page illustration](illustrated/07.pdf) · [Read the paper](https://arxiv.org/pdf/2307.02437) · [Full-resolution PNG](assets/originals/07.png) · [Slides](https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf)
 
 ### Do a drawing, a circuit and a table describe the same encoder?
 
@@ -233,7 +233,7 @@ The quilt squares are smaller preparation circuits. The way we join them matters
 
 **[8] SpiderCSS: Scalable Fault-Tolerant CSS State Preparation**  
 B. Poór, A.B. Khesin, S.M. Li, B. Rodatz, J. van de Wetering, R. Yeung  
-[One-page illustration](illustrated/08.pdf) · [Read the paper](https://arxiv.org/pdf/2610.03714) · [Full-resolution PNG](assets/originals/08.png)
+[One-page illustration](illustrated/08.pdf) · [Read the paper](https://arxiv.org/pdf/2610.03714) · [Full-resolution PNG](assets/originals/08.png) · [SpiderCSS on GitHub](https://github.com/boldar99/spidercss) · [SpiderState slides](https://sarahmengli.com/s/SpiderState.pdf)
 
 ### Can two faults leave three errors without warning?
 
@@ -252,8 +252,8 @@ A single snag can tug several loops. We look for sparse graphs that rule out dan
 
 **[9] SpiderCat: Optimal Fault-Tolerant Cat State Preparation**  
 A.B. Khesin, S.M. Li, B. Poór, B. Rodatz, J. van de Wetering, R. Yeung  
-[One-page illustration](illustrated/09.pdf) · [Read the paper](https://arxiv.org/pdf/2603.05391) · [Full-resolution PNG](assets/originals/09.png)
+[One-page illustration](illustrated/09.pdf) · [Read the paper](https://arxiv.org/pdf/2603.05391) · [Full-resolution PNG](assets/originals/09.png) · [Slides](https://sarahmengli.com/s/SpiderCat-slides.pdf) · [SpiderCat on GitHub](https://github.com/boldar99/spidercat)
 
 ---
 
-To view the full website with talks and posters, open `index.html` in the downloaded project. See [editing and export notes](tools/EDITING.md).
+For live search, open `index.html` in the downloaded project and choose **Papers**. Try `SpiderCat slides`, `GitHub` or a coauthor’s name. See [editing and export notes](tools/EDITING.md).

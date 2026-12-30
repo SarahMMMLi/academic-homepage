@@ -181,6 +181,19 @@ def run(root):
         require(ElementTree.parse(icon).getroot().tag.endswith('svg'), 'Invalid icon '+key)
     require(bio.count('<svg ')==7, 'Missing inline icons')
     print('About section and seven profile icons verified')
+    for ident in ('paper-query','filter-status','clear-query','reset-papers','no-papers'):
+        require(page.ids[ident]==1, 'Search control missing #'+ident)
+    require((root/'tools/paper-search.js').read_text(encoding="utf-8") in html, 'Rebuild to refresh paper search')
+    require(html.count('class="resource-hits"') == len(page.papers), 'Missing paper resource slots')
+    for item in json.loads((root/'data/papers.json').read_text(encoding="utf-8")):
+        ident = 'paper-'+str(item['id'])
+        article = html.partition('id="'+ident+'"')[0].rpartition('<article ')[2]
+        require(escape(item.get('author_names','')) in article, 'Search author names out of date for '+ident)
+        for link in item['links']:
+            if link['href'].startswith('https://github.com/'):
+                require(link['href'] in guide, 'Missing repository in overview for '+ident)
+                require('href="'+escape(link['href'])+'"' in html, 'Missing repository on site for '+ident)
+    print('Paper search controls, index and GitHub resources verified')
     topics = len(page.topics) or page.counts['focus']
     require(topics == 3, 'Expected 3 topics, found '+str(page.topics))
     for label, count in [('talk',54), ('poster',8)]:

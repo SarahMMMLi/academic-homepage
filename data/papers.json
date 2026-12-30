@@ -15,7 +15,8 @@
       },
       {
         "label": "EquaCert on GitHub",
-        "href": "https://github.com/qc-outreach/EquaCert"
+        "href": "https://github.com/qc-outreach/EquaCert",
+        "keywords": "Agda formalisation formalization source code software"
       },
       {
         "label": "My contribution",
@@ -29,7 +30,9 @@
     "idea": "We give gates a precise meaning in Agda. People check that the formal statement matches the paper, language models help write the proof, and Agda checks each step. To expose a gap, we look for a different interpretation that respects every listed rule but breaks the disputed equality.",
     "scope": "A checked proof needs both a faithful statement and a valid chain of steps. A proof assistant can check the chain.",
     "left": "A long proof scroll and a short list of rules",
-    "right": "A machine checks the proof one step at a time"
+    "right": "A machine checks the proof one step at a time",
+    "author_names": "Xiaoning Bian, Sarah Meng Li, John van de Wetering, Yuan Feng",
+    "keywords": "formal verification equational theories rewrite rules"
   },
   {
     "id": 2,
@@ -50,6 +53,15 @@
         "href": "#talk-3"
       },
       {
+        "label": "Agda proof on GitHub",
+        "href": "https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda",
+        "keywords": "formalisation formalization source code software"
+      },
+      {
+        "label": "Slides",
+        "href": "https://sarahmengli.com/s/qudit-slides-sarah.pdf"
+      },
+      {
         "label": "My contribution",
         "href": "#role-rewriting"
       }
@@ -61,7 +73,9 @@
     "idea": "We track what happens to X and Z on each wire, first setting phases aside. The resulting table uses arithmetic modulo p. We build a standard circuit for this table. Comparing it with the original tells us which Pauli correction and overall phase to restore.",
     "scope": "The clock size stands for p. In each circuit all wires have the same odd prime dimension. The rules depend on p.",
     "left": "The clocks come in different sizes",
-    "right": "The same tools work on each clock"
+    "right": "The same tools work on each clock",
+    "author_names": "Xiaoning Bian, Sarah Meng Li, Neil J. Ross, John van de Wetering, Yuming Zhao",
+    "keywords": "completeness rewriting normal form symplectic qudits"
   },
   {
     "id": 3,
@@ -90,6 +104,11 @@
         "href": "#talk-6"
       },
       {
+        "label": "Agda proof on GitHub",
+        "href": "https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda",
+        "keywords": "formalisation formalization source code software"
+      },
+      {
         "label": "My contribution",
         "href": "#role-rewriting"
       }
@@ -101,7 +120,9 @@
     "idea": "We build a standard sequence from small blocks. Pushing a gate through one block can leave extra gates behind, which later blocks can absorb. Count the gates still waiting before each block. The first count that changes always decreases, so the procedure ends.",
     "scope": "The tray stands for one standard form per operation. Here we consider qutrit Clifford circuits and keep track of the overall phase.",
     "left": "Two arrangements of the same kinds of tiles",
-    "right": "One standard arrangement for each operation"
+    "right": "One standard arrangement for each operation",
+    "author_names": "Sarah Meng Li, Michele Mosca, Neil J. Ross, John van de Wetering, Yuming Zhao",
+    "keywords": "completeness rewriting qutrits"
   },
   {
     "id": 4,
@@ -141,7 +162,9 @@
     "idea": "Fidelity measures how closely a noisy operation matches an ideal one. We weight each connection by its CNOT error rate. The compiler compares branching routes that connect the required qubits and uses the estimated loss in fidelity to choose what to build next.",
     "scope": "The shaky bridge is a noisy link. Our estimate assumes sequential CNOTs, Pauli noise and noiseless idle qubits.",
     "left": "A shortcut crosses a weak plank",
-    "right": "A detour can avoid the weakest link"
+    "right": "A detour can avoid the weakest link",
+    "author_names": "Dohun Kim, Minyoung Kim, Sarah Meng Li, Michele Mosca",
+    "keywords": "noise aware routing optimisation optimization NAPermRowCol"
   },
   {
     "id": 5,
@@ -177,7 +200,9 @@
     "idea": "We add a qubit and embed the matrix in twice the dimension. Each original column determines one geometric reflection. We implement each reflection by changing basis, flipping a sign and undoing the basis change. The extra qubit returns to zero.",
     "scope": "The mirrors stand for Householder reflections. Each uses an original column, so earlier reflections do not complicate the next one.",
     "left": "A fixed set of pieces and an exact target",
-    "right": "A sequence of reflections aligns the beam"
+    "right": "A sequence of reflections aligns the beam",
+    "author_names": "Matthew Amy, Andrew N. Glaudell, Sarah Meng Li, Neil J. Ross",
+    "keywords": "Householder reflections exact synthesis"
   },
   {
     "id": 6,
@@ -202,6 +227,11 @@
         "href": "#talk-13"
       },
       {
+        "label": "Agda proof on GitHub",
+        "href": "https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda",
+        "keywords": "formalisation formalization source code software"
+      },
+      {
         "label": "My contribution",
         "href": "#role-rewriting"
       }
@@ -213,7 +243,9 @@
     "idea": "Take a unit column such as (½, ½, ½, ½). A double Hadamard mixes those four entries into (1, 0, 0, 0). In general, we group odd numerators in fours, adjust signs and mix to reduce denominators. We show that every expression for a matrix rewrites to the same standard sequence.",
     "scope": "The square jig represents a four-coordinate operation. These are matrix identities, valid even when the dimension is not a power of two.",
     "left": "Different recipes give the same matrix",
-    "right": "Simplify one column, then the next"
+    "right": "Simplify one column, then the next",
+    "author_names": "Sarah Meng Li, Neil J. Ross, Peter Selinger",
+    "keywords": "dyadic orthogonal matrices completeness"
   },
   {
     "id": 7,
@@ -253,7 +285,9 @@
     "idea": "We draw the encoders as ZX diagrams and extend Steane with eight qubits in a fixed auxiliary state. The codes then differ in how three gauge qubits are set. We can measure and adjust these without learning the logical state. We also show code morphing by undoing part of an encoder.",
     "scope": "The star is the unknown state. Switching changes its container. Morphing changes how part of the container is built.",
     "left": "One precious object, two ways to protect it",
-    "right": "Change the wrapping while preserving the star"
+    "right": "Change the wrapping while preserving the star",
+    "author_names": "Jiaxin Huang, Sarah Meng Li, Lia Yeh, Aleks Kissinger, Michele Mosca, Michael Vasmer",
+    "keywords": "gauge fixing ZX-calculus"
   },
   {
     "id": 8,
@@ -274,6 +308,15 @@
         "href": "#talk-2"
       },
       {
+        "label": "SpiderCSS on GitHub",
+        "href": "https://github.com/boldar99/spidercss",
+        "keywords": "software source code python"
+      },
+      {
+        "label": "SpiderState slides",
+        "href": "https://sarahmengli.com/s/SpiderState.pdf"
+      },
+      {
         "label": "My contribution",
         "href": "#role-spidercss"
       }
@@ -285,7 +328,9 @@
     "idea": "We simplify the checks and draw them as a two-colour ZX diagram. We split large nodes into cat-state circuits and schedule their connections. Each rewrite preserves the guarantee that, within the fault budget, any undetected output error can be represented by at most one error per fault.",
     "scope": "The quilt squares are smaller preparation circuits. The way we join them matters. The proof uses the paper’s CSS noise model.",
     "left": "One large design is hard to check at once",
-    "right": "Assemble the pieces with protected seams"
+    "right": "Assemble the pieces with protected seams",
+    "author_names": "Boldizsár Poór, Andrey Boris Khesin, Sarah Meng Li, Benjamin Rodatz, John van de Wetering, Richie Yeung",
+    "keywords": "fault equivalence ZX-calculus stabiliser state preparation"
   },
   {
     "id": 9,
@@ -314,6 +359,11 @@
         "href": "https://boldar99.github.io/spidercat/"
       },
       {
+        "label": "SpiderCat on GitHub",
+        "href": "https://github.com/boldar99/spidercat",
+        "keywords": "software source code python"
+      },
+      {
         "label": "My contribution",
         "href": "#role-spidercat"
       }
@@ -325,7 +375,9 @@
     "idea": "We mark the outputs on a graph. Cutting a connection models a fault. Flipping every bit leaves a cat state unchanged, so we count flips on the smaller side. If cutting in two places leaves three outputs on each side, two faults can cause three undetected flips. We rule out dangerous cuts and recover a circuit from a spanning tree.",
     "scope": "A single snag can tug several loops. We look for sparse graphs that rule out dangerous cuts within the chosen fault budget.",
     "left": "One snag pulls on several loops",
-    "right": "Which links keep a tear from spreading?"
+    "right": "Which links keep a tear from spreading?",
+    "author_names": "Andrey Boris Khesin, Sarah Meng Li, Boldizsár Poór, Benjamin Rodatz, John van de Wetering, Richie Yeung",
+    "keywords": "GHZ fault equivalence ZX-calculus"
   },
   {
     "id": 10,
@@ -350,6 +402,11 @@
         "href": "#talk-12"
       },
       {
+        "label": "Benchmark data on GitHub",
+        "href": "https://github.com/SarahMLi/cnotcount",
+        "keywords": "results dataset cnotcount"
+      },
+      {
         "label": "My contribution",
         "href": "#role-routing"
       }
@@ -361,7 +418,9 @@
     "idea": "We split a Clifford+T circuit at Hadamard gates. In each section we record which parities receive a phase. A parity is a sum of bits modulo two. We connect the relevant qubits along a tree, compute the parities, apply their phases and restore the required output transformation.",
     "scope": "The ribbon marks one section of the circuit. A branching tree connects the required locations while the qubit placement stays fixed.",
     "left": "A pattern interrupted by long detours",
-    "right": "Rebuild a section along a branching tree"
+    "right": "Rebuild a section along a branching tree",
+    "author_names": "Vlad Gheorghiu, Jiaxin Huang, Sarah Meng Li, Michele Mosca, Priyanka Mukhopadhyay",
+    "keywords": "TCAD 2023 routing optimisation optimization"
   },
   {
     "id": 11,
@@ -393,7 +452,9 @@
     "idea": "We rewrite the encoder’s ZX diagram to separate parity constraints from phases. This lets us extract a circuit and read off its checks and logical operators. To go back, we turn the tableau’s Pauli rows into projectors and restore the input wires.",
     "scope": "The bow matters as much as the cat’s outline. To specify a Clifford encoder, we need the logical information as well as the checks.",
     "left": "Three representations of one subject",
-    "right": "Find the structure they have in common"
+    "right": "Find the structure they have in common",
+    "author_names": "Lia Yeh, Jiaxin Huang, Aleks Kissinger, Sarah Meng Li, John van de Wetering",
+    "keywords": "ZX-calculus stabilizer tableau"
   },
   {
     "id": 12,
@@ -414,6 +475,15 @@
         "href": "#talk-11"
       },
       {
+        "label": "PyZX on GitHub",
+        "href": "https://github.com/Aerylia/pyzx/tree/rowcol",
+        "keywords": "software source code python PermRowCol"
+      },
+      {
+        "label": "Slides",
+        "href": "https://sarahmengli.com/s/IQC_2022_QubitMapping.pptx"
+      },
+      {
         "label": "My contribution",
         "href": "#role-routing"
       }
@@ -425,6 +495,8 @@
     "idea": "A CNOT circuit maps input bits to sums modulo two. We write those sums in a binary matrix and simplify it until only a permutation remains. Our algorithm, PermRowCol, can choose a pivot off the diagonal, so each step can assign an output to a different physical qubit.",
     "scope": "The parcels stay in their cubbies. Only their labels move. The compiler must carry the new locations into later gates or measurements.",
     "left": "Moving every parcel back costs work",
-    "right": "Change the labels and track the new locations"
+    "right": "Change the labels and track the new locations",
+    "author_names": "Arianne Meijer-van de Griend, Sarah Meng Li",
+    "keywords": "PyZX PermRowCol"
   }
 ]

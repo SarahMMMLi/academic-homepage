@@ -150,7 +150,7 @@ nav .personal{gap:.22em}
 </style>
 <noscript><style>
 section.page[hidden],#poster-list[hidden]{display:block!important}
-.filter,#compact{display:none!important}
+.filter,#compact,.paper-search{display:none!important}
 </style></noscript></head>
 <body>
 <div class="wrap">
@@ -221,10 +221,23 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </section>
 <section id="papers" class="page" hidden>
 <header class="intro"><h1>Papers</h1><div class="paper-intro"><p>The numbers match my CV. Each drawing opens in full resolution.</p><div class="links"><a href="illustrated/Research-in-Pictures.pdf">All 12 illustrated pages · PDF (@@SIZE@@)</a><button type="button" id="compact" aria-controls="paperlist" aria-pressed="false">Compact list</button></div></div></header>
+<div class="paper-search" role="search" aria-label="Papers">
+<div class="search-field">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+<label for="paper-query" class="sr-only">Search papers by title, author, topic, year, arXiv ID or resource</label>
+<input id="paper-query" type="search" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-controls="paperlist" placeholder="Search papers or resources">
+<button id="clear-query" type="button" aria-label="Clear search" title="Clear search" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg></button>
+</div>
+<span id="filter-status" role="status" aria-live="polite" aria-atomic="true"></span>
+</div>
 <div id="topics" role="group" class="filter" aria-label="Filter papers by topic">
 <button data-filter="all" aria-pressed="true">All</button><button data-filter="circuits" aria-pressed="false">Quantum Circuits</button><button data-filter="qec" aria-pressed="false">Quantum Error Correction</button><button data-filter="ftqc" aria-pressed="false">Fault-Tolerant Quantum Computing</button>
 </div>
-<span id="filter-status" class="sr-only" aria-live="polite" aria-atomic="true"></span>
+<div id="no-papers" hidden>
+<h2>No matching papers</h2>
+<p id="search-hint"></p>
+<button type="button" id="reset-papers" aria-controls="paperlist"></button>
+</div>
 <div id="paperlist">@@PAPERS@@</div>
 </section>
 <section id="talks" class="page" hidden>
@@ -266,12 +279,7 @@ function compact(on){
  $('#compact').setAttribute('aria-pressed',String(on));
 }
 $('#compact').onclick=()=>compact(!$('#paperlist').classList.contains('compact'));
-function filter(t){
- all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===t)));
- all('.paper').forEach(p=>{p.hidden=t!=='all'&&p.dataset.topic!==t});
- $('#filter-status').textContent=all('.paper:not([hidden])').length+' papers in view';
-}
-all('[data-filter]').forEach(b=>b.onclick=()=>filter(b.dataset.filter));
+@@SEARCH@@
 function kind(t){
  all('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===t)));
  $('#talk-list').hidden=t!=='talk';$('#poster-list').hidden=t!=='poster'
@@ -279,7 +287,7 @@ function kind(t){
 all('[data-kind]').forEach(b=>b.onclick=()=>kind(b.dataset.kind));
 function saveView(){
  try{
-  history.replaceState({key:location.hash,y:window.scrollY,compact:$('#paperlist').classList.contains('compact'),filter:$('#topics [aria-pressed="true"]').dataset.filter,
+  history.replaceState({key:location.hash,y:window.scrollY,compact:$('#paperlist').classList.contains('compact'),filter:currentTopic,query:paperQuery.value,
    kind:$('#kinds [aria-pressed="true"]').dataset.kind,opened:all('.appearance[open]').map(d=>d.id)},'');
  }catch(e){ /* Local readers can restrict history changes. */ }
 }
@@ -292,9 +300,9 @@ function show(id,move=true){
  all('.page').forEach(el=>{el.hidden=el!==page});
  highlight(page.id==='home'?(target.closest('#research')?'research':'about'):page.id);
  if(page.id==='papers'){
-  filter(saved?saved.filter:'all');
+  paperQuery.value=saved?.query||'';
+  filter(saved?.filter||'all');
   compact(saved?Boolean(saved.compact):false);
-  if(!saved&&target.hidden)filter('all');
  }
  if(page.id==='talks'){
   kind(saved?saved.kind:id.startsWith('poster-')?'poster':'talk');

@@ -1,6 +1,7 @@
 """Rebuild the site from local sources. Optional --pdf regenerates the 300 ppi handouts."""
 from pathlib import Path
 from html import escape
+from urllib.parse import urlsplit
 import json
 from guide import write_guide
 from profile_section import header
@@ -16,7 +17,19 @@ def read(path):
 def link(item,topic):
     href = escape(item["href"])
     label = escape(item["label"])
-    return f'<a href="{href}" aria-label="{label} for {topic}">{label}</a>'
+    url = urlsplit(item["href"])
+    tags = [item.get("keywords", "")]
+    if url.hostname == "github.com":
+        tags.append("github repository repo")
+    if url.hostname == "arxiv.org":
+        identifier = url.path.rsplit("/", 1)[-1]
+        tags.extend([identifier, "20" + identifier[:2]])
+    if url.hostname == "doi.org":
+        tags.extend(["doi", url.path[1:]])
+    if label == "Recorded talk":
+        tags.append("video recording")
+    tags = escape(" ".join(tags).strip())
+    return f'<a href="{href}" data-keywords="{tags}" aria-label="{label} for {topic}">{label}</a>'
 
 def article(item):
     p = {k: escape(str(v)) for k, v in item.items() if k != 'links'}
@@ -26,8 +39,9 @@ def article(item):
     role = action(next(x for x in item['links'] if x['href'].startswith('#role-')))
     links = ''.join(action(x) for x in item['links'] if not x['href'].startswith('#role-'))
     paper_link = 'QPL manuscript' if i == '11' else 'Paper PDF'
-    return f"""<article class="paper" data-topic="{p['topic']}" id="paper-{i}">
-<div class="meta"><span class="pub-number">[{i}]</span><strong class="short">{p['short']}</strong><span>{p['venue']}</span></div>
+    keywords = escape(" ".join(item.get(k, "") for k in ("author_names", "keywords")))
+    return f"""<article class="paper" data-topic="{p['topic']}" data-keywords="{keywords}" id="paper-{i}">
+<div class="meta"><span class="pub-number">[{i}]</span><strong class="short">{p['short']}</strong><span class="venue">{p['venue']}</span><span class="resource-hits"></span></div>
 <h2>{p['question']}</h2>
 <div class="story">
 <figure><a href="assets/originals/{n}.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for {p['short']}">
@@ -50,7 +64,7 @@ def main():
     papers = json.loads(read('data/papers.json'))
     assert len(set(p['id'] for p in papers)) == len(papers)
     html = read('tools/layout.html')
-    pieces = {'PROFILE':header(), 'PAPERS': '\n'.join(map(article,papers)), 'TALKS':read('data/talks.html'),
+    pieces = {'PROFILE':header(), 'SEARCH':read('tools/paper-search.js'), 'PAPERS': '\n'.join(map(article,papers)), 'TALKS':read('data/talks.html'),
               'POSTERS':read('data/posters.html'), 'STYLES':read('tools/illustrations.css')}
     for name,value in pieces.items():
         key = '@@'+name+'@@'

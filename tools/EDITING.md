@@ -23,3 +23,11 @@ Run the following from the project root using Python 3.10 or later.
 ## About and icons
 
 Edit `data/about.json` to update the short biography and profile links in both the website and README. The GitHub, YouTube, X, LinkedIn and Google Scholar marks use [Simple Icons 11.15.0](https://github.com/simple-icons/simple-icons/tree/11.15.0) paths with custom colours. The envelope and globe are local line drawings. No external icon service or font is required.
+
+## Paper search
+
+The Papers tab filters locally in both the illustrated and compact views. Each word must match within a paper, and the topic buttons narrow the results. Search a CV number such as `[9]`, an arXiv ID or URL, a full name, a venue, a year, or a resource label. **Esc** clears the text and keeps the selected topic.
+
+Edit the appropriate record in `data/papers.json` and rebuild. Keep `author_names` in citation order and use `keywords` for alternative names and terms. Add resources to `links` with a descriptive `label` and an `href`. Add optional `keywords` to a link for synonyms such as `software source code`. GitHub repository links and arXiv identifiers are indexed automatically. Only links listed on a paper are indexed. Search never contacts GitHub or another service.
+
+To check the interface after editing `tools/paper-search.js`, try `QPL 2026` across the three topics, `SpiderCat slides`, `Poor`, and `GitHub`. Confirm that clearing restores all papers in the selected topic, Back restores a search after a visit to Talks, and a fresh direct paper link opens even after a search with no matches.

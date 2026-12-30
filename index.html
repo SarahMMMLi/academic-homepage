@@ -154,7 +154,7 @@ nav .personal{gap:.22em}
 #compact[aria-pressed=true]{color:white;background:var(--berry);border-color:var(--berry)}
 .paper{padding:1.75rem 0 1.65rem}
 .paper .meta{display:flex;flex-wrap:wrap;gap:.2rem .55rem;align-items:baseline}
-.paper .meta span:last-child{font-weight:500;color:var(--sub)}
+.paper .meta .venue{font-weight:500;color:var(--sub)}
 .paper .pub-number{margin:0}
 .paper h2{font-size:clamp(1.7rem,2.7vw,2.15rem);line-height:1.14;letter-spacing:-.025em;margin:.65rem 0 1.1rem;max-width:45ch}
 .story{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:3.5%;align-items:start}
@@ -258,10 +258,43 @@ nav .personal{gap:.22em}
  .focus-line{gap:.3rem}
 }
 
+/* Search shares the paper list and its topic filters in both views. */
+.paper-search,.search-field,#clear-query,.resource-hits{display:flex;align-items:center}
+.paper-search{gap:1.2rem;margin:.75rem 0 .45rem}
+.search-field{flex:1;min-width:0;background:#fffefa;border:1px solid #bcafa1;border-radius:8px;gap:.68rem;padding-left:.9rem;color:var(--blue)}
+.search-field:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #165d5b22}
+.search-field svg{flex:none}
+#paper-query{flex:1;width:100%;min-width:0;font:inherit;font-size:1rem;height:46px;color:var(--ink);padding:0 .25rem 0 0;border:none;background:none;outline:none;appearance:none}
+#paper-query::placeholder{color:#626b6d;opacity:1}
+#paper-query::-webkit-search-cancel-button{display:none}
+#clear-query{width:44px;height:44px;justify-content:center;flex:none}
+#clear-query:focus-visible{outline-offset:-5px}
+#filter-status{font-size:.94rem;color:var(--sub);font-variant-numeric:tabular-nums;min-width:5.25rem;text-align:right}
+#topics{margin-bottom:.8rem}
+#no-papers{padding:2rem 0 3rem;border-top:1px solid var(--rule)}
+#no-papers h2{font-size:1.7rem;margin-bottom:.6rem}
+#no-papers p{margin-bottom:.4rem}
+#reset-papers{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.resource-hits:empty{display:none}
+.resource-hits{flex-wrap:wrap;gap:.5rem 1rem;margin-left:auto}
+.resource-hits a{font-weight:600;text-decoration-color:#cba77e;padding:.25rem 0}
+@media(max-width:690px){
+ .paper-search{display:block;margin:0 0 .3rem}
+ #filter-status{display:block;text-align:left;margin-top:.38rem;font-size:.88rem}
+ .resource-hits{margin:0;width:100%;gap:0 1.1rem}
+ .resource-hits a{display:inline-flex;align-items:center;min-height:44px}
+ #topics{gap:0 1.15rem}
+ #topics button{font-size:.92rem;line-height:1.24;min-height:44px}
+}
+@media(max-width:400px){
+ .search-field{padding-left:.6rem;gap:.42rem}
+}
+@media print{.paper-search,#reset-papers{display:none}}
+
 </style>
 <noscript><style>
 section.page[hidden],#poster-list[hidden]{display:block!important}
-.filter,#compact{display:none!important}
+.filter,#compact,.paper-search{display:none!important}
 </style></noscript></head>
 <body>
 <div class="wrap">
@@ -354,12 +387,25 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </section>
 <section id="papers" class="page" hidden>
 <header class="intro"><h1>Papers</h1><div class="paper-intro"><p>The numbers match my CV. Each drawing opens in full resolution.</p><div class="links"><a href="illustrated/Research-in-Pictures.pdf">All 12 illustrated pages · PDF (11.8 MB)</a><button type="button" id="compact" aria-controls="paperlist" aria-pressed="false">Compact list</button></div></div></header>
+<div class="paper-search" role="search" aria-label="Papers">
+<div class="search-field">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+<label for="paper-query" class="sr-only">Search papers by title, author, topic, year, arXiv ID or resource</label>
+<input id="paper-query" type="search" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-controls="paperlist" placeholder="Search papers or resources">
+<button id="clear-query" type="button" aria-label="Clear search" title="Clear search" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg></button>
+</div>
+<span id="filter-status" role="status" aria-live="polite" aria-atomic="true"></span>
+</div>
 <div id="topics" role="group" class="filter" aria-label="Filter papers by topic">
 <button data-filter="all" aria-pressed="true">All</button><button data-filter="circuits" aria-pressed="false">Quantum Circuits</button><button data-filter="qec" aria-pressed="false">Quantum Error Correction</button><button data-filter="ftqc" aria-pressed="false">Fault-Tolerant Quantum Computing</button>
 </div>
-<span id="filter-status" class="sr-only" aria-live="polite" aria-atomic="true"></span>
-<div id="paperlist"><article class="paper" data-topic="circuits" id="paper-1">
-<div class="meta"><span class="pub-number">[1]</span><strong class="short">EquaCert</strong><span>Accepted at PLanQC 2027</span></div>
+<div id="no-papers" hidden>
+<h2>No matching papers</h2>
+<p id="search-hint"></p>
+<button type="button" id="reset-papers" aria-controls="paperlist"></button>
+</div>
+<div id="paperlist"><article class="paper" data-topic="circuits" data-keywords="Xiaoning Bian, Sarah Meng Li, John van de Wetering, Yuan Feng formal verification equational theories rewrite rules" id="paper-1">
+<div class="meta"><span class="pub-number">[1]</span><strong class="short">EquaCert</strong><span class="venue">Accepted at PLanQC 2027</span><span class="resource-hits"></span></div>
 <h2>Can we prove this step using only the rules on the page?</h2>
 <div class="story">
 <figure><a href="assets/originals/01.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for EquaCert">
@@ -371,14 +417,14 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div></div>
 <p class="reading-note">A checked proof needs both a faithful statement and a valid chain of steps. A proof assistant can check the chain.</p>
 <div class="citation"><span class="paper-title">EquaCert: Verifying Completeness Results for Quantum Circuits in Agda</span><div class="authors">X. Bian, <strong>S.M. Li</strong>, J. van de Wetering, Y. Feng</div></div>
-<div class="links"><a href="#role-rewriting" aria-label="My contribution for EquaCert">My contribution</a><a href="https://arxiv.org/pdf/2612.27300" aria-label="Paper PDF for EquaCert">Paper PDF</a>
+<div class="links"><a href="#role-rewriting" data-keywords="" aria-label="My contribution for EquaCert">My contribution</a><a href="https://arxiv.org/pdf/2612.27300" aria-label="Paper PDF for EquaCert">Paper PDF</a>
 <a class="single-sheet" aria-label="One-page illustration for EquaCert" href="illustrated/01.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
 <a href="assets/originals/01.png" aria-label="HD artwork for EquaCert" download="Sarah-Meng-Li-01.png">HD artwork · PNG</a>
-<a href="https://arxiv.org/abs/2612.27300" aria-label="arXiv for EquaCert">arXiv</a><a href="https://github.com/qc-outreach/EquaCert" aria-label="EquaCert on GitHub for EquaCert">EquaCert on GitHub</a></div>
+<a href="https://arxiv.org/abs/2612.27300" data-keywords="2612.27300 2026" aria-label="arXiv for EquaCert">arXiv</a><a href="https://github.com/qc-outreach/EquaCert" data-keywords="Agda formalisation formalization source code software github repository repo" aria-label="EquaCert on GitHub for EquaCert">EquaCert on GitHub</a></div>
 <p class="source-locations">Sections 2.2, 3.3–3.4, 4, 5.1 and 7, Appendix B.2</p>
 </article>
-<article class="paper" data-topic="circuits" id="paper-2">
-<div class="meta"><span class="pub-number">[2]</span><strong class="short">Clifford circuits in odd prime dimensions</strong><span>QPL 2026 · LIQCS 2026</span></div>
+<article class="paper" data-topic="circuits" data-keywords="Xiaoning Bian, Sarah Meng Li, Neil J. Ross, John van de Wetering, Yuming Zhao completeness rewriting normal form symplectic qudits" id="paper-2">
+<div class="meta"><span class="pub-number">[2]</span><strong class="short">Clifford circuits in odd prime dimensions</strong><span class="venue">QPL 2026 · LIQCS 2026</span><span class="resource-hits"></span></div>
 <h2>Can one rule book work for both five and seven levels?</h2>
 <div class="story">
 <figure><a href="assets/originals/02.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Clifford circuits in odd prime dimensions">
@@ -390,14 +436,14 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div></div>
 <p class="reading-note">The clock size stands for p. In each circuit all wires have the same odd prime dimension. The rules depend on p.</p>
 <div class="citation"><span class="paper-title">A Complete and Natural Rule Set for Multi-Qudit Clifford Circuits in All Odd Prime Dimensions</span><div class="authors">X. Bian, <strong>S.M. Li</strong>, N.J. Ross, J. van de Wetering, Y. Zhao</div></div>
-<div class="links"><a href="#role-rewriting" aria-label="My contribution for Clifford circuits in odd prime dimensions">My contribution</a><a href="https://arxiv.org/pdf/2609.40106" aria-label="Paper PDF for Clifford circuits in odd prime dimensions">Paper PDF</a>
+<div class="links"><a href="#role-rewriting" data-keywords="" aria-label="My contribution for Clifford circuits in odd prime dimensions">My contribution</a><a href="https://arxiv.org/pdf/2609.40106" aria-label="Paper PDF for Clifford circuits in odd prime dimensions">Paper PDF</a>
 <a class="single-sheet" aria-label="One-page illustration for Clifford circuits in odd prime dimensions" href="illustrated/02.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
 <a href="assets/originals/02.png" aria-label="HD artwork for Clifford circuits in odd prime dimensions" download="Sarah-Meng-Li-02.png">HD artwork · PNG</a>
-<a href="https://arxiv.org/abs/2609.40106" aria-label="arXiv for Clifford circuits in odd prime dimensions">arXiv</a><a href="#talk-3" aria-label="Talks for Clifford circuits in odd prime dimensions">Talks</a></div>
+<a href="https://arxiv.org/abs/2609.40106" data-keywords="2609.40106 2026" aria-label="arXiv for Clifford circuits in odd prime dimensions">arXiv</a><a href="#talk-3" data-keywords="" aria-label="Talks for Clifford circuits in odd prime dimensions">Talks</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Clifford circuits in odd prime dimensions">Agda proof on GitHub</a><a href="https://sarahmengli.com/s/qudit-slides-sarah.pdf" data-keywords="" aria-label="Slides for Clifford circuits in odd prime dimensions">Slides</a></div>
 <p class="source-locations">Sections 1.1–1.2 and 2.2.4, Figure 3, Proposition 3.13, Theorems 4.4 and 4.10</p>
 </article>
-<article class="paper" data-topic="circuits" id="paper-3">
-<div class="meta"><span class="pub-number">[3]</span><strong class="short">Qutrit Clifford circuits</strong><span>QPL 2025</span></div>
+<article class="paper" data-topic="circuits" data-keywords="Sarah Meng Li, Michele Mosca, Neil J. Ross, John van de Wetering, Yuming Zhao completeness rewriting qutrits" id="paper-3">
+<div class="meta"><span class="pub-number">[3]</span><strong class="short">Qutrit Clifford circuits</strong><span class="venue">QPL 2025</span><span class="resource-hits"></span></div>
 <h2>Can equivalent qutrit Clifford circuits be rewritten alike?</h2>
 <div class="story">
 <figure><a href="assets/originals/03.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Qutrit Clifford circuits">
@@ -409,14 +455,14 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div></div>
 <p class="reading-note">The tray stands for one standard form per operation. Here we consider qutrit Clifford circuits and keep track of the overall phase.</p>
 <div class="citation"><span class="paper-title">A Complete and Natural Rule Set for Multi-Qutrit Clifford Circuits</span><div class="authors"><strong>S.M. Li</strong>, M. Mosca, N.J. Ross, J. van de Wetering, Y. Zhao</div></div>
-<div class="links"><a href="#role-rewriting" aria-label="My contribution for Qutrit Clifford circuits">My contribution</a><a href="https://arxiv.org/pdf/2508.14670" aria-label="Paper PDF for Qutrit Clifford circuits">Paper PDF</a>
+<div class="links"><a href="#role-rewriting" data-keywords="" aria-label="My contribution for Qutrit Clifford circuits">My contribution</a><a href="https://arxiv.org/pdf/2508.14670" aria-label="Paper PDF for Qutrit Clifford circuits">Paper PDF</a>
 <a class="single-sheet" aria-label="One-page illustration for Qutrit Clifford circuits" href="illustrated/03.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
 <a href="assets/originals/03.png" aria-label="HD artwork for Qutrit Clifford circuits" download="Sarah-Meng-Li-03.png">HD artwork · PNG</a>
-<a href="https://arxiv.org/abs/2508.14670" aria-label="arXiv for Qutrit Clifford circuits">arXiv</a><a href="https://doi.org/10.4204/EPTCS.426.2" aria-label="Proceedings for Qutrit Clifford circuits">Proceedings</a><a href="https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing" aria-label="Slides for Qutrit Clifford circuits">Slides</a><a href="#talk-6" aria-label="Talks for Qutrit Clifford circuits">Talks</a></div>
+<a href="https://arxiv.org/abs/2508.14670" data-keywords="2508.14670 2025" aria-label="arXiv for Qutrit Clifford circuits">arXiv</a><a href="https://doi.org/10.4204/EPTCS.426.2" data-keywords="doi 10.4204/EPTCS.426.2" aria-label="Proceedings for Qutrit Clifford circuits">Proceedings</a><a href="https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing" data-keywords="" aria-label="Slides for Qutrit Clifford circuits">Slides</a><a href="#talk-6" data-keywords="" aria-label="Talks for Qutrit Clifford circuits">Talks</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Qutrit Clifford circuits">Agda proof on GitHub</a></div>
 <p class="source-locations">Figures 2–3, Proposition 3.9, Lemma 4.2, Proposition 4.3, Theorem 4.4 and Appendix E</p>
 </article>
-<article class="paper" data-topic="circuits" id="paper-4">
-<div class="meta"><span class="pub-number">[4]</span><strong class="short">Noise-aware CNOT synthesis</strong><span>Preprint · 2024</span></div>
+<article class="paper" data-topic="circuits" data-keywords="Dohun Kim, Minyoung Kim, Sarah Meng Li, Michele Mosca noise aware routing optimisation optimization NAPermRowCol" id="paper-4">
+<div class="meta"><span class="pub-number">[4]</span><strong class="short">Noise-aware CNOT synthesis</strong><span class="venue">Preprint · 2024</span><span class="resource-hits"></span></div>
 <h2>When is a longer route more reliable?</h2>
 <div class="story">
 <figure><a href="assets/originals/04.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Noise-aware CNOT synthesis">
@@ -428,14 +474,14 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div></div>
 <p class="reading-note">The shaky bridge is a noisy link. Our estimate assumes sequential CNOTs, Pauli noise and noiseless idle qubits.</p>
 <div class="citation"><span class="paper-title">Improving the Fidelity of CNOT Circuits on NISQ Hardware</span><div class="authors">D. Kim, M. Kim, <strong>S.M. Li</strong>, M. Mosca</div></div>
-<div class="links"><a href="#role-routing" aria-label="My contribution for Noise-aware CNOT synthesis">My contribution</a><a href="https://arxiv.org/pdf/2405.19891" aria-label="Paper PDF for Noise-aware CNOT synthesis">Paper PDF</a>
+<div class="links"><a href="#role-routing" data-keywords="" aria-label="My contribution for Noise-aware CNOT synthesis">My contribution</a><a href="https://arxiv.org/pdf/2405.19891" aria-label="Paper PDF for Noise-aware CNOT synthesis">Paper PDF</a>
 <a class="single-sheet" aria-label="One-page illustration for Noise-aware CNOT synthesis" href="illustrated/04.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
 <a href="assets/originals/04.png" aria-label="HD artwork for Noise-aware CNOT synthesis" download="Sarah-Meng-Li-04.png">HD artwork · PNG</a>
-<a href="https://arxiv.org/abs/2405.19891" aria-label="arXiv for Noise-aware CNOT synthesis">arXiv</a><a href="https://sarahmengli.com/s/IWQC_2024_final_version.pdf" aria-label="Slides for Noise-aware CNOT synthesis">Slides</a><a href="#talk-7" aria-label="Talks for Noise-aware CNOT synthesis">Talks</a><a href="#poster-2" aria-label="Poster for Noise-aware CNOT synthesis">Poster</a></div>
+<a href="https://arxiv.org/abs/2405.19891" data-keywords="2405.19891 2024" aria-label="arXiv for Noise-aware CNOT synthesis">arXiv</a><a href="https://sarahmengli.com/s/IWQC_2024_final_version.pdf" data-keywords="" aria-label="Slides for Noise-aware CNOT synthesis">Slides</a><a href="#talk-7" data-keywords="" aria-label="Talks for Noise-aware CNOT synthesis">Talks</a><a href="#poster-2" data-keywords="" aria-label="Poster for Noise-aware CNOT synthesis">Poster</a></div>
 <p class="source-locations">§2.4.2, §3.3, Definition 3.3, §§4–5, pp. 22–23 and 28–42</p>
 </article>
-<article class="paper" data-topic="circuits" id="paper-5">
-<div class="meta"><span class="pub-number">[5]</span><strong class="short">Exact Toffoli–Hadamard synthesis</strong><span>Reversible Computation 2023</span></div>
+<article class="paper" data-topic="circuits" data-keywords="Matthew Amy, Andrew N. Glaudell, Sarah Meng Li, Neil J. Ross Householder reflections exact synthesis" id="paper-5">
+<div class="meta"><span class="pub-number">[5]</span><strong class="short">Exact Toffoli–Hadamard synthesis</strong><span class="venue">Reversible Computation 2023</span><span class="resource-hits"></span></div>
 <h2>How can we hit a target exactly with a small set of gates?</h2>
 <div class="story">
 <figure><a href="assets/originals/05.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Exact Toffoli–Hadamard synthesis">
@@ -447,14 +493,14 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div></div>
 <p class="reading-note">The mirrors stand for Householder reflections. Each uses an original column, so earlier reflections do not complicate the next one.</p>
 <div class="citation"><span class="paper-title">Improved Synthesis of Toffoli-Hadamard Circuits</span><div class="authors">M. Amy, A.N. Glaudell, <strong>S.M. Li</strong>, N.J. Ross</div></div>
-<div class="links"><a href="#role-synthesis" aria-label="My contribution for Exact Toffoli–Hadamard synthesis">My contribution</a><a href="https://arxiv.org/pdf/2305.11305" aria-label="Paper PDF for Exact Toffoli–Hadamard synthesis">Paper PDF</a>
+<div class="links"><a href="#role-synthesis" data-keywords="" aria-label="My contribution for Exact Toffoli–Hadamard synthesis">My contribution</a><a href="https://arxiv.org/pdf/2305.11305" aria-label="Paper PDF for Exact Toffoli–Hadamard synthesis">Paper PDF</a>
 <a class="single-sheet" aria-label="One-page illustration for Exact Toffoli–Hadamard synthesis" href="illustrated/05.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
 <a href="assets/originals/05.png" aria-label="HD artwork for Exact Toffoli–Hadamard synthesis" download="Sarah-Meng-Li-05.png">HD artwork · PNG</a>
-<a href="https://arxiv.org/abs/2305.11305" aria-label="arXiv for Exact Toffoli–Hadamard synthesis">arXiv</a><a href="https://sarahmengli.com/s/PCMI_ImpSyn.pdf" aria-label="Slides for Exact Toffoli–Hadamard synthesis">Slides</a><a href="#talk-10" aria-label="Talks for Exact Toffoli–Hadamard synthesis">Talks</a></div>
+<a href="https://arxiv.org/abs/2305.11305" data-keywords="2305.11305 2023" aria-label="arXiv for Exact Toffoli–Hadamard synthesis">arXiv</a><a href="https://sarahmengli.com/s/PCMI_ImpSyn.pdf" data-keywords="" aria-label="Slides for Exact Toffoli–Hadamard synthesis">Slides</a><a href="#talk-10" data-keywords="" aria-label="Talks for Exact Toffoli–Hadamard synthesis">Talks</a></div>
 <p class="source-locations">§2, Definitions 3–5 and 10, §4, Propositions 3–6, §§5–6, pp. 2–4 and 6–13</p>
 </article>
-<article class="paper" data-topic="circuits" id="paper-6">
-<div class="meta"><span class="pub-number">[6]</span><strong class="short">Generators and relations</strong><span>QPL 2021</span></div>
+<article class="paper" data-topic="circuits" data-keywords="Sarah Meng Li, Neil J. Ross, Peter Selinger dyadic orthogonal matrices completeness" id="paper-6">
+<div class="meta"><span class="pub-number">[6]</span><strong class="short">Generators and relations</strong><span class="venue">QPL 2021</span><span class="resource-hits"></span></div>
 <h2>How can we prove that two recipes give the same matrix?</h2>
 <div class="story">
 <figure><a href="assets/originals/06.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Generators and relations">
@@ -466,14 +512,14 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div></div>
 <p class="reading-note">The square jig represents a four-coordinate operation. These are matrix identities, valid even when the dimension is not a power of two.</p>
 <div class="citation"><span class="paper-title">Generators and Relations for the Group Oₙ(ℤ[1/2])</span><div class="authors"><strong>S.M. Li</strong>, N.J. Ross, P. Selinger</div></div>
-<div class="links"><a href="#role-rewriting" aria-label="My contribution for Generators and relations">My contribution</a><a href="https://arxiv.org/pdf/2106.01175" aria-label="Paper PDF for Generators and relations">Paper PDF</a>
+<div class="links"><a href="#role-rewriting" data-keywords="" aria-label="My contribution for Generators and relations">My contribution</a><a href="https://arxiv.org/pdf/2106.01175" aria-label="Paper PDF for Generators and relations">Paper PDF</a>
 <a class="single-sheet" aria-label="One-page illustration for Generators and relations" href="illustrated/06.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
 <a href="assets/originals/06.png" aria-label="HD artwork for Generators and relations" download="Sarah-Meng-Li-06.png">HD artwork · PNG</a>
-<a href="https://arxiv.org/abs/2106.01175" aria-label="arXiv for Generators and relations">arXiv</a><a href="https://sarahmengli.com/s/intrel_QPL2021.pdf" aria-label="Slides for Generators and relations">Slides</a><a href="#talk-13" aria-label="Talks for Generators and relations">Talks</a></div>
+<a href="https://arxiv.org/abs/2106.01175" data-keywords="2106.01175 2021" aria-label="arXiv for Generators and relations">arXiv</a><a href="https://sarahmengli.com/s/intrel_QPL2021.pdf" data-keywords="" aria-label="Slides for Generators and relations">Slides</a><a href="#talk-13" data-keywords="" aria-label="Talks for Generators and relations">Talks</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Generators and relations">Agda proof on GitHub</a></div>
 <p class="source-locations">Definitions 2.3–2.6, Lemmas 3.1–3.4, Algorithm 1, Lemma 4.7 and Theorem 4.10</p>
 </article>
-<article class="paper" data-topic="qec" id="paper-7">
-<div class="meta"><span class="pub-number">[7]</span><strong class="short">CSS code morphing and switching</strong><span>QPL 2023</span></div>
+<article class="paper" data-topic="qec" data-keywords="Jiaxin Huang, Sarah Meng Li, Lia Yeh, Aleks Kissinger, Michele Mosca, Michael Vasmer gauge fixing ZX-calculus" id="paper-7">
+<div class="meta"><span class="pub-number">[7]</span><strong class="short">CSS code morphing and switching</strong><span class="venue">QPL 2023</span><span class="resource-hits"></span></div>
 <h2>Can we change the protection without disturbing the state?</h2>
 <div class="story">
 <figure><a href="assets/originals/07.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for CSS code morphing and switching">
@@ -485,14 +531,14 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div></div>
 <p class="reading-note">The star is the unknown state. Switching changes its container. Morphing changes how part of the container is built.</p>
 <div class="citation"><span class="paper-title">Graphical CSS Code Transformation Using ZX Calculus</span><div class="authors">J. Huang, <strong>S.M. Li</strong>, L. Yeh, A. Kissinger, M. Mosca, M. Vasmer</div></div>
-<div class="links"><a href="#role-switching" aria-label="My contribution for CSS code morphing and switching">My contribution</a><a href="https://arxiv.org/pdf/2307.02437" aria-label="Paper PDF for CSS code morphing and switching">Paper PDF</a>
+<div class="links"><a href="#role-switching" data-keywords="" aria-label="My contribution for CSS code morphing and switching">My contribution</a><a href="https://arxiv.org/pdf/2307.02437" aria-label="Paper PDF for CSS code morphing and switching">Paper PDF</a>
 <a class="single-sheet" aria-label="One-page illustration for CSS code morphing and switching" href="illustrated/07.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
 <a href="assets/originals/07.png" aria-label="HD artwork for CSS code morphing and switching" download="Sarah-Meng-Li-07.png">HD artwork · PNG</a>
-<a href="https://arxiv.org/abs/2307.02437" aria-label="arXiv for CSS code morphing and switching">arXiv</a><a href="https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf" aria-label="Slides for CSS code morphing and switching">Slides</a><a href="#talk-9" aria-label="Talks for CSS code morphing and switching">Talks</a><a href="#poster-4" aria-label="Posters for CSS code morphing and switching">Posters</a></div>
+<a href="https://arxiv.org/abs/2307.02437" data-keywords="2307.02437 2023" aria-label="arXiv for CSS code morphing and switching">arXiv</a><a href="https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf" data-keywords="" aria-label="Slides for CSS code morphing and switching">Slides</a><a href="#talk-9" data-keywords="" aria-label="Talks for CSS code morphing and switching">Talks</a><a href="#poster-4" data-keywords="" aria-label="Posters for CSS code morphing and switching">Posters</a></div>
 <p class="source-locations">§2.2, Lemma 2.1, §3 and §5, Figs. 6–8 (pp. 12–15)</p>
 </article>
-<article class="paper" data-topic="ftqc" id="paper-8">
-<div class="meta"><span class="pub-number">[8]</span><strong class="short">SpiderCSS</strong><span>Preprint · 2026</span></div>
+<article class="paper" data-topic="ftqc" data-keywords="Boldizsár Poór, Andrey Boris Khesin, Sarah Meng Li, Benjamin Rodatz, John van de Wetering, Richie Yeung fault equivalence ZX-calculus stabiliser state preparation" id="paper-8">
+<div class="meta"><span class="pub-number">[8]</span><strong class="short">SpiderCSS</strong><span class="venue">Preprint · 2026</span><span class="resource-hits"></span></div>
 <h2>Can we prepare a protected state without checking every fault pattern?</h2>
 <div class="story">
 <figure><a href="assets/originals/08.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for SpiderCSS">
@@ -504,14 +550,14 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div></div>
 <p class="reading-note">The quilt squares are smaller preparation circuits. The way we join them matters. The proof uses the paper’s CSS noise model.</p>
 <div class="citation"><span class="paper-title">SpiderCSS: Scalable Fault-Tolerant CSS State Preparation</span><div class="authors">B. Poór, A.B. Khesin, <strong>S.M. Li</strong>, B. Rodatz, J. van de Wetering, R. Yeung</div></div>
-<div class="links"><a href="#role-spidercss" aria-label="My contribution for SpiderCSS">My contribution</a><a href="https://arxiv.org/pdf/2610.03714" aria-label="Paper PDF for SpiderCSS">Paper PDF</a>
+<div class="links"><a href="#role-spidercss" data-keywords="" aria-label="My contribution for SpiderCSS">My contribution</a><a href="https://arxiv.org/pdf/2610.03714" aria-label="Paper PDF for SpiderCSS">Paper PDF</a>
 <a class="single-sheet" aria-label="One-page illustration for SpiderCSS" href="illustrated/08.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
 <a href="assets/originals/08.png" aria-label="HD artwork for SpiderCSS" download="Sarah-Meng-Li-08.png">HD artwork · PNG</a>
-<a href="https://arxiv.org/abs/2610.03714" aria-label="arXiv for SpiderCSS">arXiv</a><a href="#talk-2" aria-label="Talk for SpiderCSS">Talk</a></div>
+<a href="https://arxiv.org/abs/2610.03714" data-keywords="2610.03714 2026" aria-label="arXiv for SpiderCSS">arXiv</a><a href="#talk-2" data-keywords="" aria-label="Talk for SpiderCSS">Talk</a><a href="https://github.com/boldar99/spidercss" data-keywords="software source code python github repository repo" aria-label="SpiderCSS on GitHub for SpiderCSS">SpiderCSS on GitHub</a><a href="https://sarahmengli.com/s/SpiderState.pdf" data-keywords="" aria-label="SpiderState slides for SpiderCSS">SpiderState slides</a></div>
 <p class="source-locations">§II.A–D, §III, Figs. 5–8, §V and Table I (pp. 18–20)</p>
 </article>
-<article class="paper" data-topic="ftqc" id="paper-9">
-<div class="meta"><span class="pub-number">[9]</span><strong class="short">SpiderCat</strong><span>QPL 2026</span></div>
+<article class="paper" data-topic="ftqc" data-keywords="Andrey Boris Khesin, Sarah Meng Li, Boldizsár Poór, Benjamin Rodatz, John van de Wetering, Richie Yeung GHZ fault equivalence ZX-calculus" id="paper-9">
+<div class="meta"><span class="pub-number">[9]</span><strong class="short">SpiderCat</strong><span class="venue">QPL 2026</span><span class="resource-hits"></span></div>
 <h2>Can two faults leave three errors without warning?</h2>
 <div class="story">
 <figure><a href="assets/originals/09.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for SpiderCat">
@@ -523,14 +569,14 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div></div>
 <p class="reading-note">A single snag can tug several loops. We look for sparse graphs that rule out dangerous cuts within the chosen fault budget.</p>
 <div class="citation"><span class="paper-title">SpiderCat: Optimal Fault-Tolerant Cat State Preparation</span><div class="authors">A.B. Khesin, <strong>S.M. Li</strong>, B. Poór, B. Rodatz, J. van de Wetering, R. Yeung</div></div>
-<div class="links"><a href="#role-spidercat" aria-label="My contribution for SpiderCat">My contribution</a><a href="https://arxiv.org/pdf/2603.05391" aria-label="Paper PDF for SpiderCat">Paper PDF</a>
+<div class="links"><a href="#role-spidercat" data-keywords="" aria-label="My contribution for SpiderCat">My contribution</a><a href="https://arxiv.org/pdf/2603.05391" aria-label="Paper PDF for SpiderCat">Paper PDF</a>
 <a class="single-sheet" aria-label="One-page illustration for SpiderCat" href="illustrated/09.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
 <a href="assets/originals/09.png" aria-label="HD artwork for SpiderCat" download="Sarah-Meng-Li-09.png">HD artwork · PNG</a>
-<a href="https://arxiv.org/abs/2603.05391" aria-label="arXiv for SpiderCat">arXiv</a><a href="https://sarahmengli.com/s/SpiderCat-slides.pdf" aria-label="Slides for SpiderCat">Slides</a><a href="#talk-4" aria-label="Talks for SpiderCat">Talks</a><a href="https://boldar99.github.io/spidercat/" aria-label="SpiderCat software for SpiderCat">SpiderCat software</a></div>
+<a href="https://arxiv.org/abs/2603.05391" data-keywords="2603.05391 2026" aria-label="arXiv for SpiderCat">arXiv</a><a href="https://sarahmengli.com/s/SpiderCat-slides.pdf" data-keywords="" aria-label="Slides for SpiderCat">Slides</a><a href="#talk-4" data-keywords="" aria-label="Talks for SpiderCat">Talks</a><a href="https://boldar99.github.io/spidercat/" data-keywords="" aria-label="SpiderCat software for SpiderCat">SpiderCat software</a><a href="https://github.com/boldar99/spidercat" data-keywords="software source code python github repository repo" aria-label="SpiderCat on GitHub for SpiderCat">SpiderCat on GitHub</a></div>
 <p class="source-locations">Definition 2.4, §§4–6, Propositions 5.2–5.4 and Theorem 5.5, Appendix B</p>
 </article>
-<article class="paper" data-topic="circuits" id="paper-10">
-<div class="meta"><span class="pub-number">[10]</span><strong class="short">Compiling Clifford+T circuits</strong><span>IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems</span></div>
+<article class="paper" data-topic="circuits" data-keywords="Vlad Gheorghiu, Jiaxin Huang, Sarah Meng Li, Michele Mosca, Priyanka Mukhopadhyay TCAD 2023 routing optimisation optimization" id="paper-10">
+<div class="meta"><span class="pub-number">[10]</span><strong class="short">Compiling Clifford+T circuits</strong><span class="venue">IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems</span><span class="resource-hits"></span></div>
 <h2>Can we connect distant qubits without swapping them back and forth?</h2>
 <div class="story">
 <figure><a href="assets/originals/10.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Compiling Clifford+T circuits">
@@ -542,14 +588,14 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div></div>
 <p class="reading-note">The ribbon marks one section of the circuit. A branching tree connects the required locations while the qubit placement stays fixed.</p>
 <div class="citation"><span class="paper-title">Reducing the CNOT Count for Clifford+T Circuits on NISQ Architectures</span><div class="authors">V. Gheorghiu, J. Huang, <strong>S.M. Li</strong>, M. Mosca, P. Mukhopadhyay</div></div>
-<div class="links"><a href="#role-routing" aria-label="My contribution for Compiling Clifford+T circuits">My contribution</a><a href="https://arxiv.org/pdf/2011.12191" aria-label="Paper PDF for Compiling Clifford+T circuits">Paper PDF</a>
+<div class="links"><a href="#role-routing" data-keywords="" aria-label="My contribution for Compiling Clifford+T circuits">My contribution</a><a href="https://arxiv.org/pdf/2011.12191" aria-label="Paper PDF for Compiling Clifford+T circuits">Paper PDF</a>
 <a class="single-sheet" aria-label="One-page illustration for Compiling Clifford+T circuits" href="illustrated/10.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
 <a href="assets/originals/10.png" aria-label="HD artwork for Compiling Clifford+T circuits" download="Sarah-Meng-Li-10.png">HD artwork · PNG</a>
-<a href="https://arxiv.org/abs/2011.12191" aria-label="arXiv for Compiling Clifford+T circuits">arXiv</a><a href="https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf" aria-label="Slides for Compiling Clifford+T circuits">Slides</a><a href="#talk-12" aria-label="Talks for Compiling Clifford+T circuits">Talks</a></div>
+<a href="https://arxiv.org/abs/2011.12191" data-keywords="2011.12191 2020" aria-label="arXiv for Compiling Clifford+T circuits">arXiv</a><a href="https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf" data-keywords="" aria-label="Slides for Compiling Clifford+T circuits">Slides</a><a href="#talk-12" data-keywords="" aria-label="Talks for Compiling Clifford+T circuits">Talks</a><a href="https://github.com/SarahMLi/cnotcount" data-keywords="results dataset cnotcount github repository repo" aria-label="Benchmark data on GitHub for Compiling Clifford+T circuits">Benchmark data on GitHub</a></div>
 <p class="source-locations">Figure 1, §§2.2–2.3, §§3–4, Algorithms 4–6, pp. 3 and 6–19</p>
 </article>
-<article class="paper" data-topic="qec" id="paper-11">
-<div class="meta"><span class="pub-number">[11]</span><strong class="short">Three views of a stabiliser code</strong><span>QPL 2026 · Submission version</span></div>
+<article class="paper" data-topic="qec" data-keywords="Lia Yeh, Jiaxin Huang, Aleks Kissinger, Sarah Meng Li, John van de Wetering ZX-calculus stabilizer tableau" id="paper-11">
+<div class="meta"><span class="pub-number">[11]</span><strong class="short">Three views of a stabiliser code</strong><span class="venue">QPL 2026 · Submission version</span><span class="resource-hits"></span></div>
 <h2>Do a drawing, a circuit and a table describe the same encoder?</h2>
 <div class="story">
 <figure><a href="assets/originals/11.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Three views of a stabiliser code">
@@ -561,14 +607,14 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div></div>
 <p class="reading-note">The bow matters as much as the cat’s outline. To specify a Clifford encoder, we need the logical information as well as the checks.</p>
 <div class="citation"><span class="paper-title">A Three-Way Normal Form for Stabiliser Codes across ZX Diagrams, Circuits, and Tableaus</span><div class="authors">L. Yeh, J. Huang, A. Kissinger, <strong>S.M. Li</strong>, J. van de Wetering</div></div>
-<div class="links"><a href="#role-normal-form" aria-label="My contribution for Three views of a stabiliser code">My contribution</a><a href="https://qpl2026.github.io/assets/submissions/non-final/qpl2026-paper187.pdf" aria-label="QPL manuscript for Three views of a stabiliser code">QPL manuscript</a>
+<div class="links"><a href="#role-normal-form" data-keywords="" aria-label="My contribution for Three views of a stabiliser code">My contribution</a><a href="https://qpl2026.github.io/assets/submissions/non-final/qpl2026-paper187.pdf" aria-label="QPL manuscript for Three views of a stabiliser code">QPL manuscript</a>
 <a class="single-sheet" aria-label="One-page illustration for Three views of a stabiliser code" href="illustrated/11.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
 <a href="assets/originals/11.png" aria-label="HD artwork for Three views of a stabiliser code" download="Sarah-Meng-Li-11.png">HD artwork · PNG</a>
-<a href="https://hva-uva.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=dcc6f13c-73aa-46c9-a4e0-b48a00c71383&amp;start=1563.656377" aria-label="Recorded talk for Three views of a stabiliser code">Recorded talk</a><a href="https://www.cl.cam.ac.uk/research/cascade/events/2026-11-24-posters/pdf/yeh1.pdf" aria-label="Related poster for Three views of a stabiliser code">Related poster</a></div>
+<a href="https://hva-uva.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=dcc6f13c-73aa-46c9-a4e0-b48a00c71383&amp;start=1563.656377" data-keywords="video recording" aria-label="Recorded talk for Three views of a stabiliser code">Recorded talk</a><a href="https://www.cl.cam.ac.uk/research/cascade/events/2026-11-24-posters/pdf/yeh1.pdf" data-keywords="" aria-label="Related poster for Three views of a stabiliser code">Related poster</a></div>
 <p class="source-locations">QPL 2026 submission, Fig. 4, Def. 2.18, Theorems 4.1 and 5.1, Procedures 3–4 and §6.3</p>
 </article>
-<article class="paper" data-topic="circuits" id="paper-12">
-<div class="meta"><span class="pub-number">[12]</span><strong class="short">Dynamic qubit routing</strong><span>QPL 2022</span></div>
+<article class="paper" data-topic="circuits" data-keywords="Arianne Meijer-van de Griend, Sarah Meng Li PyZX PermRowCol" id="paper-12">
+<div class="meta"><span class="pub-number">[12]</span><strong class="short">Dynamic qubit routing</strong><span class="venue">QPL 2022</span><span class="resource-hits"></span></div>
 <h2>Why move the outputs back if we know where they are?</h2>
 <div class="story">
 <figure><a href="assets/originals/12.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Dynamic qubit routing">
@@ -580,10 +626,10 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div></div>
 <p class="reading-note">The parcels stay in their cubbies. Only their labels move. The compiler must carry the new locations into later gates or measurements.</p>
 <div class="citation"><span class="paper-title">Dynamic Qubit Routing with CNOT Circuit Synthesis for Quantum Compilation</span><div class="authors">A. Meijer-van de Griend, <strong>S.M. Li</strong></div></div>
-<div class="links"><a href="#role-routing" aria-label="My contribution for Dynamic qubit routing">My contribution</a><a href="https://arxiv.org/pdf/2205.00724" aria-label="Paper PDF for Dynamic qubit routing">Paper PDF</a>
+<div class="links"><a href="#role-routing" data-keywords="" aria-label="My contribution for Dynamic qubit routing">My contribution</a><a href="https://arxiv.org/pdf/2205.00724" aria-label="Paper PDF for Dynamic qubit routing">Paper PDF</a>
 <a class="single-sheet" aria-label="One-page illustration for Dynamic qubit routing" href="illustrated/12.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
 <a href="assets/originals/12.png" aria-label="HD artwork for Dynamic qubit routing" download="Sarah-Meng-Li-12.png">HD artwork · PNG</a>
-<a href="https://arxiv.org/abs/2205.00724" aria-label="arXiv for Dynamic qubit routing">arXiv</a><a href="#talk-11" aria-label="Talks for Dynamic qubit routing">Talks</a></div>
+<a href="https://arxiv.org/abs/2205.00724" data-keywords="2205.00724 2022" aria-label="arXiv for Dynamic qubit routing">arXiv</a><a href="#talk-11" data-keywords="" aria-label="Talks for Dynamic qubit routing">Talks</a><a href="https://github.com/Aerylia/pyzx/tree/rowcol" data-keywords="software source code python PermRowCol github repository repo" aria-label="PyZX on GitHub for Dynamic qubit routing">PyZX on GitHub</a><a href="https://sarahmengli.com/s/IQC_2022_QubitMapping.pptx" data-keywords="" aria-label="Slides for Dynamic qubit routing">Slides</a></div>
 <p class="source-locations">Figure 2, §§2.1–2.5, §3, Algorithm 1 and Appendix A, pp. 365–372 and 379–380</p>
 </article></div>
 </section>
@@ -646,12 +692,90 @@ function compact(on){
  $('#compact').setAttribute('aria-pressed',String(on));
 }
 $('#compact').onclick=()=>compact(!$('#paperlist').classList.contains('compact'));
-function filter(t){
- all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===t)));
- all('.paper').forEach(p=>{p.hidden=t!=='all'&&p.dataset.topic!==t});
- $('#filter-status').textContent=all('.paper:not([hidden])').length+' papers in view';
+// Index the rendered citations and descriptions once. Link targets and image
+// descriptions are deliberately excluded to avoid accidental keyword matches.
+const paperQuery=$('#paper-query'), clearQuery=$('#clear-query');
+const topics=all('[data-filter]');
+let currentTopic='all';
+
+function words(text){
+ return text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'')
+  .replace(/stabiliz/g,'stabilis').replace(/clifford\s*(?:\+|plus|\s)\s*t\b/g,'cliffordt')
+  .replace(/\b(?:https?:\/\/)?(?:www\.)?arxiv\.org\/(?:abs|pdf)\//g,'arxiv ')
+  .replace(/\b(?:https?:\/\/)?(?:dx\.)?doi\.org\//g,'doi ')
+  .replace(/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?\b/g,'$1')
+  .match(/[\p{L}\p{N}]+/gu)||[];
 }
-all('[data-filter]').forEach(b=>b.onclick=()=>filter(b.dataset.filter));
+function matches(tokens,term){
+ // Word starts allow partial names without finding “Ross” in “across”.
+ return term.length===1 ? tokens.includes(term) : tokens.some(word=>word.startsWith(term));
+}
+const paperIndex=all('.paper').map(paper=>{
+ const topic=paper.dataset.topic;
+ const topicName=topics.find(b=>b.dataset.filter===topic).textContent;
+ const text=Array.from(paper.querySelectorAll('.short,.venue,h2,.paper-title,.authors,.story-copy p'),el=>el.textContent);
+ const links=Array.from(paper.querySelectorAll('.links a'),a=>({
+  a,tokens:words(a.textContent+' '+(a.dataset.keywords||''))
+ }));
+ const tokens=words([topic,topicName,paper.dataset.keywords,...text].join(' '));
+ return {paper,topic,links,tokens:tokens.concat(...links.map(link=>link.tokens)),hits:paper.querySelector('.resource-hits')};
+});
+
+// Promote the relevant link next to the venue when looking for materials.
+// A clone keeps the originals in their exact order for the next search.
+const resourceWords=words('GitHub repo repository software code dataset data benchmark slides talk video recording poster Agda formalisation formalization arXiv DOI proceedings PDF');
+function filter(topic){
+ currentTopic=topic;
+ const query=paperQuery.value.trim();
+ const number=query.match(/^(?:#?(\d{1,2})|\[(\d+)\])$/);
+ const terms=words(query);
+ const requested=terms.filter(t=>t.length>=3&&matches(resourceWords,t));
+ let count=0, total=0;
+ topics.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===topic)));
+ for(const entry of paperIndex){
+  const {paper,tokens,hits,links}=entry;
+  const found=number ? paper.id==='paper-'+Number(number[1]||number[2]) :
+   (!query||terms.length>0&&terms.every(term=>matches(tokens,term)));
+  if(found)total++;
+  paper.hidden=!found||(topic!=='all'&&topic!==entry.topic);
+  if(!paper.hidden)count++;
+  hits.replaceChildren();
+  for(const {a,tokens:labels} of links){
+   const promote=!paper.hidden&&requested.some(t=>matches(labels,t));
+   a.hidden=false;
+   if(promote){
+    hits.append(a.cloneNode(true));
+    a.hidden=true;
+   }
+  }
+ }
+ clearQuery.hidden=!paperQuery.value;
+ $('#filter-status').textContent=count===1?'1 paper':count+' papers';
+ $('#no-papers').hidden=count!==0;
+ if(!count){
+  $('#search-hint').textContent=total?'This search matches papers in other topics.':'Try a surname, an arXiv ID or a resource such as slides or GitHub.';
+  $('#reset-papers').textContent=total?'Search all topics':'Show all papers';
+  $('#reset-papers').onclick=()=>{
+   if(!total)paperQuery.value='';
+   filter('all');
+   paperQuery.focus();
+  };
+ }
+}
+paperQuery.addEventListener('input',()=>filter(currentTopic));
+clearQuery.onclick=()=>{
+ paperQuery.value='';
+ filter(currentTopic);
+ paperQuery.focus();
+};
+paperQuery.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!e.isComposing&&paperQuery.value){
+  e.preventDefault();
+  clearQuery.click();
+ }
+});
+topics.forEach(b=>b.onclick=()=>filter(b.dataset.filter));
+
 function kind(t){
  all('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===t)));
  $('#talk-list').hidden=t!=='talk';$('#poster-list').hidden=t!=='poster'
@@ -659,7 +783,7 @@ function kind(t){
 all('[data-kind]').forEach(b=>b.onclick=()=>kind(b.dataset.kind));
 function saveView(){
  try{
-  history.replaceState({key:location.hash,y:window.scrollY,compact:$('#paperlist').classList.contains('compact'),filter:$('#topics [aria-pressed="true"]').dataset.filter,
+  history.replaceState({key:location.hash,y:window.scrollY,compact:$('#paperlist').classList.contains('compact'),filter:currentTopic,query:paperQuery.value,
    kind:$('#kinds [aria-pressed="true"]').dataset.kind,opened:all('.appearance[open]').map(d=>d.id)},'');
  }catch(e){ /* Local readers can restrict history changes. */ }
 }
@@ -672,9 +796,9 @@ function show(id,move=true){
  all('.page').forEach(el=>{el.hidden=el!==page});
  highlight(page.id==='home'?(target.closest('#research')?'research':'about'):page.id);
  if(page.id==='papers'){
-  filter(saved?saved.filter:'all');
+  paperQuery.value=saved?.query||'';
+  filter(saved?.filter||'all');
   compact(saved?Boolean(saved.compact):false);
-  if(!saved&&target.hidden)filter('all');
  }
  if(page.id==='talks'){
   kind(saved?saved.kind:id.startsWith('poster-')?'poster':'talk');
