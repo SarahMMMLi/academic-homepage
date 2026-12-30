@@ -21,7 +21,7 @@ def contact(record,github=False):
 def header():
     profile=about()
     links='\n'.join(contact(a) for a in profile['profiles'])
-    lead,body,zoo=map(inline,profile['paragraphs'])
+    lead,zoo=map(inline,profile['paragraphs'])
     return f"""<section id="about" aria-labelledby="name">
 <header class="profile">
 <div class="portrait"><img id="photo" src="assets/portrait.webp" width="1504" height="1128" alt="Sarah Meng Li"></div>
@@ -35,9 +35,7 @@ def header():
 <h2 id="about-title">About</h2>
 <div class="bio-copy">
 <p class="lead">{lead}</p>
-<p>{body}</p>
 <p class="zoo"><span class="gold-star" aria-hidden="true">★</span>{zoo}</p>
-<p>Beyond research, I enjoy photography, travelling, and cooking. You can find more on my <a class="personal" href="https://sarahmengli.com/" target="_blank" rel="noopener noreferrer">personal website <span aria-hidden="true">↗</span></a>.</p>
 </div></div></section>"""
 
 def guide_profile():

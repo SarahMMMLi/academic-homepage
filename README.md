@@ -8,8 +8,6 @@ PhD student in Computer Science · University of Amsterdam, QuSoft & CWI
 
 I work on **fault-tolerant quantum compilation**. How can we simplify a quantum circuit without changing what it does? How can we keep a single fault from spreading? I use algebra and ZX diagrams to study both questions.
 
-I’ve co-authored [12 papers](illustrated/Research-in-Pictures.pdf). I **led seven of these projects** and was a primary contributor to three others. My collaborators and I found [complete rewrite rules for Clifford circuits](illustrated/02.pdf) in every odd prime dimension. I set the research direction for [EquaCert](illustrated/01.pdf), which checks proofs about circuit identities. For fault-tolerant state preparation, I led the implementation of [SpiderCat](illustrated/09.pdf) and co-developed the theory behind [SpiderCSS](illustrated/08.pdf).
-
 I created and curate the [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/), an interactive guide to circuit synthesis, rewrite rules and open problems.
 
 ## Research

@@ -171,7 +171,10 @@ def run(root):
     from xml.etree import ElementTree
     about = json.loads((root/'data/about.json').read_text(encoding="utf-8"))
     bio = html.partition('<section id="about"')[2].partition('<section id="research"')[0]
-    require(bool(bio) and 'id="about-title"' in bio and 'led seven' in bio, 'About must precede Research')
+    require(bool(bio) and 'id="about-title"' in bio, 'About must precede Research')
+    require('<p class="lead">' in bio and 'Quantum Circuit Zoo' in bio, 'Missing research introduction or Zoo')
+    nav = html.partition('<nav aria-label="Main">')[2].partition('</nav>')[0]
+    require('Beyond Research' in nav and 'href="https://sarahmengli.com/"' in nav, 'Missing Beyond Research link')
     require(len(about['profiles']) == 7, 'Expected seven profile links')
     guide = (root/'README.md').read_text(encoding='utf-8')
     for key,label,href in about['profiles']:

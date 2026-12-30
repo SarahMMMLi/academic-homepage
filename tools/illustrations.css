@@ -98,13 +98,11 @@
  nav .sections{gap:clamp(.65rem,3.8vw,1.3rem)}
  nav a{font-size:clamp(.89rem,3.7vw,1rem)}
 }
-@media(max-width:480px){
- nav .sections{gap:2.4vw}
+@media(max-width:580px){
+ nav .sections{gap:2.4vw;flex:1 0 auto;justify-content:space-evenly}
  nav .cv span{display:none}
 }
 @media(max-width:370px){
- nav{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}
- nav .sections{display:contents}
  nav a{font-size:.875rem}
  .profile .contacts{margin:.44rem 0 0}
  .focus-line{gap:.3rem}
