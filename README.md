@@ -6,7 +6,9 @@ PhD student in Computer Science · University of Amsterdam, QuSoft & CWI
 
 ## About
 
-I work on **fault-tolerant quantum compilation**. How can we simplify a quantum circuit without changing what it does? How can we keep a single fault from spreading? I use algebra and ZX diagrams to study both questions.
+I work on **fault-tolerant quantum compilation**.
+
+How can we simplify a quantum circuit without changing what it does? How can we keep a single fault from spreading? I use algebra and ZX diagrams to study both questions.
 
 I created and curate the [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/), an interactive guide to circuit synthesis, rewrite rules and open problems.
 
