@@ -198,11 +198,14 @@ def run(root):
             require(article.count('href="'+escape(href)+'"') == 1, 'Missing or duplicate link in '+ident+' '+href)
             if href.startswith('https://'):
                 require(']('+href+')' in citation, 'Missing resource in GitHub guide for '+ident+' '+href)
-    zoo = html.partition('id="zoo"')[2].partition('</aside>')[0]
-    for entry in json.loads((root/'data/zoo.json').read_text(encoding="utf-8")):
+    zoo = json.loads((root/'data/zoo.json').read_text(encoding="utf-8"))
+    require('href="'+escape(zoo[0]['href'])+'"' in bio, 'Missing Zoo link in About')
+    for entry in zoo:
         href = entry['href']
-        require('href="'+escape(href)+'"' in zoo and ']('+href+')' in guide, 'Missing Zoo resource '+href)
-    print('Paper search, per-paper resources and Zoo links verified on the site and in the GitHub guide')
+        require(']('+href+')' in guide, 'Missing Zoo resource in GitHub guide '+href)
+    research = html.partition('<section id="research"')[2].partition('<section id="papers"')[0]
+    require('Research resources' not in research and 'id="zoo"' not in research, 'Unexpected resource blocks below Research')
+    print('Paper search, per-paper resources and Zoo links in About and the GitHub guide verified')
     focus = html.partition('<div class="focus-list">')[2].partition('<section class="area"')[0]
     require(page.counts['focus'] == 3, 'Expected three research directions')
     require('assets/cover.' not in html + guide, 'Unexpected cover illustration')
@@ -275,7 +278,8 @@ def run(root):
         require(any(tag in ('img','source') and path == preview for tag, key, path in refs), paper+' missing image '+preview)
     combined = 'illustrated/Research-in-Pictures.pdf'
     file_check(combined)
-    require(('a','href',combined) in page.assets, 'Missing link to '+combined)
+    intro = html.partition('<section id="papers"')[2].partition('</header>')[0]
+    require('href="'+combined+'"' in intro, 'Missing illustrated collection in Papers')
     check_js(scripts)
     for message in warnings:
         print('WARN',message)

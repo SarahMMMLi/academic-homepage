@@ -31,19 +31,6 @@ def link(item,topic):
     tags = escape(" ".join(tags).strip())
     return f'<a href="{href}" data-keywords="{tags}" aria-label="{label} for {topic}">{label}</a>'
 
-def zoo_resources():
-    project, *links = json.loads(read('data/zoo.json'))
-    def anchor(item):
-        lang = ' lang="zh-Hans"' if item['label'] == '中文导览' else ''
-        return f'<a{lang} href="{escape(item["href"])}">{escape(item["label"])}</a>'
-    tours = ''.join(map(anchor, links[:3]))
-    topics = ''.join(map(anchor, links[3:]))
-    return f'''<aside id="zoo" aria-labelledby="zoo-heading" class="resources zoo-resources">
-<h2 id="zoo-heading">{anchor(project)}</h2>
-<div class="links" role="group" aria-label="Map and tours">{tours}</div>
-<div class="links zoo-topics" role="group" aria-label="Browse the Zoo">{topics}</div>
-</aside>'''
-
 def article(item):
     p = {k: escape(str(v)) for k, v in item.items() if k != 'links'}
     n, i = p['number'], p['id']
@@ -80,7 +67,7 @@ def main():
     papers = json.loads(read('data/papers.json'))
     assert len(set(p['id'] for p in papers)) == len(papers)
     html = read('tools/layout.html')
-    pieces = {'PROFILE':header(), 'ZOO':zoo_resources(), 'SEARCH':read('tools/paper-search.js'), 'PAPERS': '\n'.join(map(article,papers)), 'TALKS':read('data/talks.html'),
+    pieces = {'PROFILE':header(), 'SEARCH':read('tools/paper-search.js'), 'PAPERS': '\n'.join(map(article,papers)), 'TALKS':read('data/talks.html'),
               'POSTERS':read('data/posters.html'), 'STYLES':read('tools/illustrations.css')}
     for name,value in pieces.items():
         key = '@@'+name+'@@'
