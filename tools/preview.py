@@ -14,7 +14,7 @@ html=re.sub(r'<a [^>]*href="illustrated/[^"]+\.pdf"[^>]*>[^<]*</a>','',html)
 html=re.sub(r'<a href="assets/originals/\d+.png" download="[^"]+"[^>]*>[^<]*</a>','',html)
 html=re.sub(r'<a href="assets/originals/\d+.png" aria-label="HD artwork[^"]+"[^>]*>[^<]*</a>','',html)
 html=re.sub(r'<a href="assets/originals/(\d+).png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for ([^"]+)">',r'<a class="enlarge" href="#art-dialog" aria-label="View full-resolution illustration for \2">',html)
-html=html.replace('assets/cover.webp',data('assets/cover.webp')).replace('assets/portrait.webp',data('assets/portrait.webp'))
+html=html.replace('assets/portrait.webp',data('assets/portrait.webp'))
 html=html.replace('assets/Sarah-Meng-Li-CV.pdf',data('assets/Sarah-Meng-Li-CV.pdf'))
 for i in range(1,13):
     p=f'assets/preview/{i:02}.webp'

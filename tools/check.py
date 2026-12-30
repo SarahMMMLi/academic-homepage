@@ -203,7 +203,13 @@ def run(root):
         href = entry['href']
         require('href="'+escape(href)+'"' in zoo and ']('+href+')' in guide, 'Missing Zoo resource '+href)
     print('Paper search, per-paper resources and Zoo links verified on the site and in the GitHub guide')
-    topics = len(page.topics) or page.counts['focus']
+    focus = html.partition('<div class="focus-list">')[2].partition('<section class="area"')[0]
+    require(page.counts['focus'] == 3, 'Expected three research directions')
+    require('assets/cover.' not in html + guide, 'Unexpected cover illustration')
+    for area, paper in [('circuits',10), ('qec',7), ('ftqc',9)]:
+        row = focus.partition('href="#'+area+'"')[2].partition('</section>')[0]
+        require('href="#paper-'+str(paper)+'"' in row, 'Missing question link for '+area)
+    topics = len(page.topics)
     require(topics == 3, 'Expected 3 topics, found '+str(page.topics))
     for label, count in [('talk',54), ('poster',8)]:
         require(page.counts[label] == count, 'Expected %d %s appearances, found %d' % (count,label,page.counts[label]))

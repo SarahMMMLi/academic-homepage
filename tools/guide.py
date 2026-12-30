@@ -8,7 +8,6 @@ def write_guide():
     zoo = json.loads((ROOT/'data/zoo.json').read_text(encoding="utf-8"))
     sections={'circuits':'Quantum circuits','qec':'Quantum error correction','ftqc':'Fault-tolerant quantum computing'}
     out=['# Sarah Meng Li', *guide_profile(),
-         '[![A mouse and a cat cross a river, protect a star and inspect a fault in a strand of yarn.](assets/cover.webp)](illustrated/Research-in-Pictures.pdf)',
          '[All illustrated papers](illustrated/Research-in-Pictures.pdf) · [CV](assets/Sarah-Meng-Li-CV.pdf)',
          ' · '.join(f'[{title}](#{title.lower().replace(" ","-")})' for title in sections.values())]
     for topic,title in sections.items():

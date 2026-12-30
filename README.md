@@ -14,8 +14,6 @@ I created and curate the [Quantum Circuit Zoo](https://qc-outreach.github.io/qua
 
 ## Research
 
-[![A mouse and a cat cross a river, protect a star and inspect a fault in a strand of yarn.](assets/cover.webp)](illustrated/Research-in-Pictures.pdf)
-
 [All illustrated papers](illustrated/Research-in-Pictures.pdf) · [CV](assets/Sarah-Meng-Li-CV.pdf)
 
 [Quantum circuits](#quantum-circuits) · [Quantum error correction](#quantum-error-correction) · [Fault-tolerant quantum computing](#fault-tolerant-quantum-computing)
