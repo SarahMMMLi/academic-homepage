@@ -6,6 +6,9 @@ let currentTopic='all';
 
 function words(text){
  return text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'')
+  .replace(/\bsummaries\b/g,'summary').replace(/\b(video|poster|api|recording)s\b/g,'$1')
+  .replace(/\b(?:1|one)[ -]page summary\b/g,'summary1 one page')
+  .replace(/\b(?:3|three)[ -]page summary\b/g,'summary3 three page')
   .replace(/stabiliz/g,'stabilis').replace(/clifford\s*(?:\+|plus|\s)\s*t\b/g,'cliffordt')
   .replace(/\b(?:https?:\/\/)?(?:www\.)?arxiv\.org\/(?:abs|pdf)\//g,'arxiv ')
   .replace(/\b(?:https?:\/\/)?(?:dx\.)?doi\.org\//g,'doi ')
@@ -29,7 +32,7 @@ const paperIndex=all('.paper').map(paper=>{
 
 // Promote the relevant link next to the venue when looking for materials.
 // A clone keeps the originals in their exact order for the next search.
-const resourceWords=words('GitHub repo repository software code dataset data benchmark slides talk video recording poster Agda formalisation formalization arXiv DOI proceedings PDF');
+const resourceWords=words('GitHub repo repository software code dataset data benchmark slides talk video recording poster Agda formalisation formalization arXiv DOI proceedings PDF summary1 summary3 supplement thesis API YouTube Zoo');
 function filter(topic){
  currentTopic=topic;
  const query=paperQuery.value.trim();
@@ -47,7 +50,7 @@ function filter(topic){
   if(!paper.hidden)count++;
   hits.replaceChildren();
   for(const {a,tokens:labels} of links){
-   const promote=!paper.hidden&&requested.some(t=>matches(labels,t));
+   const promote=!paper.hidden&&!a.hash.startsWith('#poster-')&&requested.some(t=>matches(labels,t));
    a.hidden=false;
    if(promote){
     hits.append(a.cloneNode(true));

@@ -190,13 +190,19 @@ def run(root):
     require(html.count('class="resource-hits"') == len(page.papers), 'Missing paper resource slots')
     for item in json.loads((root/'data/papers.json').read_text(encoding="utf-8")):
         ident = 'paper-'+str(item['id'])
-        article = html.partition('id="'+ident+'"')[0].rpartition('<article ')[2]
-        require(escape(item.get('author_names','')) in article, 'Search author names out of date for '+ident)
-        for link in item['links']:
-            if link['href'].startswith('https://github.com/'):
-                require(link['href'] in guide, 'Missing repository in overview for '+ident)
-                require('href="'+escape(link['href'])+'"' in html, 'Missing repository on site for '+ident)
-    print('Paper search controls, index and GitHub resources verified')
+        start, _, body = html.partition('id="'+ident+'"')
+        require(escape(item.get('author_names','')) in start.rpartition('<article ')[2], 'Search author names out of date for '+ident)
+        article = body.partition('</article>')[0]
+        citation = guide.partition(f"**[{item['id']}] ")[2].partition('\n\n')[0]
+        for href in [item['source']] + [link['href'] for link in item['links']]:
+            require(article.count('href="'+escape(href)+'"') == 1, 'Missing or duplicate link in '+ident+' '+href)
+            if href.startswith('https://'):
+                require(']('+href+')' in citation, 'Missing resource in GitHub guide for '+ident+' '+href)
+    zoo = html.partition('id="zoo"')[2].partition('</aside>')[0]
+    for entry in json.loads((root/'data/zoo.json').read_text(encoding="utf-8")):
+        href = entry['href']
+        require('href="'+escape(href)+'"' in zoo and ']('+href+')' in guide, 'Missing Zoo resource '+href)
+    print('Paper search, per-paper resources and Zoo links verified on the site and in the GitHub guide')
     topics = len(page.topics) or page.counts['focus']
     require(topics == 3, 'Expected 3 topics, found '+str(page.topics))
     for label, count in [('talk',54), ('poster',8)]:

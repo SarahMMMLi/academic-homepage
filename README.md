@@ -39,7 +39,8 @@ A checked proof needs both a faithful statement and a valid chain of steps. A pr
 
 **[1] EquaCert: Verifying Completeness Results for Quantum Circuits in Agda**  
 X. Bian, S.M. Li, J. van de Wetering, Y. Feng  
-[One-page illustration](illustrated/01.pdf) · [Read the paper](https://arxiv.org/pdf/2612.27300) · [Full-resolution PNG](assets/originals/01.png) · [EquaCert on GitHub](https://github.com/qc-outreach/EquaCert)
+[Read the paper](https://arxiv.org/pdf/2612.27300) · [arXiv](https://arxiv.org/abs/2612.27300) · [EquaCert on GitHub](https://github.com/qc-outreach/EquaCert) · [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/)<br>
+[One-page illustration](illustrated/01.pdf) · [Full-resolution PNG](assets/originals/01.png)
 
 ### Can one rule book work for both five and seven levels?
 
@@ -58,7 +59,8 @@ The clock size stands for p. In each circuit all wires have the same odd prime d
 
 **[2] A Complete and Natural Rule Set for Multi-Qudit Clifford Circuits in All Odd Prime Dimensions**  
 X. Bian, S.M. Li, N.J. Ross, J. van de Wetering, Y. Zhao  
-[One-page illustration](illustrated/02.pdf) · [Read the paper](https://arxiv.org/pdf/2609.40106) · [Full-resolution PNG](assets/originals/02.png) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda) · [Slides](https://sarahmengli.com/s/qudit-slides-sarah.pdf)
+[Read the paper](https://arxiv.org/pdf/2609.40106) · [arXiv](https://arxiv.org/abs/2609.40106) · [Three-page summary](https://sarahmengli.com/s/qudit-ext-abs.pdf) · [Slides](https://sarahmengli.com/s/qudit-slides-sarah.pdf) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda)<br>
+[One-page illustration](illustrated/02.pdf) · [Full-resolution PNG](assets/originals/02.png)
 
 ### Can equivalent qutrit Clifford circuits be rewritten alike?
 
@@ -77,7 +79,8 @@ The tray stands for one standard form per operation. Here we consider qutrit Cli
 
 **[3] A Complete and Natural Rule Set for Multi-Qutrit Clifford Circuits**  
 S.M. Li, M. Mosca, N.J. Ross, J. van de Wetering, Y. Zhao  
-[One-page illustration](illustrated/03.pdf) · [Read the paper](https://arxiv.org/pdf/2508.14670) · [Full-resolution PNG](assets/originals/03.png) · [Slides](https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda)
+[Read the paper](https://arxiv.org/pdf/2508.14670) · [arXiv](https://arxiv.org/abs/2508.14670) · [Proceedings](https://doi.org/10.4204/EPTCS.426.2) · [Supplement](https://cgi.cse.unsw.edu.au/~eptcs/Published/QPL2025/Papers/101/anc/supplement.pdf) · [Slides](https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda)<br>
+[One-page illustration](illustrated/03.pdf) · [Full-resolution PNG](assets/originals/03.png)
 
 ### When is a longer route more reliable?
 
@@ -96,7 +99,8 @@ The shaky bridge is a noisy link. Our estimate assumes sequential CNOTs, Pauli n
 
 **[4] Improving the Fidelity of CNOT Circuits on NISQ Hardware**  
 D. Kim, M. Kim, S.M. Li, M. Mosca  
-[One-page illustration](illustrated/04.pdf) · [Read the paper](https://arxiv.org/pdf/2405.19891) · [Full-resolution PNG](assets/originals/04.png) · [Slides](https://sarahmengli.com/s/IWQC_2024_final_version.pdf)
+[Read the paper](https://arxiv.org/pdf/2405.19891) · [arXiv](https://arxiv.org/abs/2405.19891) · [Slides](https://sarahmengli.com/s/IWQC_2024_final_version.pdf) · [Poster PDF](https://sarahmengli.com/s/QPL_routing_2024_v2.pdf)<br>
+[One-page illustration](illustrated/04.pdf) · [Full-resolution PNG](assets/originals/04.png)
 
 ### How can we hit a target exactly with a small set of gates?
 
@@ -115,7 +119,8 @@ The mirrors stand for Householder reflections. Each uses an original column, so 
 
 **[5] Improved Synthesis of Toffoli-Hadamard Circuits**  
 M. Amy, A.N. Glaudell, S.M. Li, N.J. Ross  
-[One-page illustration](illustrated/05.pdf) · [Read the paper](https://arxiv.org/pdf/2305.11305) · [Full-resolution PNG](assets/originals/05.png) · [Slides](https://sarahmengli.com/s/PCMI_ImpSyn.pdf)
+[Read the paper](https://arxiv.org/pdf/2305.11305) · [arXiv](https://arxiv.org/abs/2305.11305) · [Slides](https://sarahmengli.com/s/PCMI_ImpSyn.pdf) · [Related poster · VCQ 2022](https://sarahmengli.com/s/VCQ_2022_Poster.pdf) · [Video](https://www.youtube.com/watch?v=PLh0BoWJRmo)<br>
+[One-page illustration](illustrated/05.pdf) · [Full-resolution PNG](assets/originals/05.png)
 
 ### How can we prove that two recipes give the same matrix?
 
@@ -134,7 +139,8 @@ The square jig represents a four-coordinate operation. These are matrix identiti
 
 **[6] Generators and Relations for the Group Oₙ(ℤ[1/2])**  
 S.M. Li, N.J. Ross, P. Selinger  
-[One-page illustration](illustrated/06.pdf) · [Read the paper](https://arxiv.org/pdf/2106.01175) · [Full-resolution PNG](assets/originals/06.png) · [Slides](https://sarahmengli.com/s/intrel_QPL2021.pdf) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda)
+[Read the paper](https://arxiv.org/pdf/2106.01175) · [arXiv](https://arxiv.org/abs/2106.01175) · [Slides](https://sarahmengli.com/s/intrel_QPL2021.pdf) · [Video](https://www.youtube.com/watch?v=1P9_vbXdHEE) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda)<br>
+[One-page illustration](illustrated/06.pdf) · [Full-resolution PNG](assets/originals/06.png)
 
 ### Can we connect distant qubits without swapping them back and forth?
 
@@ -153,7 +159,8 @@ The ribbon marks one section of the circuit. A branching tree connects the requi
 
 **[10] Reducing the CNOT Count for Clifford+T Circuits on NISQ Architectures**  
 V. Gheorghiu, J. Huang, S.M. Li, M. Mosca, P. Mukhopadhyay  
-[One-page illustration](illustrated/10.pdf) · [Read the paper](https://arxiv.org/pdf/2011.12191) · [Full-resolution PNG](assets/originals/10.png) · [Slides](https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf) · [Benchmark data on GitHub](https://github.com/SarahMLi/cnotcount)
+[Read the paper](https://arxiv.org/pdf/2011.12191) · [arXiv](https://arxiv.org/abs/2011.12191) · [Slides](https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf) · [Video](https://www.youtube.com/watch?v=pn78Hy87Gcg) · [Benchmark data on GitHub](https://github.com/SarahMLi/cnotcount)<br>
+[One-page illustration](illustrated/10.pdf) · [Full-resolution PNG](assets/originals/10.png)
 
 ### Why move the outputs back if we know where they are?
 
@@ -172,7 +179,8 @@ The parcels stay in their cubbies. Only their labels move. The compiler must car
 
 **[12] Dynamic Qubit Routing with CNOT Circuit Synthesis for Quantum Compilation**  
 A. Meijer-van de Griend, S.M. Li  
-[One-page illustration](illustrated/12.pdf) · [Read the paper](https://arxiv.org/pdf/2205.00724) · [Full-resolution PNG](assets/originals/12.png) · [PyZX on GitHub](https://github.com/Aerylia/pyzx/tree/rowcol) · [Slides](https://sarahmengli.com/s/IQC_2022_QubitMapping.pptx)
+[Read the paper](https://arxiv.org/pdf/2205.00724) · [arXiv](https://arxiv.org/abs/2205.00724) · [PyZX on GitHub](https://github.com/Aerylia/pyzx/tree/rowcol) · [Slides](https://sarahmengli.com/s/IQC_2022_QubitMapping.pptx)<br>
+[One-page illustration](illustrated/12.pdf) · [Full-resolution PNG](assets/originals/12.png)
 
 ## Quantum error correction
 
@@ -193,7 +201,8 @@ The star is the unknown state. Switching changes its container. Morphing changes
 
 **[7] Graphical CSS Code Transformation Using ZX Calculus**  
 J. Huang, S.M. Li, L. Yeh, A. Kissinger, M. Mosca, M. Vasmer  
-[One-page illustration](illustrated/07.pdf) · [Read the paper](https://arxiv.org/pdf/2307.02437) · [Full-resolution PNG](assets/originals/07.png) · [Slides](https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf)
+[Read the paper](https://arxiv.org/pdf/2307.02437) · [arXiv](https://arxiv.org/abs/2307.02437) · [Master’s thesis](https://uwspace.uwaterloo.ca/handle/10012/20193) · [Slides](https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf) · [Poster PDF](https://sarahmengli.com/s/ZX-CSSPoster.pdf)<br>
+[One-page illustration](illustrated/07.pdf) · [Full-resolution PNG](assets/originals/07.png)
 
 ### Do a drawing, a circuit and a table describe the same encoder?
 
@@ -212,7 +221,8 @@ The bow matters as much as the cat’s outline. To specify a Clifford encoder, w
 
 **[11] A Three-Way Normal Form for Stabiliser Codes across ZX Diagrams, Circuits, and Tableaus**  
 L. Yeh, J. Huang, A. Kissinger, S.M. Li, J. van de Wetering  
-[One-page illustration](illustrated/11.pdf) · [Read the paper](https://qpl2026.github.io/assets/submissions/non-final/qpl2026-paper187.pdf) · [Full-resolution PNG](assets/originals/11.png)
+[Read the paper](https://qpl2026.github.io/assets/submissions/non-final/qpl2026-paper187.pdf) · [Recorded talk](https://hva-uva.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=dcc6f13c-73aa-46c9-a4e0-b48a00c71383&start=1563.656377) · [Related poster](https://www.cl.cam.ac.uk/research/cascade/events/2026-11-24-posters/pdf/yeh1.pdf)<br>
+[One-page illustration](illustrated/11.pdf) · [Full-resolution PNG](assets/originals/11.png)
 
 ## Fault-tolerant quantum computing
 
@@ -233,7 +243,8 @@ The quilt squares are smaller preparation circuits. The way we join them matters
 
 **[8] SpiderCSS: Scalable Fault-Tolerant CSS State Preparation**  
 B. Poór, A.B. Khesin, S.M. Li, B. Rodatz, J. van de Wetering, R. Yeung  
-[One-page illustration](illustrated/08.pdf) · [Read the paper](https://arxiv.org/pdf/2610.03714) · [Full-resolution PNG](assets/originals/08.png) · [SpiderCSS on GitHub](https://github.com/boldar99/spidercss) · [SpiderState slides](https://sarahmengli.com/s/SpiderState.pdf)
+[Read the paper](https://arxiv.org/pdf/2610.03714) · [arXiv](https://arxiv.org/abs/2610.03714) · [SpiderState slides](https://sarahmengli.com/s/SpiderState.pdf) · [SpiderCSS API](https://boldar99.github.io/spidercss/) · [SpiderCSS on GitHub](https://github.com/boldar99/spidercss)<br>
+[One-page illustration](illustrated/08.pdf) · [Full-resolution PNG](assets/originals/08.png)
 
 ### Can two faults leave three errors without warning?
 
@@ -252,8 +263,15 @@ A single snag can tug several loops. We look for sparse graphs that rule out dan
 
 **[9] SpiderCat: Optimal Fault-Tolerant Cat State Preparation**  
 A.B. Khesin, S.M. Li, B. Poór, B. Rodatz, J. van de Wetering, R. Yeung  
-[One-page illustration](illustrated/09.pdf) · [Read the paper](https://arxiv.org/pdf/2603.05391) · [Full-resolution PNG](assets/originals/09.png) · [Slides](https://sarahmengli.com/s/SpiderCat-slides.pdf) · [SpiderCat on GitHub](https://github.com/boldar99/spidercat)
+[Read the paper](https://arxiv.org/pdf/2603.05391) · [arXiv](https://arxiv.org/abs/2603.05391) · [One-page summary](https://sarahmengli.com/s/cat-state-prep-one-page.pdf) · [Three-page summary](https://sarahmengli.com/s/cat-state-prep-three-page.pdf) · [Slides](https://sarahmengli.com/s/SpiderCat-slides.pdf) · [Poster PDF](https://sarahmengli.com/s/SpiderCat-Print-Ready.pdf) · [SpiderCat API](https://boldar99.github.io/spidercat/) · [SpiderCat on GitHub](https://github.com/boldar99/spidercat)<br>
+[One-page illustration](illustrated/09.pdf) · [Full-resolution PNG](assets/originals/09.png)
+
+## [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/)
+
+[Zoo map](https://qc-outreach.github.io/quantum-circuit-zoo/#zoo-map) · [English tour](https://youtu.be/XRixqoJ3iJU) · [中文导览](https://youtu.be/-1sx6qKggA4)
+
+[Circuit families](https://qc-outreach.github.io/quantum-circuit-zoo/#families/all) · [Rewrite rules](https://qc-outreach.github.io/quantum-circuit-zoo/#rules/all) · [Completeness](https://qc-outreach.github.io/quantum-circuit-zoo/#map/ct/2) · [Synthesis](https://qc-outreach.github.io/quantum-circuit-zoo/#synthesis) · [Normal forms](https://qc-outreach.github.io/quantum-circuit-zoo/#normal-forms) · [Open problems](https://qc-outreach.github.io/quantum-circuit-zoo/#open)
 
 ---
 
-For live search, open `index.html` in the downloaded project and choose **Papers**. Try `SpiderCat slides`, `GitHub` or a coauthor’s name. See [editing and export notes](tools/EDITING.md).
+[Search the papers and resources](https://sarahmmmli.github.io/academic-homepage/#papers). Try `SpiderCat slides`, `GitHub` or a coauthor’s name. See [editing and export notes](tools/EDITING.md).

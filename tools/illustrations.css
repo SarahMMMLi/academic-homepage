@@ -140,3 +140,20 @@
  .search-field{padding-left:.6rem;gap:.42rem}
 }
 @media print{.paper-search,#reset-papers{display:none}}
+
+/* Keep research files adjacent to the citation. Presentations and artwork follow. */
+.paper .paper-materials{margin-top:.62rem}
+.paper .paper-materials>a:first-child{font-weight:650}
+.paper .paper-extras{margin-top:.06rem;font-size:.925rem}
+.paper .paper-extras a:not(.single-sheet){color:var(--sub)}
+.paper .paper-extras a:is(:hover,:focus-visible){color:var(--berry)}
+.zoo-resources{gap:.45rem 1.7rem;padding-block:1.35rem}
+.zoo-resources h2{font-size:1.4rem;letter-spacing:-.02em}
+.zoo-resources .links{column-gap:1.15rem}
+.zoo-topics{flex-basis:100%}
+.zoo-topics a{color:var(--sub);font-weight:500}
+.zoo-topics a:is(:hover,:focus-visible){color:var(--berry)}
+@media(max-width:690px){
+ .paper .paper-extras{margin-top:.25rem;padding-top:.28rem;border-top:1px dotted var(--rule)}
+ .zoo-resources{gap:.2rem 1rem}
+}

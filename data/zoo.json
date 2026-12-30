@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Quantum Circuit Zoo",
+    "href": "https://qc-outreach.github.io/quantum-circuit-zoo/"
+  },
+  {
+    "label": "Zoo map",
+    "href": "https://qc-outreach.github.io/quantum-circuit-zoo/#zoo-map"
+  },
+  {
+    "label": "English tour",
+    "href": "https://youtu.be/XRixqoJ3iJU"
+  },
+  {
+    "label": "中文导览",
+    "href": "https://youtu.be/-1sx6qKggA4"
+  },
+  {
+    "label": "Circuit families",
+    "href": "https://qc-outreach.github.io/quantum-circuit-zoo/#families/all"
+  },
+  {
+    "label": "Rewrite rules",
+    "href": "https://qc-outreach.github.io/quantum-circuit-zoo/#rules/all"
+  },
+  {
+    "label": "Completeness",
+    "href": "https://qc-outreach.github.io/quantum-circuit-zoo/#map/ct/2"
+  },
+  {
+    "label": "Synthesis",
+    "href": "https://qc-outreach.github.io/quantum-circuit-zoo/#synthesis"
+  },
+  {
+    "label": "Normal forms",
+    "href": "https://qc-outreach.github.io/quantum-circuit-zoo/#normal-forms"
+  },
+  {
+    "label": "Open problems",
+    "href": "https://qc-outreach.github.io/quantum-circuit-zoo/#open"
+  }
+]
