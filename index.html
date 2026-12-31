@@ -88,7 +88,6 @@ nav .personal{gap:.22em}
 .filter button{padding:.32rem 0;min-height:40px;font-size:.97rem;font-weight:550;color:var(--sub);border-bottom:2px solid transparent}
 .filter button[aria-pressed=true],.filter button:hover{border-color:var(--berry);color:var(--berry)}
 .paper{border-top:1px solid var(--rule);padding:1.35rem 0}
-.paper h2{margin:.43rem 0;font-size:clamp(1.32rem,2.15vw,1.68rem)}
 .paper .meta{color:var(--berry)}
 .authors{line-height:1.5;font-size:1rem}
 .authors strong{color:var(--ink);font-weight:700}
@@ -141,10 +140,13 @@ nav .personal{gap:.22em}
 #compact{color:var(--berry);border:1px solid #d5beb5;border-radius:22px;padding:.3rem .9rem;min-height:40px}
 #compact[aria-pressed=true]{color:white;background:var(--berry);border-color:var(--berry)}
 .paper{padding:1.75rem 0 1.65rem}
-.paper .meta{display:flex;flex-wrap:wrap;gap:.2rem .55rem;align-items:baseline}
+.paper .paper-title{font-size:clamp(1.48rem,2.7vw,2.04rem);font-weight:600;line-height:1.17;letter-spacing:-.02em;margin:0 0 .45rem;text-wrap:balance}
+.paper .authors{font-size:.96rem;color:var(--sub);text-wrap:pretty}
+.paper .meta{display:flex;flex-wrap:wrap;gap:.12rem .55rem;align-items:baseline;margin-top:.16rem;line-height:1.45}
+.paper time{font-weight:650;white-space:nowrap}
 .paper .meta .venue{font-weight:500;color:var(--sub)}
-.paper .pub-number{margin:0}
-.paper h2{font-size:clamp(1.7rem,2.7vw,2.15rem);line-height:1.14;letter-spacing:-.025em;margin:.65rem 0 1.1rem;max-width:45ch}
+.paper .pub-number{margin:0;color:var(--sub);font-weight:500}
+.paper .paper-question{margin:.85rem 0 1rem;max-width:none;color:var(--blue);font:italic clamp(1.09rem,1.7vw,1.25rem)/1.36 var(--serif);text-wrap:pretty}
 .story{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:3.5%;align-items:start}
 .story figure{margin:0}
 .story figure a{display:block}
@@ -156,23 +158,19 @@ nav .personal{gap:.22em}
 .story-copy p{margin:0 0 .86rem}
 .story-copy p:last-child{margin:0}
 .reading-note{margin-top:.7rem;max-width:none;padding:.28rem .85rem;color:#574434;border-left:2px solid #c48954;font:1.09rem/1.42 var(--serif)}
-.citation{margin-top:1.15rem;line-height:1.35}
-.citation .paper-title{display:block;font:600 1.16rem/1.35 var(--serif);color:var(--ink);margin:0 0 .26rem}
-.citation .authors{font-size:.95rem;color:var(--sub)}
 .paper .links{gap:.15rem 1.18rem;line-height:1.35}
 .paper .source-locations{color:var(--sub);font-size:.88rem;margin:.3rem 0 0;max-width:none}
-.compact .story,.compact .source-locations,.compact .reading-note,.compact .meta .short{display:none}
+.compact .story,.compact .source-locations,.compact .reading-note{display:none}
 .compact .paper{padding:1.1rem 0}
-.compact .paper h2{font-size:1.14rem;color:var(--sub);margin:.4rem 0;font-weight:400;letter-spacing:0;max-width:none}
-.compact .citation{margin:.45rem 0}
-.compact .paper-title{font-size:1.35rem}
+.compact .paper .paper-title{font-size:1.38rem;line-height:1.25;margin-bottom:.3rem}
+.compact .paper .paper-question{font-size:1.06rem;margin:.5rem 0 .15rem}
+.compact .paper .paper-materials{margin-top:.1rem}
 .compact .paper:target{padding-inline:.75rem}
 @media(max-width:955px){
  .story{display:block}
  .story figure{max-width:670px;margin:0 auto 1.1rem}
  .story-copy{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
  .story-copy p{max-width:100%}
- .paper h2{max-width:100%}
  .paper .links{column-gap:1rem}
  .paper-intro{margin:.7rem 0}
 }
@@ -275,7 +273,7 @@ nav .personal{gap:.22em}
 }
 @media print{.paper-search,#reset-papers{display:none}}
 
-/* Keep research files adjacent to the citation. */
+/* Keep the paper and supporting resources together. */
 .paper .paper-materials{margin-top:.62rem}
 .paper .paper-materials>a:first-child{font-weight:650}
 
@@ -378,7 +376,7 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </section>
 </section>
 <section id="papers" class="page" hidden>
-<header class="intro"><h1>Papers</h1><div class="paper-intro"><p>The numbers match my CV. Select a figure to open the full-resolution image.</p><div class="links"><button type="button" id="compact" aria-controls="paperlist" aria-pressed="false">Compact list</button></div></div></header>
+<header class="intro"><h1>Papers</h1><div class="paper-intro"><p>Newest first by publication date or first arXiv posting. Numbers match my CV.</p><div class="links"><button type="button" id="compact" aria-controls="paperlist" aria-pressed="false">Compact list</button></div></div></header>
 <div class="paper-search" role="search" aria-label="Papers">
 <div class="search-field">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
@@ -396,9 +394,11 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <p id="search-hint"></p>
 <button type="button" id="reset-papers" aria-controls="paperlist"></button>
 </div>
-<div id="paperlist"><article class="paper" data-topic="circuits" data-keywords="Xiaoning Bian, Sarah Meng Li, John van de Wetering, Yuan Feng formal verification equational theories rewrite rules" id="paper-1">
-<div class="meta"><span class="pub-number">[1]</span><strong class="short">EquaCert</strong><span class="venue">Accepted at PLanQC 2027</span><span class="resource-hits"></span></div>
-<h2>How can we verify that a set of circuit rules is complete?</h2>
+<div id="paperlist"><article class="paper" data-topic="circuits" data-keywords="Xiaoning Bian, Sarah Meng Li, John van de Wetering, Yuan Feng formal verification equational theories rewrite rules EquaCert" id="paper-1">
+<h2 class="paper-title">EquaCert: Verifying Completeness Results for Quantum Circuits in Agda</h2>
+<div class="authors">X. Bian, <strong>S.M. Li</strong>, J. van de Wetering, Y. Feng</div>
+<div class="meta"><span class="pub-number">[1]</span><time datetime="2026-12" title="First posted on arXiv">Dec 2026</time><span class="venue">Accepted at PLanQC 2027</span><span class="resource-hits"></span></div>
+<p class="paper-question">How can we verify that a set of circuit rules is complete?</p>
 <div class="story">
 <figure><a href="assets/originals/01.png?v=dbddc92a7f61" target="_blank" rel="noopener" aria-label="View full-resolution illustration for EquaCert">
 <img src="assets/preview/01.webp?v=e65bfff17de0" width="3200" height="1600" loading="lazy" decoding="async" alt="A person compares a paper’s claim and its formal statement. An LLM helps draft the proof for checking in Agda or Lean."></a>
@@ -408,116 +408,15 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <section><h3>The idea</h3><p>We formalise the circuit rules in Agda. A language model helps translate the paper’s argument into a proof that Agda can check. When one result relies on another, Agda also checks that the assumptions match.</p></section>
 </div></div>
 
-<div class="citation"><span class="paper-title">EquaCert: Verifying Completeness Results for Quantum Circuits in Agda</span><div class="authors">X. Bian, <strong>S.M. Li</strong>, J. van de Wetering, Y. Feng</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for EquaCert"><a href="https://arxiv.org/pdf/2612.27300" aria-label="Paper PDF for EquaCert">Paper PDF</a>
 <a href="https://arxiv.org/abs/2612.27300" data-keywords="2612.27300 2026" aria-label="arXiv for EquaCert">arXiv</a><a href="https://github.com/qc-outreach/EquaCert" data-keywords="Agda formalisation formalization source code software github repository repo" aria-label="EquaCert on GitHub for EquaCert">EquaCert on GitHub</a><a href="https://qc-outreach.github.io/quantum-circuit-zoo/" data-keywords="community guide" aria-label="Quantum Circuit Zoo for EquaCert">Quantum Circuit Zoo</a></div>
 <p class="source-locations">Fig. 1 and §§2.2, 3, 4, and 5.1</p>
 </article>
-<article class="paper" data-topic="circuits" data-keywords="Xiaoning Bian, Sarah Meng Li, Neil J. Ross, John van de Wetering, Yuming Zhao completeness rewriting normal form symplectic qudits" id="paper-2">
-<div class="meta"><span class="pub-number">[2]</span><strong class="short">Clifford circuits in odd prime dimensions</strong><span class="venue">QPL 2026 · LIQCS 2026</span><span class="resource-hits"></span></div>
-<h2>Can one rule book work for both five and seven levels?</h2>
-<div class="story">
-<figure><a href="assets/originals/02.png?v=38d38faa2be2" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Clifford circuits in odd prime dimensions">
-<img src="assets/preview/02.webp?v=44e290876b37" width="3200" height="1600" loading="lazy" decoding="async" alt="Alternating Z and X blocks form a staircase from n qudits down to one."></a>
-<figcaption><span>Each Z–X pair acts on one fewer qudit. The last pair acts on just one.</span><a class="source-credit" href="https://arxiv.org/pdf/2609.40106#page=19">Adapted from Definition 3.2, right-hand circuit · p. 19</a></figcaption></figure>
-<div class="story-copy">
-<section><h3>The problem</h3><p>A qudit has p basis states. X cycles through them and Z changes their phases. Conjugating a product of X and Z by a Clifford circuit gives another such product, up to phase. Can the same recipe give a complete set of rules for every odd prime p?</p></section>
-<section><h3>The idea</h3><p>We track what happens to X and Z on each wire, first setting phases aside. The resulting table uses arithmetic modulo p. We build a standard circuit for this table. Comparing it with the original tells us which Pauli correction and overall phase to restore.</p></section>
-</div></div>
-
-<div class="citation"><span class="paper-title">A Complete and Natural Rule Set for Multi-Qudit Clifford Circuits in All Odd Prime Dimensions</span><div class="authors">X. Bian, <strong>S.M. Li</strong>, N.J. Ross, J. van de Wetering, Y. Zhao</div></div>
-<div class="links paper-materials" role="group" aria-label="Resources for Clifford circuits in odd prime dimensions"><a href="https://arxiv.org/pdf/2609.40106" aria-label="Paper PDF for Clifford circuits in odd prime dimensions">Paper PDF</a>
-<a href="https://arxiv.org/abs/2609.40106" data-keywords="2609.40106 2026" aria-label="arXiv for Clifford circuits in odd prime dimensions">arXiv</a><a href="https://sarahmengli.com/s/qudit-ext-abs.pdf" data-keywords="extended abstract" aria-label="Three-page summary for Clifford circuits in odd prime dimensions">Three-page summary</a><a href="https://sarahmengli.com/s/qudit-slides-sarah.pdf" data-keywords="" aria-label="Slides for Clifford circuits in odd prime dimensions">Slides</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Clifford circuits in odd prime dimensions">Agda proof on GitHub</a></div>
-<p class="source-locations">Sections 1.1–1.2 and 2.2.4, Figure 3, Proposition 3.13, Theorems 4.4 and 4.10</p>
-</article>
-<article class="paper" data-topic="circuits" data-keywords="Sarah Meng Li, Michele Mosca, Neil J. Ross, John van de Wetering, Yuming Zhao completeness rewriting qutrits" id="paper-3">
-<div class="meta"><span class="pub-number">[3]</span><strong class="short">Qutrit Clifford circuits</strong><span class="venue">QPL 2025</span><span class="resource-hits"></span></div>
-<h2>Can equivalent qutrit Clifford circuits be rewritten alike?</h2>
-<div class="story">
-<figure><a href="assets/originals/03.png?v=53b71826da0e" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Qutrit Clifford circuits">
-<img src="assets/preview/03.webp?v=8581038992ba" width="3200" height="1600" loading="lazy" decoding="async" alt="The gate g and circuit N on the left become a single N′ block after successive rewrites."></a>
-<figcaption><span>Successive rewrites absorb gate g into the normal form N, giving N′.</span><a class="source-credit" href="https://arxiv.org/pdf/2508.14670#page=3">Adapted from Fig. 2 · p. 3</a></figcaption></figure>
-<div class="story-copy">
-<section><h3>The problem</h3><p>A qutrit is a three-level quantum system. Two strings of Clifford gates can look very different yet perform the same operation. A normal form picks one standard circuit for each operation. Can local moves always get us there?</p></section>
-<section><h3>The idea</h3><p>We build a standard sequence from small blocks. Pushing a gate through one block can leave extra gates behind, which later blocks can absorb. Count the gates still waiting before each block. The first count that changes always decreases, so the procedure ends.</p></section>
-</div></div>
-
-<div class="citation"><span class="paper-title">A Complete and Natural Rule Set for Multi-Qutrit Clifford Circuits</span><div class="authors"><strong>S.M. Li</strong>, M. Mosca, N.J. Ross, J. van de Wetering, Y. Zhao</div></div>
-<div class="links paper-materials" role="group" aria-label="Resources for Qutrit Clifford circuits"><a href="https://arxiv.org/pdf/2508.14670" aria-label="Paper PDF for Qutrit Clifford circuits">Paper PDF</a>
-<a href="https://arxiv.org/abs/2508.14670" data-keywords="2508.14670 2025" aria-label="arXiv for Qutrit Clifford circuits">arXiv</a><a href="https://doi.org/10.4204/EPTCS.426.2" data-keywords="doi 10.4204/EPTCS.426.2" aria-label="Proceedings for Qutrit Clifford circuits">Proceedings</a><a href="https://cgi.cse.unsw.edu.au/~eptcs/Published/QPL2025/Papers/101/anc/supplement.pdf" data-keywords="supplementary material appendix" aria-label="Supplement for Qutrit Clifford circuits">Supplement</a><a href="https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing" data-keywords="" aria-label="Slides for Qutrit Clifford circuits">Slides</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Qutrit Clifford circuits">Agda proof on GitHub</a></div>
-<p class="source-locations">Figures 2–3, Proposition 3.9, Lemma 4.2, Proposition 4.3, Theorem 4.4 and Appendix E</p>
-</article>
-<article class="paper" data-topic="nisq" data-keywords="Dohun Kim, Minyoung Kim, Sarah Meng Li, Michele Mosca noise aware routing optimisation optimization NAPermRowCol" id="paper-4">
-<div class="meta"><span class="pub-number">[4]</span><strong class="short">Noise-aware CNOT synthesis</strong><span class="venue">Preprint · 2024</span><span class="resource-hits"></span></div>
-<h2>When is a longer route more reliable?</h2>
-<div class="story">
-<figure><a href="assets/originals/04.png?v=907a6c4620ad" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Noise-aware CNOT synthesis">
-<img src="assets/preview/04.webp?v=f73454d1e091" width="3200" height="1600" loading="lazy" decoding="async" alt="Seven qubits form two rows joined by qubit 3. Each link carries its error rate, with the largest on the 3–5 link."></a>
-<figcaption><span>Of the six links in this Nairobi simulation, 3–5 has the highest CNOT error rate (0.01016).</span><a class="source-credit" href="https://arxiv.org/pdf/2405.19891#page=51">Adapted from Fig. 23(a–b) · p. 51</a></figcaption></figure>
-<div class="story-copy">
-<section><h3>The problem</h3><p>A CNOT flips its target bit when its control is one. On a chip, some connections implement this gate more reliably than others. Even if a route uses fewer gates, it may cross the noisiest connection.</p></section>
-<section><h3>The idea</h3><p>Fidelity measures how closely a noisy operation matches an ideal one. We weight each connection by its CNOT error rate. The compiler compares branching routes that connect the required qubits and uses the estimated loss in fidelity to choose what to build next.</p></section>
-</div></div>
-
-<div class="citation"><span class="paper-title">Improving the Fidelity of CNOT Circuits on NISQ Hardware</span><div class="authors">D. Kim, M. Kim, <strong>S.M. Li</strong>, M. Mosca</div></div>
-<div class="links paper-materials" role="group" aria-label="Resources for Noise-aware CNOT synthesis"><a href="https://arxiv.org/pdf/2405.19891" aria-label="Paper PDF for Noise-aware CNOT synthesis">Paper PDF</a>
-<a href="https://arxiv.org/abs/2405.19891" data-keywords="2405.19891 2024" aria-label="arXiv for Noise-aware CNOT synthesis">arXiv</a><a href="https://sarahmengli.com/s/IWQC_2024_final_version.pdf" data-keywords="" aria-label="Slides for Noise-aware CNOT synthesis">Slides</a><a href="https://sarahmengli.com/s/QPL_routing_2024_v2.pdf" data-keywords="" aria-label="Poster PDF for Noise-aware CNOT synthesis">Poster PDF</a></div>
-<p class="source-locations">§2.4.2, §3.3, Definition 3.3, §§4–5, pp. 22–23 and 28–42</p>
-</article>
-<article class="paper" data-topic="circuits" data-keywords="Matthew Amy, Andrew N. Glaudell, Sarah Meng Li, Neil J. Ross Householder reflections exact synthesis" id="paper-5">
-<div class="meta"><span class="pub-number">[5]</span><strong class="short">Exact Toffoli–Hadamard synthesis</strong><span class="venue">Reversible Computation 2023</span><span class="resource-hits"></span></div>
-<h2>How can we hit a target exactly with a small set of gates?</h2>
-<div class="story">
-<figure><a href="assets/originals/05.png?v=045bd12c302a" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Exact Toffoli–Hadamard synthesis">
-<img src="assets/preview/05.webp?v=948a1b7df47e" width="3200" height="1600" loading="lazy" decoding="async" alt="All fourteen 8 by 8 patterns A to N in order. A dark square denotes one and a small grey dot denotes zero."></a>
-<figcaption><span>For three qubits, the global synthesis algorithm uses these 14 patterns of odd and even numerators.</span><a class="source-credit" href="https://arxiv.org/pdf/2305.11305#page=9">Adapted from Fig. 1 · p. 9</a></figcaption></figure>
-<div class="story-copy">
-<section><h3>The problem</h3><p>We want to synthesise a real orthogonal matrix using X, CNOT, Toffoli, and Hadamard gates. Its entries have integer numerators and a common denominator (√2)ᵏ. Reducing one column can increase the denominators in later columns.</p></section>
-<section><h3>The idea</h3><p>For three qubits we look at the whole matrix at once. The parity pattern of the numerators tells us how to reduce the denominator. For any number of qubits, we can instead use one Householder reflection per column. The full circuit returns its extra qubit to zero.</p></section>
-</div></div>
-<p class="reading-note">Take the smallest possible k. For k ≥ 2, the 14 patterns cover all cases up to row and column permutations and transposition. Squares mark odd numerators and dots mark even ones.</p>
-<div class="citation"><span class="paper-title">Improved Synthesis of Toffoli-Hadamard Circuits</span><div class="authors">M. Amy, A.N. Glaudell, <strong>S.M. Li</strong>, N.J. Ross</div></div>
-<div class="links paper-materials" role="group" aria-label="Resources for Exact Toffoli–Hadamard synthesis"><a href="https://arxiv.org/pdf/2305.11305" aria-label="Paper PDF for Exact Toffoli–Hadamard synthesis">Paper PDF</a>
-<a href="https://arxiv.org/abs/2305.11305" data-keywords="2305.11305 2023" aria-label="arXiv for Exact Toffoli–Hadamard synthesis">arXiv</a><a href="https://sarahmengli.com/s/PCMI_ImpSyn.pdf" data-keywords="" aria-label="Slides for Exact Toffoli–Hadamard synthesis">Slides</a><a href="https://sarahmengli.com/s/VCQ_2022_Poster.pdf" data-keywords="" aria-label="Related poster · VCQ 2022 for Exact Toffoli–Hadamard synthesis">Related poster · VCQ 2022</a><a href="https://www.youtube.com/watch?v=PLh0BoWJRmo" data-keywords="YouTube recording" aria-label="Video for Exact Toffoli–Hadamard synthesis">Video</a></div>
-<p class="source-locations">§§4–5, Definition 12, Propositions 7 and 11</p>
-</article>
-<article class="paper" data-topic="circuits" data-keywords="Sarah Meng Li, Neil J. Ross, Peter Selinger dyadic orthogonal matrices completeness" id="paper-6">
-<div class="meta"><span class="pub-number">[6]</span><strong class="short">Generators and relations</strong><span class="venue">QPL 2021</span><span class="resource-hits"></span></div>
-<h2>Why do different reductions of the same matrix agree?</h2>
-<div class="story">
-<figure><a href="assets/originals/06.png?v=7b2c2c3df5c2" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Generators and relations">
-<img src="assets/preview/06.webp?v=59995f8f73f7" width="3200" height="1600" loading="lazy" decoding="async" alt="A square with paths from s through r or t to q, with single horizontal and double vertical arrows."></a>
-<figcaption><span>The simple step G and the normal step N extend to equivalent paths from s to q.</span><a class="source-credit" href="https://arxiv.org/pdf/2106.01175#page=7">Adapted from Lemma 4.7, commuting square · p. 7</a></figcaption></figure>
-<div class="story-copy">
-<section><h3>The problem</h3><p>A dyadic fraction is an integer divided by a power of two. An orthogonal matrix preserves lengths and angles. Can we reduce every such dyadic matrix to the identity and explain why two different reductions agree?</p></section>
-<section><h3>The idea</h3><p>We group odd numerators in fours, change signs, and use double Hadamards to reduce denominators. To prove completeness, we show that a different first step can always be reconciled with the prescribed reduction.</p></section>
-</div></div>
-
-<div class="citation"><span class="paper-title">Generators and Relations for the Group Oₙ(ℤ[1/2])</span><div class="authors"><strong>S.M. Li</strong>, N.J. Ross, P. Selinger</div></div>
-<div class="links paper-materials" role="group" aria-label="Resources for Generators and relations"><a href="https://arxiv.org/pdf/2106.01175" aria-label="Paper PDF for Generators and relations">Paper PDF</a>
-<a href="https://arxiv.org/abs/2106.01175" data-keywords="2106.01175 2021" aria-label="arXiv for Generators and relations">arXiv</a><a href="https://sarahmengli.com/s/intrel_QPL2021.pdf" data-keywords="" aria-label="Slides for Generators and relations">Slides</a><a href="https://www.youtube.com/watch?v=1P9_vbXdHEE" data-keywords="YouTube recording" aria-label="Video for Generators and relations">Video</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Generators and relations">Agda proof on GitHub</a></div>
-<p class="source-locations">Definitions 2.3–2.6, Lemmas 3.1–3.4, Algorithm 1, Lemma 4.7 and Theorem 4.10</p>
-</article>
-<article class="paper" data-topic="qec" data-keywords="Jiaxin Huang, Sarah Meng Li, Lia Yeh, Aleks Kissinger, Michele Mosca, Michael Vasmer gauge fixing ZX-calculus" id="paper-7">
-<div class="meta"><span class="pub-number">[7]</span><strong class="short">CSS code morphing and switching</strong><span class="venue">QPL 2023</span><span class="resource-hits"></span></div>
-<h2>Can we change the protection without disturbing the state?</h2>
-<div class="story">
-<figure><a href="assets/originals/07.png?v=ba7da24c1ba1" target="_blank" rel="noopener" aria-label="View full-resolution illustration for CSS code morphing and switching">
-<img src="assets/preview/07.webp?v=9068502b9a8c" width="3200" height="1600" loading="lazy" decoding="async" alt="A k₁π phase passes through an X spider to outputs 2, 3, 10, and 11."></a>
-<figcaption><span>When the first gauge measurement gives −1 (k₁ = 1), the correction acts on qubits 2, 3, 10, and 11.</span><a class="source-credit" href="https://arxiv.org/pdf/2307.02437#page=15">Adapted from Fig. 8(iv–v) · p. 15</a></figcaption></figure>
-<div class="story-copy">
-<section><h3>The problem</h3><p>A logical qubit stores one quantum state across several physical qubits. The seven-qubit Steane code and the fifteen-qubit Reed–Muller code make different gates easy to perform. How can we switch codes without reading the logical qubit?</p></section>
-<section><h3>The idea</h3><p>We draw the encoders as ZX diagrams and extend Steane with eight qubits in a fixed auxiliary state. The codes then differ in how three gauge qubits are set. We can measure and adjust these without learning the logical state. We also show code morphing by undoing part of an encoder.</p></section>
-</div></div>
-
-<div class="citation"><span class="paper-title">Graphical CSS Code Transformation Using ZX Calculus</span><div class="authors">J. Huang, <strong>S.M. Li</strong>, L. Yeh, A. Kissinger, M. Mosca, M. Vasmer</div></div>
-<div class="links paper-materials" role="group" aria-label="Resources for CSS code morphing and switching"><a href="https://arxiv.org/pdf/2307.02437" aria-label="Paper PDF for CSS code morphing and switching">Paper PDF</a>
-<a href="https://arxiv.org/abs/2307.02437" data-keywords="2307.02437 2023" aria-label="arXiv for CSS code morphing and switching">arXiv</a><a href="https://uwspace.uwaterloo.ca/handle/10012/20193" data-keywords="Waterloo UWSpace MSc" aria-label="Master’s thesis for CSS code morphing and switching">Master’s thesis</a><a href="https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf" data-keywords="" aria-label="Slides for CSS code morphing and switching">Slides</a><a href="https://sarahmengli.com/s/ZX-CSSPoster.pdf" data-keywords="" aria-label="Poster PDF for CSS code morphing and switching">Poster PDF</a></div>
-<p class="source-locations">§2.2, Lemma 2.1, §3 and §5, Figs. 6–8 (pp. 12–15)</p>
-</article>
-<article class="paper" data-topic="ftqc" data-keywords="Boldizsár Poór, Andrey Boris Khesin, Sarah Meng Li, Benjamin Rodatz, John van de Wetering, Richie Yeung fault equivalence ZX-calculus stabiliser state preparation" id="paper-8">
-<div class="meta"><span class="pub-number">[8]</span><strong class="short">SpiderCSS</strong><span class="venue">Preprint · 2026</span><span class="resource-hits"></span></div>
-<h2>Can we prepare a protected state without checking every fault pattern?</h2>
+<article class="paper" data-topic="ftqc" data-keywords="Boldizsár Poór, Andrey Boris Khesin, Sarah Meng Li, Benjamin Rodatz, John van de Wetering, Richie Yeung fault equivalence ZX-calculus stabiliser state preparation SpiderCSS" id="paper-8">
+<h2 class="paper-title">SpiderCSS: Scalable Fault-Tolerant CSS State Preparation</h2>
+<div class="authors">B. Poór, A.B. Khesin, <strong>S.M. Li</strong>, B. Rodatz, J. van de Wetering, R. Yeung</div>
+<div class="meta"><span class="pub-number">[8]</span><time datetime="2026-10" title="First posted on arXiv">Oct 2026</time><span class="venue">Preprint</span><span class="resource-hits"></span></div>
+<p class="paper-question">Can we prepare a protected state without checking every fault pattern?</p>
 <div class="story">
 <figure><a href="assets/originals/08.png?v=21f0fed53212" target="_blank" rel="noopener" aria-label="View full-resolution illustration for SpiderCSS">
 <img src="assets/preview/08.webp?v=58b5713a26e5" width="3200" height="1600" loading="lazy" decoding="async" alt="Two ZX diagrams have seven outputs each. On the right, three teal nodes have each become a loop of four nodes."></a>
@@ -527,14 +426,33 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <section><h3>The idea</h3><p>We simplify the checks and draw them as a two-colour ZX diagram. We split large nodes into cat-state circuits and schedule their connections. Each rewrite preserves the guarantee that, within the fault budget, any undetected output error can be represented by at most one error per fault.</p></section>
 </div></div>
 
-<div class="citation"><span class="paper-title">SpiderCSS: Scalable Fault-Tolerant CSS State Preparation</span><div class="authors">B. Poór, A.B. Khesin, <strong>S.M. Li</strong>, B. Rodatz, J. van de Wetering, R. Yeung</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for SpiderCSS"><a href="https://arxiv.org/pdf/2610.03714" aria-label="Paper PDF for SpiderCSS">Paper PDF</a>
 <a href="https://arxiv.org/abs/2610.03714" data-keywords="2610.03714 2026" aria-label="arXiv for SpiderCSS">arXiv</a><a href="https://sarahmengli.com/s/SpiderState.pdf" data-keywords="" aria-label="SpiderState slides for SpiderCSS">SpiderState slides</a><a href="https://boldar99.github.io/spidercss/" data-keywords="software documentation" aria-label="SpiderCSS API for SpiderCSS">SpiderCSS API</a><a href="https://github.com/boldar99/spidercss" data-keywords="software source code python github repository repo" aria-label="SpiderCSS on GitHub for SpiderCSS">SpiderCSS on GitHub</a></div>
 <p class="source-locations">§II.A–D, §III, Figs. 5–8, §V and Table I (pp. 18–20)</p>
 </article>
-<article class="paper" data-topic="ftqc" data-keywords="Andrey Boris Khesin, Sarah Meng Li, Boldizsár Poór, Benjamin Rodatz, John van de Wetering, Richie Yeung GHZ fault equivalence ZX-calculus" id="paper-9">
-<div class="meta"><span class="pub-number">[9]</span><strong class="short">SpiderCat</strong><span class="venue">QPL 2026</span><span class="resource-hits"></span></div>
-<h2>Can two faults leave three errors without warning?</h2>
+<article class="paper" data-topic="circuits" data-keywords="Xiaoning Bian, Sarah Meng Li, Neil J. Ross, John van de Wetering, Yuming Zhao completeness rewriting normal form symplectic qudits Clifford circuits in odd prime dimensions" id="paper-2">
+<h2 class="paper-title">A Complete and Natural Rule Set for Multi-Qudit Clifford Circuits in All Odd Prime Dimensions</h2>
+<div class="authors">X. Bian, <strong>S.M. Li</strong>, N.J. Ross, J. van de Wetering, Y. Zhao</div>
+<div class="meta"><span class="pub-number">[2]</span><time datetime="2026-09" title="First posted on arXiv">Sep 2026</time><span class="venue">QPL 2026 · LIQCS 2026</span><span class="resource-hits"></span></div>
+<p class="paper-question">Can one rule book work for both five and seven levels?</p>
+<div class="story">
+<figure><a href="assets/originals/02.png?v=38d38faa2be2" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Clifford circuits in odd prime dimensions">
+<img src="assets/preview/02.webp?v=44e290876b37" width="3200" height="1600" loading="lazy" decoding="async" alt="Alternating Z and X blocks form a staircase from n qudits down to one."></a>
+<figcaption><span>Each Z–X pair acts on one fewer qudit. The last pair acts on just one.</span><a class="source-credit" href="https://arxiv.org/pdf/2609.40106#page=19">Adapted from Definition 3.2, right-hand circuit · p. 19</a></figcaption></figure>
+<div class="story-copy">
+<section><h3>The problem</h3><p>A qudit has p basis states. X cycles through them and Z changes their phases. Conjugating a product of X and Z by a Clifford circuit gives another such product, up to phase. Can the same recipe give a complete set of rules for every odd prime p?</p></section>
+<section><h3>The idea</h3><p>We track what happens to X and Z on each wire, first setting phases aside. The resulting table uses arithmetic modulo p. We build a standard circuit for this table. Comparing it with the original tells us which Pauli correction and overall phase to restore.</p></section>
+</div></div>
+
+<div class="links paper-materials" role="group" aria-label="Resources for Clifford circuits in odd prime dimensions"><a href="https://arxiv.org/pdf/2609.40106" aria-label="Paper PDF for Clifford circuits in odd prime dimensions">Paper PDF</a>
+<a href="https://arxiv.org/abs/2609.40106" data-keywords="2609.40106 2026" aria-label="arXiv for Clifford circuits in odd prime dimensions">arXiv</a><a href="https://sarahmengli.com/s/qudit-ext-abs.pdf" data-keywords="extended abstract" aria-label="Three-page summary for Clifford circuits in odd prime dimensions">Three-page summary</a><a href="https://sarahmengli.com/s/qudit-slides-sarah.pdf" data-keywords="" aria-label="Slides for Clifford circuits in odd prime dimensions">Slides</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Clifford circuits in odd prime dimensions">Agda proof on GitHub</a></div>
+<p class="source-locations">Sections 1.1–1.2 and 2.2.4, Figure 3, Proposition 3.13, Theorems 4.4 and 4.10</p>
+</article>
+<article class="paper" data-topic="ftqc" data-keywords="Andrey Boris Khesin, Sarah Meng Li, Boldizsár Poór, Benjamin Rodatz, John van de Wetering, Richie Yeung GHZ fault equivalence ZX-calculus SpiderCat" id="paper-9">
+<h2 class="paper-title">SpiderCat: Optimal Fault-Tolerant Cat State Preparation</h2>
+<div class="authors">A.B. Khesin, <strong>S.M. Li</strong>, B. Poór, B. Rodatz, J. van de Wetering, R. Yeung</div>
+<div class="meta"><span class="pub-number">[9]</span><time datetime="2026-03" title="First posted on arXiv">Mar 2026</time><span class="venue">QPL 2026</span><span class="resource-hits"></span></div>
+<p class="paper-question">Can two faults leave three errors without warning?</p>
 <div class="story">
 <figure><a href="assets/originals/09.png?v=16855393b4e2" target="_blank" rel="noopener" aria-label="View full-resolution illustration for SpiderCat">
 <img src="assets/preview/09.webp?v=6e433b031c53" width="3200" height="1600" loading="lazy" decoding="async" alt="Twelve gold strokes mark edges of a graph fragment. The six boundary vertices are labelled A, B, C and their primed partners."></a>
@@ -544,31 +462,51 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <section><h3>The idea</h3><p>We mark outputs on a graph and model faults by cutting edges. Flipping every bit leaves a cat state unchanged, so we count flips on the smaller side of the cut. In a six-output example, if cutting two edges separates the outputs into two groups of three, two faults can leave three undetected flips.</p></section>
 </div></div>
 <p class="reading-note">For four faults, the Petersen graph obtained by identifying the three labelled pairs has 10 vertices and 12 marks. Their ratio, 5/6, is optimal.</p>
-<div class="citation"><span class="paper-title">SpiderCat: Optimal Fault-Tolerant Cat State Preparation</span><div class="authors">A.B. Khesin, <strong>S.M. Li</strong>, B. Poór, B. Rodatz, J. van de Wetering, R. Yeung</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for SpiderCat"><a href="https://arxiv.org/pdf/2603.05391" aria-label="Paper PDF for SpiderCat">Paper PDF</a>
 <a href="https://arxiv.org/abs/2603.05391" data-keywords="2603.05391 2026" aria-label="arXiv for SpiderCat">arXiv</a><a href="https://sarahmengli.com/s/cat-state-prep-one-page.pdf" data-keywords="short abstract" aria-label="One-page summary for SpiderCat">One-page summary</a><a href="https://sarahmengli.com/s/cat-state-prep-three-page.pdf" data-keywords="extended abstract" aria-label="Three-page summary for SpiderCat">Three-page summary</a><a href="https://sarahmengli.com/s/SpiderCat-slides.pdf" data-keywords="" aria-label="Slides for SpiderCat">Slides</a><a href="https://sarahmengli.com/s/SpiderCat-Print-Ready.pdf" data-keywords="" aria-label="Poster PDF for SpiderCat">Poster PDF</a><a href="https://boldar99.github.io/spidercat/" data-keywords="software documentation" aria-label="SpiderCat API for SpiderCat">SpiderCat API</a><a href="https://github.com/boldar99/spidercat" data-keywords="software source code python github repository repo" aria-label="SpiderCat on GitHub for SpiderCat">SpiderCat on GitHub</a></div>
 <p class="source-locations">Definition 5.2, §§4–6, Theorem 5.5, and Appendix C, Fig. 21</p>
 </article>
-<article class="paper" data-topic="nisq" data-keywords="Vlad Gheorghiu, Jiaxin Huang, Sarah Meng Li, Michele Mosca, Priyanka Mukhopadhyay TCAD 2023 routing optimisation optimization" id="paper-10">
-<div class="meta"><span class="pub-number">[10]</span><strong class="short">Compiling Clifford+T circuits</strong><span class="venue">IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems</span><span class="resource-hits"></span></div>
-<h2>Can we connect distant qubits without swapping them back and forth?</h2>
+<article class="paper" data-topic="circuits" data-keywords="Sarah Meng Li, Michele Mosca, Neil J. Ross, John van de Wetering, Yuming Zhao completeness rewriting qutrits Qutrit Clifford circuits" id="paper-3">
+<h2 class="paper-title">A Complete and Natural Rule Set for Multi-Qutrit Clifford Circuits</h2>
+<div class="authors"><strong>S.M. Li</strong>, M. Mosca, N.J. Ross, J. van de Wetering, Y. Zhao</div>
+<div class="meta"><span class="pub-number">[3]</span><time datetime="2025-08" title="Proceedings published">Aug 2025</time><span class="venue">QPL 2025</span><span class="resource-hits"></span></div>
+<p class="paper-question">Can equivalent qutrit Clifford circuits be rewritten alike?</p>
 <div class="story">
-<figure><a href="assets/originals/10.png?v=4bcb0880fe35" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Compiling Clifford+T circuits">
-<img src="assets/preview/10.webp?v=6ea74d13964e" width="3200" height="1600" loading="lazy" decoding="async" alt="On a six-qubit grid the path 1–2–3–4–5 splits into 1–2–3, 3–4 and 4–5. Qubit 1 is the pivot."></a>
-<figcaption><span>The highlighted path connects qubits 1, 3, 4, and 5 via qubit 2. It splits into three subtrees.</span><a class="source-credit" href="https://arxiv.org/pdf/2011.12191#page=26">Adapted from Fig. 4 (tree and subtrees) · p. 26</a></figcaption></figure>
+<figure><a href="assets/originals/03.png?v=53b71826da0e" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Qutrit Clifford circuits">
+<img src="assets/preview/03.webp?v=8581038992ba" width="3200" height="1600" loading="lazy" decoding="async" alt="The gate g and circuit N on the left become a single N′ block after successive rewrites."></a>
+<figcaption><span>Successive rewrites absorb gate g into the normal form N, giving N′.</span><a class="source-credit" href="https://arxiv.org/pdf/2508.14670#page=3">Adapted from Fig. 2 · p. 3</a></figcaption></figure>
 <div class="story-copy">
-<section><h3>The problem</h3><p>Imagine three qubits in a row. A CNOT should flip the last bit when the first is one, leaving the middle bit unchanged. Only neighbours can interact. Swapping neighbouring states costs three CNOTs in the standard decomposition. Can we avoid those swaps?</p></section>
-<section><h3>The idea</h3><p>We split a Clifford+T circuit at Hadamard gates. In each section we record which parities receive a phase. A parity is a sum of bits modulo two. We connect the relevant qubits along a tree, compute the parities, apply their phases and restore the required output transformation.</p></section>
+<section><h3>The problem</h3><p>A qutrit is a three-level quantum system. Two strings of Clifford gates can look very different yet perform the same operation. A normal form picks one standard circuit for each operation. Can local moves always get us there?</p></section>
+<section><h3>The idea</h3><p>We build a standard sequence from small blocks. Pushing a gate through one block can leave extra gates behind, which later blocks can absorb. Count the gates still waiting before each block. The first count that changes always decreases, so the procedure ends.</p></section>
 </div></div>
 
-<div class="citation"><span class="paper-title">Reducing the CNOT Count for Clifford+T Circuits on NISQ Architectures</span><div class="authors">V. Gheorghiu, J. Huang, <strong>S.M. Li</strong>, M. Mosca, P. Mukhopadhyay</div></div>
-<div class="links paper-materials" role="group" aria-label="Resources for Compiling Clifford+T circuits"><a href="https://arxiv.org/pdf/2011.12191" aria-label="Paper PDF for Compiling Clifford+T circuits">Paper PDF</a>
-<a href="https://arxiv.org/abs/2011.12191" data-keywords="2011.12191 2020" aria-label="arXiv for Compiling Clifford+T circuits">arXiv</a><a href="https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf" data-keywords="" aria-label="Slides for Compiling Clifford+T circuits">Slides</a><a href="https://www.youtube.com/watch?v=pn78Hy87Gcg" data-keywords="YouTube recording" aria-label="Video for Compiling Clifford+T circuits">Video</a><a href="https://github.com/SarahMLi/cnotcount" data-keywords="results dataset cnotcount github repository repo" aria-label="Benchmark data on GitHub for Compiling Clifford+T circuits">Benchmark data on GitHub</a></div>
-<p class="source-locations">Figure 1, §§2.2–2.3, §§3–4, Algorithms 4–6, pp. 3 and 6–19</p>
+<div class="links paper-materials" role="group" aria-label="Resources for Qutrit Clifford circuits"><a href="https://arxiv.org/pdf/2508.14670" aria-label="Paper PDF for Qutrit Clifford circuits">Paper PDF</a>
+<a href="https://arxiv.org/abs/2508.14670" data-keywords="2508.14670 2025" aria-label="arXiv for Qutrit Clifford circuits">arXiv</a><a href="https://doi.org/10.4204/EPTCS.426.2" data-keywords="doi 10.4204/EPTCS.426.2" aria-label="Proceedings for Qutrit Clifford circuits">Proceedings</a><a href="https://cgi.cse.unsw.edu.au/~eptcs/Published/QPL2025/Papers/101/anc/supplement.pdf" data-keywords="supplementary material appendix" aria-label="Supplement for Qutrit Clifford circuits">Supplement</a><a href="https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing" data-keywords="" aria-label="Slides for Qutrit Clifford circuits">Slides</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Qutrit Clifford circuits">Agda proof on GitHub</a></div>
+<p class="source-locations">Figures 2–3, Proposition 3.9, Lemma 4.2, Proposition 4.3, Theorem 4.4 and Appendix E</p>
 </article>
-<article class="paper" data-topic="nisq" data-keywords="Arianne Meijer-van de Griend, Sarah Meng Li PyZX PermRowCol" id="paper-12">
-<div class="meta"><span class="pub-number">[12]</span><strong class="short">Dynamic qubit routing</strong><span class="venue">QPL 2022</span><span class="resource-hits"></span></div>
-<h2>Why move the outputs back if we know where they are?</h2>
+<article class="paper" data-topic="nisq" data-keywords="Dohun Kim, Minyoung Kim, Sarah Meng Li, Michele Mosca noise aware routing optimisation optimization NAPermRowCol Noise-aware CNOT synthesis" id="paper-4">
+<h2 class="paper-title">Improving the Fidelity of CNOT Circuits on NISQ Hardware</h2>
+<div class="authors">D. Kim, M. Kim, <strong>S.M. Li</strong>, M. Mosca</div>
+<div class="meta"><span class="pub-number">[4]</span><time datetime="2024-05" title="First posted on arXiv">May 2024</time><span class="venue">Preprint</span><span class="resource-hits"></span></div>
+<p class="paper-question">When is a longer route more reliable?</p>
+<div class="story">
+<figure><a href="assets/originals/04.png?v=907a6c4620ad" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Noise-aware CNOT synthesis">
+<img src="assets/preview/04.webp?v=f73454d1e091" width="3200" height="1600" loading="lazy" decoding="async" alt="Seven qubits form two rows joined by qubit 3. Each link carries its error rate, with the largest on the 3–5 link."></a>
+<figcaption><span>Of the six links in this Nairobi simulation, 3–5 has the highest CNOT error rate (0.01016).</span><a class="source-credit" href="https://arxiv.org/pdf/2405.19891#page=51">Adapted from Fig. 23(a–b) · p. 51</a></figcaption></figure>
+<div class="story-copy">
+<section><h3>The problem</h3><p>A CNOT flips its target bit when its control is one. On a chip, some connections implement this gate more reliably than others. Even if a route uses fewer gates, it may cross the noisiest connection.</p></section>
+<section><h3>The idea</h3><p>Fidelity measures how closely a noisy operation matches an ideal one. We weight each connection by its CNOT error rate. The compiler compares branching routes that connect the required qubits and uses the estimated loss in fidelity to choose what to build next.</p></section>
+</div></div>
+
+<div class="links paper-materials" role="group" aria-label="Resources for Noise-aware CNOT synthesis"><a href="https://arxiv.org/pdf/2405.19891" aria-label="Paper PDF for Noise-aware CNOT synthesis">Paper PDF</a>
+<a href="https://arxiv.org/abs/2405.19891" data-keywords="2405.19891 2024" aria-label="arXiv for Noise-aware CNOT synthesis">arXiv</a><a href="https://sarahmengli.com/s/IWQC_2024_final_version.pdf" data-keywords="" aria-label="Slides for Noise-aware CNOT synthesis">Slides</a><a href="https://sarahmengli.com/s/QPL_routing_2024_v2.pdf" data-keywords="" aria-label="Poster PDF for Noise-aware CNOT synthesis">Poster PDF</a></div>
+<p class="source-locations">§2.4.2, §3.3, Definition 3.3, §§4–5, pp. 22–23 and 28–42</p>
+</article>
+<article class="paper" data-topic="nisq" data-keywords="Arianne Meijer-van de Griend, Sarah Meng Li PyZX PermRowCol Dynamic qubit routing" id="paper-12">
+<h2 class="paper-title">Dynamic Qubit Routing with CNOT Circuit Synthesis for Quantum Compilation</h2>
+<div class="authors">A. Meijer-van de Griend, <strong>S.M. Li</strong></div>
+<div class="meta"><span class="pub-number">[12]</span><time datetime="2023-11" title="Proceedings published">Nov 2023</time><span class="venue">QPL 2022</span><span class="resource-hits"></span></div>
+<p class="paper-question">Why move the outputs back if we know where they are?</p>
 <div class="story">
 <figure><a href="assets/originals/12.png?v=d0a682124c02" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Dynamic qubit routing">
 <img src="assets/preview/12.webp?v=034c2ac8ef25" width="3200" height="1600" loading="lazy" decoding="async" alt="Two five-wire circuits use six and three SWAPs respectively. The 1 ⊕ 9 output moves from the fifth wire to the fourth."></a>
@@ -578,10 +516,81 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <section><h3>The idea</h3><p>A CNOT circuit maps input bits to sums modulo two. We write those sums in a binary matrix and simplify it until only a permutation remains. Our algorithm, PermRowCol, can choose a pivot off the diagonal, so each step can assign an output to a different physical qubit.</p></section>
 </div></div>
 
-<div class="citation"><span class="paper-title">Dynamic Qubit Routing with CNOT Circuit Synthesis for Quantum Compilation</span><div class="authors">A. Meijer-van de Griend, <strong>S.M. Li</strong></div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Dynamic qubit routing"><a href="https://arxiv.org/pdf/2205.00724" aria-label="Paper PDF for Dynamic qubit routing">Paper PDF</a>
 <a href="https://arxiv.org/abs/2205.00724" data-keywords="2205.00724 2022" aria-label="arXiv for Dynamic qubit routing">arXiv</a><a href="https://github.com/Aerylia/pyzx/tree/rowcol" data-keywords="software source code python PermRowCol github repository repo" aria-label="PyZX on GitHub for Dynamic qubit routing">PyZX on GitHub</a><a href="https://sarahmengli.com/s/IQC_2022_QubitMapping.pptx" data-keywords="" aria-label="Slides for Dynamic qubit routing">Slides</a></div>
 <p class="source-locations">Figure 2, §§2.1–2.5, §3, Algorithm 1 and Appendix A, pp. 365–372 and 379–380</p>
+</article>
+<article class="paper" data-topic="qec" data-keywords="Jiaxin Huang, Sarah Meng Li, Lia Yeh, Aleks Kissinger, Michele Mosca, Michael Vasmer gauge fixing ZX-calculus CSS code morphing and switching" id="paper-7">
+<h2 class="paper-title">Graphical CSS Code Transformation Using ZX Calculus</h2>
+<div class="authors">J. Huang, <strong>S.M. Li</strong>, L. Yeh, A. Kissinger, M. Mosca, M. Vasmer</div>
+<div class="meta"><span class="pub-number">[7]</span><time datetime="2023-08" title="Proceedings published">Aug 2023</time><span class="venue">QPL 2023</span><span class="resource-hits"></span></div>
+<p class="paper-question">Can we change the protection without disturbing the state?</p>
+<div class="story">
+<figure><a href="assets/originals/07.png?v=ba7da24c1ba1" target="_blank" rel="noopener" aria-label="View full-resolution illustration for CSS code morphing and switching">
+<img src="assets/preview/07.webp?v=9068502b9a8c" width="3200" height="1600" loading="lazy" decoding="async" alt="A k₁π phase passes through an X spider to outputs 2, 3, 10, and 11."></a>
+<figcaption><span>When the first gauge measurement gives −1 (k₁ = 1), the correction acts on qubits 2, 3, 10, and 11.</span><a class="source-credit" href="https://arxiv.org/pdf/2307.02437#page=15">Adapted from Fig. 8(iv–v) · p. 15</a></figcaption></figure>
+<div class="story-copy">
+<section><h3>The problem</h3><p>A logical qubit stores one quantum state across several physical qubits. The seven-qubit Steane code and the fifteen-qubit Reed–Muller code make different gates easy to perform. How can we switch codes without reading the logical qubit?</p></section>
+<section><h3>The idea</h3><p>We draw the encoders as ZX diagrams and extend Steane with eight qubits in a fixed auxiliary state. The codes then differ in how three gauge qubits are set. We can measure and adjust these without learning the logical state. We also show code morphing by undoing part of an encoder.</p></section>
+</div></div>
+
+<div class="links paper-materials" role="group" aria-label="Resources for CSS code morphing and switching"><a href="https://arxiv.org/pdf/2307.02437" aria-label="Paper PDF for CSS code morphing and switching">Paper PDF</a>
+<a href="https://arxiv.org/abs/2307.02437" data-keywords="2307.02437 2023" aria-label="arXiv for CSS code morphing and switching">arXiv</a><a href="https://uwspace.uwaterloo.ca/handle/10012/20193" data-keywords="Waterloo UWSpace MSc" aria-label="Master’s thesis for CSS code morphing and switching">Master’s thesis</a><a href="https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf" data-keywords="" aria-label="Slides for CSS code morphing and switching">Slides</a><a href="https://sarahmengli.com/s/ZX-CSSPoster.pdf" data-keywords="" aria-label="Poster PDF for CSS code morphing and switching">Poster PDF</a></div>
+<p class="source-locations">§2.2, Lemma 2.1, §3 and §5, Figs. 6–8 (pp. 12–15)</p>
+</article>
+<article class="paper" data-topic="circuits" data-keywords="Matthew Amy, Andrew N. Glaudell, Sarah Meng Li, Neil J. Ross Householder reflections exact synthesis Exact Toffoli–Hadamard synthesis" id="paper-5">
+<h2 class="paper-title">Improved Synthesis of Toffoli-Hadamard Circuits</h2>
+<div class="authors">M. Amy, A.N. Glaudell, <strong>S.M. Li</strong>, N.J. Ross</div>
+<div class="meta"><span class="pub-number">[5]</span><time datetime="2023-07" title="Proceedings published">Jul 2023</time><span class="venue">Reversible Computation 2023</span><span class="resource-hits"></span></div>
+<p class="paper-question">How can we hit a target exactly with a small set of gates?</p>
+<div class="story">
+<figure><a href="assets/originals/05.png?v=045bd12c302a" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Exact Toffoli–Hadamard synthesis">
+<img src="assets/preview/05.webp?v=948a1b7df47e" width="3200" height="1600" loading="lazy" decoding="async" alt="All fourteen 8 by 8 patterns A to N in order. A dark square denotes one and a small grey dot denotes zero."></a>
+<figcaption><span>For three qubits, the global synthesis algorithm uses these 14 patterns of odd and even numerators.</span><a class="source-credit" href="https://arxiv.org/pdf/2305.11305#page=9">Adapted from Fig. 1 · p. 9</a></figcaption></figure>
+<div class="story-copy">
+<section><h3>The problem</h3><p>We want to synthesise a real orthogonal matrix using X, CNOT, Toffoli, and Hadamard gates. Its entries have integer numerators and a common denominator (√2)ᵏ. Reducing one column can increase the denominators in later columns.</p></section>
+<section><h3>The idea</h3><p>For three qubits we look at the whole matrix at once. The parity pattern of the numerators tells us how to reduce the denominator. For any number of qubits, we can instead use one Householder reflection per column. The full circuit returns its extra qubit to zero.</p></section>
+</div></div>
+<p class="reading-note">Take the smallest possible k. For k ≥ 2, the 14 patterns cover all cases up to row and column permutations and transposition. Squares mark odd numerators and dots mark even ones.</p>
+<div class="links paper-materials" role="group" aria-label="Resources for Exact Toffoli–Hadamard synthesis"><a href="https://arxiv.org/pdf/2305.11305" aria-label="Paper PDF for Exact Toffoli–Hadamard synthesis">Paper PDF</a>
+<a href="https://arxiv.org/abs/2305.11305" data-keywords="2305.11305 2023" aria-label="arXiv for Exact Toffoli–Hadamard synthesis">arXiv</a><a href="https://sarahmengli.com/s/PCMI_ImpSyn.pdf" data-keywords="" aria-label="Slides for Exact Toffoli–Hadamard synthesis">Slides</a><a href="https://sarahmengli.com/s/VCQ_2022_Poster.pdf" data-keywords="" aria-label="Related poster · VCQ 2022 for Exact Toffoli–Hadamard synthesis">Related poster · VCQ 2022</a><a href="https://www.youtube.com/watch?v=PLh0BoWJRmo" data-keywords="YouTube recording" aria-label="Video for Exact Toffoli–Hadamard synthesis">Video</a></div>
+<p class="source-locations">§§4–5, Definition 12, Propositions 7 and 11</p>
+</article>
+<article class="paper" data-topic="nisq" data-keywords="Vlad Gheorghiu, Jiaxin Huang, Sarah Meng Li, Michele Mosca, Priyanka Mukhopadhyay TCAD 2023 routing optimisation optimization Compiling Clifford+T circuits" id="paper-10">
+<h2 class="paper-title">Reducing the CNOT Count for Clifford+T Circuits on NISQ Architectures</h2>
+<div class="authors">V. Gheorghiu, J. Huang, <strong>S.M. Li</strong>, M. Mosca, P. Mukhopadhyay</div>
+<div class="meta"><span class="pub-number">[10]</span><time datetime="2023-06" title="Journal issue">Jun 2023</time><span class="venue">IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems</span><span class="resource-hits"></span></div>
+<p class="paper-question">Can we connect distant qubits without swapping them back and forth?</p>
+<div class="story">
+<figure><a href="assets/originals/10.png?v=4bcb0880fe35" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Compiling Clifford+T circuits">
+<img src="assets/preview/10.webp?v=6ea74d13964e" width="3200" height="1600" loading="lazy" decoding="async" alt="On a six-qubit grid the path 1–2–3–4–5 splits into 1–2–3, 3–4 and 4–5. Qubit 1 is the pivot."></a>
+<figcaption><span>The highlighted path connects qubits 1, 3, 4, and 5 via qubit 2. It splits into three subtrees.</span><a class="source-credit" href="https://arxiv.org/pdf/2011.12191#page=26">Adapted from Fig. 4 (tree and subtrees) · p. 26</a></figcaption></figure>
+<div class="story-copy">
+<section><h3>The problem</h3><p>Imagine three qubits in a row. A CNOT should flip the last bit when the first is one, leaving the middle bit unchanged. Only neighbours can interact. Swapping neighbouring states costs three CNOTs in the standard decomposition. Can we avoid those swaps?</p></section>
+<section><h3>The idea</h3><p>We split a Clifford+T circuit at Hadamard gates. In each section we record which parities receive a phase. A parity is a sum of bits modulo two. We connect the relevant qubits along a tree, compute the parities, apply their phases and restore the required output transformation.</p></section>
+</div></div>
+
+<div class="links paper-materials" role="group" aria-label="Resources for Compiling Clifford+T circuits"><a href="https://arxiv.org/pdf/2011.12191" aria-label="Paper PDF for Compiling Clifford+T circuits">Paper PDF</a>
+<a href="https://arxiv.org/abs/2011.12191" data-keywords="2011.12191 2020" aria-label="arXiv for Compiling Clifford+T circuits">arXiv</a><a href="https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf" data-keywords="" aria-label="Slides for Compiling Clifford+T circuits">Slides</a><a href="https://www.youtube.com/watch?v=pn78Hy87Gcg" data-keywords="YouTube recording" aria-label="Video for Compiling Clifford+T circuits">Video</a><a href="https://github.com/SarahMLi/cnotcount" data-keywords="results dataset cnotcount github repository repo" aria-label="Benchmark data on GitHub for Compiling Clifford+T circuits">Benchmark data on GitHub</a></div>
+<p class="source-locations">Figure 1, §§2.2–2.3, §§3–4, Algorithms 4–6, pp. 3 and 6–19</p>
+</article>
+<article class="paper" data-topic="circuits" data-keywords="Sarah Meng Li, Neil J. Ross, Peter Selinger dyadic orthogonal matrices completeness Generators and relations" id="paper-6">
+<h2 class="paper-title">Generators and Relations for the Group Oₙ(ℤ[1/2])</h2>
+<div class="authors"><strong>S.M. Li</strong>, N.J. Ross, P. Selinger</div>
+<div class="meta"><span class="pub-number">[6]</span><time datetime="2021-09" title="Proceedings published">Sep 2021</time><span class="venue">QPL 2021</span><span class="resource-hits"></span></div>
+<p class="paper-question">Why do different reductions of the same matrix agree?</p>
+<div class="story">
+<figure><a href="assets/originals/06.png?v=7b2c2c3df5c2" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Generators and relations">
+<img src="assets/preview/06.webp?v=59995f8f73f7" width="3200" height="1600" loading="lazy" decoding="async" alt="A square with paths from s through r or t to q, with single horizontal and double vertical arrows."></a>
+<figcaption><span>The simple step G and the normal step N extend to equivalent paths from s to q.</span><a class="source-credit" href="https://arxiv.org/pdf/2106.01175#page=7">Adapted from Lemma 4.7, commuting square · p. 7</a></figcaption></figure>
+<div class="story-copy">
+<section><h3>The problem</h3><p>A dyadic fraction is an integer divided by a power of two. An orthogonal matrix preserves lengths and angles. Can we reduce every such dyadic matrix to the identity and explain why two different reductions agree?</p></section>
+<section><h3>The idea</h3><p>We group odd numerators in fours, change signs, and use double Hadamards to reduce denominators. To prove completeness, we show that a different first step can always be reconciled with the prescribed reduction.</p></section>
+</div></div>
+
+<div class="links paper-materials" role="group" aria-label="Resources for Generators and relations"><a href="https://arxiv.org/pdf/2106.01175" aria-label="Paper PDF for Generators and relations">Paper PDF</a>
+<a href="https://arxiv.org/abs/2106.01175" data-keywords="2106.01175 2021" aria-label="arXiv for Generators and relations">arXiv</a><a href="https://sarahmengli.com/s/intrel_QPL2021.pdf" data-keywords="" aria-label="Slides for Generators and relations">Slides</a><a href="https://www.youtube.com/watch?v=1P9_vbXdHEE" data-keywords="YouTube recording" aria-label="Video for Generators and relations">Video</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Generators and relations">Agda proof on GitHub</a></div>
+<p class="source-locations">Definitions 2.3–2.6, Lemmas 3.1–3.4, Algorithm 1, Lemma 4.7 and Theorem 4.10</p>
 </article></div>
 </section>
 <section id="talks" class="page" hidden>
@@ -669,7 +678,7 @@ function matches(tokens,term){
 const paperIndex=all('.paper').map(paper=>{
  const topic=paper.dataset.topic;
  const topicName=topics.find(b=>b.dataset.filter===topic).textContent;
- const text=Array.from(paper.querySelectorAll('.short,.venue,h2,.paper-title,.authors,.story-copy p'),el=>el.textContent);
+ const text=Array.from(paper.querySelectorAll('.paper-title,.authors,time,.venue,.paper-question,.story-copy p'),el=>el.textContent);
  const links=Array.from(paper.querySelectorAll('.links a'),a=>({
   a,tokens:words(a.textContent+' '+(a.dataset.keywords||''))
  }));

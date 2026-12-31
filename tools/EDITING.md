@@ -5,6 +5,7 @@ The website works offline. Open `index.html` from the project directory. Links t
 ## Sources
 
 - `data/papers.json` supplies the problem, idea, reading guide, source and figure descriptions for the website and GitHub overview. IDs follow the enclosed CV and may have gaps. Update all cross-links if the CV order changes.
+- On the Papers tab, `featured` keeps EquaCert first. Other entries sort newest first by `date` (YYYY-MM). Use the proceedings publication month or journal issue month. For a preprint, use the first arXiv submission. Set `date_kind` to `proceedings`, `journal`, or `preprint` accordingly. Keep the conference year in `venue` even if it differs from the publication year.
 - `tools/layout.html` contains the homepage, research contributions and navigation. The presentation lists are in `data/talks.html` and `data/posters.html`.
 - `assets/originals` holds the 3200 × 1600 PNGs. The matching lossless WebP files in `assets/preview` load on demand.
 - Each diagram is adapted from its paper. Check the figure or equation, source page, caption, and alt text against the original before publication.

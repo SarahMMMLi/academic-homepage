@@ -22,7 +22,7 @@ function matches(tokens,term){
 const paperIndex=all('.paper').map(paper=>{
  const topic=paper.dataset.topic;
  const topicName=topics.find(b=>b.dataset.filter===topic).textContent;
- const text=Array.from(paper.querySelectorAll('.short,.venue,h2,.paper-title,.authors,.story-copy p'),el=>el.textContent);
+ const text=Array.from(paper.querySelectorAll('.paper-title,.authors,time,.venue,.paper-question,.story-copy p'),el=>el.textContent);
  const links=Array.from(paper.querySelectorAll('.links a'),a=>({
   a,tokens:words(a.textContent+' '+(a.dataset.keywords||''))
  }));

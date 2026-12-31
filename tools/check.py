@@ -166,8 +166,12 @@ def run(root):
         require(count == 1, 'Duplicate id #'+key)
     import json
     papers = json.loads((root/'data/papers.json').read_text(encoding="utf-8"))
-    expected = ['paper-'+str(p['id']) for p in papers]
-    require(page.papers == expected, 'Paper IDs or order differ from data/papers.json')
+    expected = {'paper-'+str(p['id']): p for p in papers}
+    require(len(page.papers) == len(papers) and set(page.papers) == set(expected), 'Paper IDs differ from data/papers.json')
+    require([p['id'] for p in papers if p.get('featured')] == [1], 'Only EquaCert should be featured')
+    require(page.papers[:1] == ['paper-1'], 'EquaCert should come first')
+    dates = [expected[k]['date'] for k in page.papers[1:] if k in expected]
+    require(dates == sorted(dates, reverse=True), 'Papers must run newest to oldest')
     from html import escape
     from xml.etree import ElementTree
     about = json.loads((root/'data/about.json').read_text(encoding="utf-8"))
@@ -194,6 +198,11 @@ def run(root):
         start, _, body = html.partition('id="'+ident+'"')
         require(escape(item.get('author_names','')) in start.rpartition('<article ')[2], 'Search author names out of date for '+ident)
         article = body.partition('</article>')[0]
+        title = f'<h2 class="paper-title">{escape(item["title"])}</h2>'
+        question = f'<p class="paper-question">{escape(item["question"])}</p>'
+        require(article.startswith('>\n'+title) and article.count(title)==1, 'Expected full title first for '+ident)
+        require(article.count(question)==1, 'Missing or repeated question in '+ident)
+        require(f'<time datetime="{item["date"]}"' in article, 'Missing publication date in '+ident)
         citation = guide.partition(f"**[{item['id']}] ")[2].partition('\n\n')[0]
         for href in [item['source']] + [link['href'] for link in item['links']]:
             require(article.count('href="'+escape(href)+'"') == 1, 'Missing or duplicate link in '+ident+' '+href)

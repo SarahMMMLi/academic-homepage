@@ -1,5 +1,6 @@
 """Rebuild the site and repository overview from local sources."""
 from pathlib import Path
+from datetime import datetime
 from html import escape
 from urllib.parse import urlsplit
 import json
@@ -7,6 +8,11 @@ from hashlib import sha256
 from guide import write_guide
 from profile_section import header
 ROOT = Path(__file__).resolve().parents[1]
+DATE_LABELS = {
+    'preprint': 'First posted on arXiv',
+    'proceedings': 'Proceedings published',
+    'journal': 'Journal issue',
+}
 def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
@@ -38,11 +44,15 @@ def article(item):
     webp = artwork(f'assets/preview/{n}.webp')
     names = p['authors'].replace("S.M. Li", "<strong>S.M. Li</strong>")
     materials = ''.join(link(x, p['short']) for x in item['links'])
-    keywords = escape(" ".join(item.get(k, "") for k in ("author_names", "keywords")))
+    keywords = escape(" ".join(item.get(k, "") for k in ("author_names", "keywords", "short")))
+    date = datetime.strptime(p['date'], '%Y-%m').strftime('%b %Y')
+    date_label = DATE_LABELS[p['date_kind']]
     note = f'<p class="reading-note">{p["scope"]}</p>' if i in ('5','9') else ''
     return f"""<article class="paper" data-topic="{p['topic']}" data-keywords="{keywords}" id="paper-{i}">
-<div class="meta"><span class="pub-number">[{i}]</span><strong class="short">{p['short']}</strong><span class="venue">{p['venue']}</span><span class="resource-hits"></span></div>
-<h2>{p['question']}</h2>
+<h2 class="paper-title">{p['title']}</h2>
+<div class="authors">{names}</div>
+<div class="meta"><span class="pub-number">[{i}]</span><time datetime="{p['date']}" title="{date_label}">{date}</time><span class="venue">{p['venue']}</span><span class="resource-hits"></span></div>
+<p class="paper-question">{p['question']}</p>
 <div class="story">
 <figure><a href="{png}" target="_blank" rel="noopener" aria-label="View full-resolution illustration for {p['short']}">
 <img src="{webp}" width="3200" height="1600" loading="lazy" decoding="async" alt="{p['alt']}"></a>
@@ -52,7 +62,6 @@ def article(item):
 <section><h3>The idea</h3><p>{p['idea']}</p></section>
 </div></div>
 {note}
-<div class="citation"><span class="paper-title">{p['title']}</span><div class="authors">{names}</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for {p['short']}"><a href="{p['source']}" aria-label="Paper PDF for {p['short']}">Paper PDF</a>
 {materials}</div>
 <p class="source-locations">{p['locator']}</p>
@@ -61,6 +70,8 @@ def article(item):
 def main():
     papers = json.loads(read('data/papers.json'))
     assert len(set(p['id'] for p in papers)) == len(papers)
+    # CV numbers are stable link targets, independent of publication order.
+    papers.sort(key=lambda p: (p.get('featured', False), p['date']), reverse=True)
     html = read('tools/layout.html')
     pieces = {'PROFILE':header(), 'SEARCH':read('tools/paper-search.js'), 'PAPERS': '\n'.join(map(article,papers)), 'TALKS':read('data/talks.html'),
               'POSTERS':read('data/posters.html'), 'STYLES':read('tools/illustrations.css')}
