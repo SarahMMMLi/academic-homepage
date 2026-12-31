@@ -41,8 +41,7 @@ A proof can pass every formal check and still answer the wrong question if the d
 
 **[1] EquaCert: Verifying Completeness Results for Quantum Circuits in Agda**  
 X. Bian, S.M. Li, J. van de Wetering, Y. Feng  
-[Read the paper](https://arxiv.org/pdf/2612.27300) · [arXiv](https://arxiv.org/abs/2612.27300) · [EquaCert on GitHub](https://github.com/qc-outreach/EquaCert) · [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/)<br>
-[Full-resolution PNG](assets/originals/01.png)
+[Read the paper](https://arxiv.org/pdf/2612.27300) · [arXiv](https://arxiv.org/abs/2612.27300) · [EquaCert on GitHub](https://github.com/qc-outreach/EquaCert) · [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/)
 
 ### Can one rule book work for both five and seven levels?
 
@@ -63,8 +62,7 @@ For p = 5 and p = 7 the construction follows the same steps. The rules themselve
 
 **[2] A Complete and Natural Rule Set for Multi-Qudit Clifford Circuits in All Odd Prime Dimensions**  
 X. Bian, S.M. Li, N.J. Ross, J. van de Wetering, Y. Zhao  
-[Read the paper](https://arxiv.org/pdf/2609.40106) · [arXiv](https://arxiv.org/abs/2609.40106) · [Three-page summary](https://sarahmengli.com/s/qudit-ext-abs.pdf) · [Slides](https://sarahmengli.com/s/qudit-slides-sarah.pdf) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda)<br>
-[Full-resolution PNG](assets/originals/02.png)
+[Read the paper](https://arxiv.org/pdf/2609.40106) · [arXiv](https://arxiv.org/abs/2609.40106) · [Three-page summary](https://sarahmengli.com/s/qudit-ext-abs.pdf) · [Slides](https://sarahmengli.com/s/qudit-slides-sarah.pdf) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda)
 
 ### Can equivalent qutrit Clifford circuits be rewritten alike?
 
@@ -85,8 +83,7 @@ A unique normal form lets us compare two circuits by reducing both. The comparis
 
 **[3] A Complete and Natural Rule Set for Multi-Qutrit Clifford Circuits**  
 S.M. Li, M. Mosca, N.J. Ross, J. van de Wetering, Y. Zhao  
-[Read the paper](https://arxiv.org/pdf/2508.14670) · [arXiv](https://arxiv.org/abs/2508.14670) · [Proceedings](https://doi.org/10.4204/EPTCS.426.2) · [Supplement](https://cgi.cse.unsw.edu.au/~eptcs/Published/QPL2025/Papers/101/anc/supplement.pdf) · [Slides](https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda)<br>
-[Full-resolution PNG](assets/originals/03.png)
+[Read the paper](https://arxiv.org/pdf/2508.14670) · [arXiv](https://arxiv.org/abs/2508.14670) · [Proceedings](https://doi.org/10.4204/EPTCS.426.2) · [Supplement](https://cgi.cse.unsw.edu.au/~eptcs/Published/QPL2025/Papers/101/anc/supplement.pdf) · [Slides](https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda)
 
 ### How can we hit a target exactly with a small set of gates?
 
@@ -107,8 +104,7 @@ Take the smallest possible k. For k ≥ 2, the 14 patterns cover all cases up to
 
 **[5] Improved Synthesis of Toffoli-Hadamard Circuits**  
 M. Amy, A.N. Glaudell, S.M. Li, N.J. Ross  
-[Read the paper](https://arxiv.org/pdf/2305.11305) · [arXiv](https://arxiv.org/abs/2305.11305) · [Slides](https://sarahmengli.com/s/PCMI_ImpSyn.pdf) · [Related poster · VCQ 2022](https://sarahmengli.com/s/VCQ_2022_Poster.pdf) · [Video](https://www.youtube.com/watch?v=PLh0BoWJRmo)<br>
-[Full-resolution PNG](assets/originals/05.png)
+[Read the paper](https://arxiv.org/pdf/2305.11305) · [arXiv](https://arxiv.org/abs/2305.11305) · [Slides](https://sarahmengli.com/s/PCMI_ImpSyn.pdf) · [Related poster · VCQ 2022](https://sarahmengli.com/s/VCQ_2022_Poster.pdf) · [Video](https://www.youtube.com/watch?v=PLh0BoWJRmo)
 
 ### Why do different reductions of the same matrix agree?
 
@@ -129,8 +125,7 @@ A single arrow is a simple step and a double arrow is a normal reduction. The pr
 
 **[6] Generators and Relations for the Group Oₙ(ℤ[1/2])**  
 S.M. Li, N.J. Ross, P. Selinger  
-[Read the paper](https://arxiv.org/pdf/2106.01175) · [arXiv](https://arxiv.org/abs/2106.01175) · [Slides](https://sarahmengli.com/s/intrel_QPL2021.pdf) · [Video](https://www.youtube.com/watch?v=1P9_vbXdHEE) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda)<br>
-[Full-resolution PNG](assets/originals/06.png)
+[Read the paper](https://arxiv.org/pdf/2106.01175) · [arXiv](https://arxiv.org/abs/2106.01175) · [Slides](https://sarahmengli.com/s/intrel_QPL2021.pdf) · [Video](https://www.youtube.com/watch?v=1P9_vbXdHEE) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda)
 
 ## NISQ
 
@@ -153,8 +148,7 @@ Our fidelity estimate assumes sequential CNOTs, Pauli noise, and noiseless idle 
 
 **[4] Improving the Fidelity of CNOT Circuits on NISQ Hardware**  
 D. Kim, M. Kim, S.M. Li, M. Mosca  
-[Read the paper](https://arxiv.org/pdf/2405.19891) · [arXiv](https://arxiv.org/abs/2405.19891) · [Slides](https://sarahmengli.com/s/IWQC_2024_final_version.pdf) · [Poster PDF](https://sarahmengli.com/s/QPL_routing_2024_v2.pdf)<br>
-[Full-resolution PNG](assets/originals/04.png)
+[Read the paper](https://arxiv.org/pdf/2405.19891) · [arXiv](https://arxiv.org/abs/2405.19891) · [Slides](https://sarahmengli.com/s/IWQC_2024_final_version.pdf) · [Poster PDF](https://sarahmengli.com/s/QPL_routing_2024_v2.pdf)
 
 ### Can we connect distant qubits without swapping them back and forth?
 
@@ -175,8 +169,7 @@ The filled circle marks the pivot, qubit 1. Each subtree on the right uses the m
 
 **[10] Reducing the CNOT Count for Clifford+T Circuits on NISQ Architectures**  
 V. Gheorghiu, J. Huang, S.M. Li, M. Mosca, P. Mukhopadhyay  
-[Read the paper](https://arxiv.org/pdf/2011.12191) · [arXiv](https://arxiv.org/abs/2011.12191) · [Slides](https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf) · [Video](https://www.youtube.com/watch?v=pn78Hy87Gcg) · [Benchmark data on GitHub](https://github.com/SarahMLi/cnotcount)<br>
-[Full-resolution PNG](assets/originals/10.png)
+[Read the paper](https://arxiv.org/pdf/2011.12191) · [arXiv](https://arxiv.org/abs/2011.12191) · [Slides](https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf) · [Video](https://www.youtube.com/watch?v=pn78Hy87Gcg) · [Benchmark data on GitHub](https://github.com/SarahMLi/cnotcount)
 
 ### Why move the outputs back if we know where they are?
 
@@ -197,8 +190,7 @@ Later gates and measurements must use the updated output locations.
 
 **[12] Dynamic Qubit Routing with CNOT Circuit Synthesis for Quantum Compilation**  
 A. Meijer-van de Griend, S.M. Li  
-[Read the paper](https://arxiv.org/pdf/2205.00724) · [arXiv](https://arxiv.org/abs/2205.00724) · [PyZX on GitHub](https://github.com/Aerylia/pyzx/tree/rowcol) · [Slides](https://sarahmengli.com/s/IQC_2022_QubitMapping.pptx)<br>
-[Full-resolution PNG](assets/originals/12.png)
+[Read the paper](https://arxiv.org/pdf/2205.00724) · [arXiv](https://arxiv.org/abs/2205.00724) · [PyZX on GitHub](https://github.com/Aerylia/pyzx/tree/rowcol) · [Slides](https://sarahmengli.com/s/IQC_2022_QubitMapping.pptx)
 
 ## Quantum error correction
 
@@ -221,8 +213,7 @@ Here k₁ records the first gauge measurement. The π-copy rule moves its effect
 
 **[7] Graphical CSS Code Transformation Using ZX Calculus**  
 J. Huang, S.M. Li, L. Yeh, A. Kissinger, M. Mosca, M. Vasmer  
-[Read the paper](https://arxiv.org/pdf/2307.02437) · [arXiv](https://arxiv.org/abs/2307.02437) · [Master’s thesis](https://uwspace.uwaterloo.ca/handle/10012/20193) · [Slides](https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf) · [Poster PDF](https://sarahmengli.com/s/ZX-CSSPoster.pdf)<br>
-[Full-resolution PNG](assets/originals/07.png)
+[Read the paper](https://arxiv.org/pdf/2307.02437) · [arXiv](https://arxiv.org/abs/2307.02437) · [Master’s thesis](https://uwspace.uwaterloo.ca/handle/10012/20193) · [Slides](https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf) · [Poster PDF](https://sarahmengli.com/s/ZX-CSSPoster.pdf)
 
 ## Fault-tolerant quantum computing
 
@@ -245,8 +236,7 @@ The two diagrams have the same fault behaviour under the CSS noise model used in
 
 **[8] SpiderCSS: Scalable Fault-Tolerant CSS State Preparation**  
 B. Poór, A.B. Khesin, S.M. Li, B. Rodatz, J. van de Wetering, R. Yeung  
-[Read the paper](https://arxiv.org/pdf/2610.03714) · [arXiv](https://arxiv.org/abs/2610.03714) · [SpiderState slides](https://sarahmengli.com/s/SpiderState.pdf) · [SpiderCSS API](https://boldar99.github.io/spidercss/) · [SpiderCSS on GitHub](https://github.com/boldar99/spidercss)<br>
-[Full-resolution PNG](assets/originals/08.png)
+[Read the paper](https://arxiv.org/pdf/2610.03714) · [arXiv](https://arxiv.org/abs/2610.03714) · [SpiderState slides](https://sarahmengli.com/s/SpiderState.pdf) · [SpiderCSS API](https://boldar99.github.io/spidercss/) · [SpiderCSS on GitHub](https://github.com/boldar99/spidercss)
 
 ### Can two faults leave three errors without warning?
 
@@ -267,8 +257,7 @@ For four faults, the Petersen graph obtained by identifying the three labelled p
 
 **[9] SpiderCat: Optimal Fault-Tolerant Cat State Preparation**  
 A.B. Khesin, S.M. Li, B. Poór, B. Rodatz, J. van de Wetering, R. Yeung  
-[Read the paper](https://arxiv.org/pdf/2603.05391) · [arXiv](https://arxiv.org/abs/2603.05391) · [One-page summary](https://sarahmengli.com/s/cat-state-prep-one-page.pdf) · [Three-page summary](https://sarahmengli.com/s/cat-state-prep-three-page.pdf) · [Slides](https://sarahmengli.com/s/SpiderCat-slides.pdf) · [Poster PDF](https://sarahmengli.com/s/SpiderCat-Print-Ready.pdf) · [SpiderCat API](https://boldar99.github.io/spidercat/) · [SpiderCat on GitHub](https://github.com/boldar99/spidercat)<br>
-[Full-resolution PNG](assets/originals/09.png)
+[Read the paper](https://arxiv.org/pdf/2603.05391) · [arXiv](https://arxiv.org/abs/2603.05391) · [One-page summary](https://sarahmengli.com/s/cat-state-prep-one-page.pdf) · [Three-page summary](https://sarahmengli.com/s/cat-state-prep-three-page.pdf) · [Slides](https://sarahmengli.com/s/SpiderCat-slides.pdf) · [Poster PDF](https://sarahmengli.com/s/SpiderCat-Print-Ready.pdf) · [SpiderCat API](https://boldar99.github.io/spidercat/) · [SpiderCat on GitHub](https://github.com/boldar99/spidercat)
 
 ## [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/)
 

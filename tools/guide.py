@@ -20,7 +20,7 @@ def write_guide():
                         f"[![{p['alt']}](assets/preview/{n}.webp)](assets/originals/{n}.png)",
                         p['caption'] + f" [Adapted from {p['figure']}]({p['source']}#page={p['page']})",
                         p['problem'], '<details>\n<summary>How we approached it</summary>\n\n'+p['idea']+'\n\n'+p['scope']+'\n\n</details>',
-                        f"**[{p['id']}] {p['title']}**  \n{p['authors']}  \n[Read the paper]({p['source']}){resources}<br>\n[Full-resolution PNG](assets/originals/{n}.png)"])
+                        f"**[{p['id']}] {p['title']}**  \n{p['authors']}  \n[Read the paper]({p['source']}){resources}"])
     out.append(f"## [{zoo[0]['label']}]({zoo[0]['href']})")
     for group in (zoo[1:4], zoo[4:]):
         out.append(' · '.join(f"[{entry['label']}]({entry['href']})" for entry in group))

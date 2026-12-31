@@ -275,15 +275,9 @@ nav .personal{gap:.22em}
 }
 @media print{.paper-search,#reset-papers{display:none}}
 
-/* Keep research files adjacent to the citation. Presentations and artwork follow. */
+/* Keep research files adjacent to the citation. */
 .paper .paper-materials{margin-top:.62rem}
 .paper .paper-materials>a:first-child{font-weight:650}
-.paper .paper-extras{margin-top:.06rem;font-size:.925rem}
-.paper .paper-extras a{color:var(--sub)}
-.paper .paper-extras a:is(:hover,:focus-visible){color:var(--berry)}
-@media(max-width:690px){
- .paper .paper-extras{margin-top:.25rem;padding-top:.28rem;border-top:1px dotted var(--rule)}
-}
 
 .story figcaption .source-credit{display:block;font:500 .83rem/1.45 var(--sans);padding:.5rem 0 .22rem;color:var(--blue)}
 .story figure{min-width:0}
@@ -417,9 +411,6 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="citation"><span class="paper-title">EquaCert: Verifying Completeness Results for Quantum Circuits in Agda</span><div class="authors">X. Bian, <strong>S.M. Li</strong>, J. van de Wetering, Y. Feng</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for EquaCert"><a href="https://arxiv.org/pdf/2612.27300" aria-label="Paper PDF for EquaCert">Paper PDF</a>
 <a href="https://arxiv.org/abs/2612.27300" data-keywords="2612.27300 2026" aria-label="arXiv for EquaCert">arXiv</a><a href="https://github.com/qc-outreach/EquaCert" data-keywords="Agda formalisation formalization source code software github repository repo" aria-label="EquaCert on GitHub for EquaCert">EquaCert on GitHub</a><a href="https://qc-outreach.github.io/quantum-circuit-zoo/" data-keywords="community guide" aria-label="Quantum Circuit Zoo for EquaCert">Quantum Circuit Zoo</a></div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for EquaCert"><a href="#role-rewriting" data-keywords="" aria-label="My contribution for EquaCert">My contribution</a>
-<a href="assets/originals/01.png?v=dbddc92a7f61" aria-label="HD artwork for EquaCert" download="Sarah-Meng-Li-01.png">PNG · 3200 × 1600</a>
-</div>
 <p class="source-locations">Fig. 1 and §§2.2, 3, 4, and 5.1</p>
 </article>
 <article class="paper" data-topic="circuits" data-keywords="Xiaoning Bian, Sarah Meng Li, Neil J. Ross, John van de Wetering, Yuming Zhao completeness rewriting normal form symplectic qudits" id="paper-2">
@@ -437,9 +428,6 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="citation"><span class="paper-title">A Complete and Natural Rule Set for Multi-Qudit Clifford Circuits in All Odd Prime Dimensions</span><div class="authors">X. Bian, <strong>S.M. Li</strong>, N.J. Ross, J. van de Wetering, Y. Zhao</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Clifford circuits in odd prime dimensions"><a href="https://arxiv.org/pdf/2609.40106" aria-label="Paper PDF for Clifford circuits in odd prime dimensions">Paper PDF</a>
 <a href="https://arxiv.org/abs/2609.40106" data-keywords="2609.40106 2026" aria-label="arXiv for Clifford circuits in odd prime dimensions">arXiv</a><a href="https://sarahmengli.com/s/qudit-ext-abs.pdf" data-keywords="extended abstract" aria-label="Three-page summary for Clifford circuits in odd prime dimensions">Three-page summary</a><a href="https://sarahmengli.com/s/qudit-slides-sarah.pdf" data-keywords="" aria-label="Slides for Clifford circuits in odd prime dimensions">Slides</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Clifford circuits in odd prime dimensions">Agda proof on GitHub</a></div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Clifford circuits in odd prime dimensions"><a href="#role-rewriting" data-keywords="" aria-label="My contribution for Clifford circuits in odd prime dimensions">My contribution</a><a href="#talk-3" data-keywords="" aria-label="Talks for Clifford circuits in odd prime dimensions">Talks</a>
-<a href="assets/originals/02.png?v=38d38faa2be2" aria-label="HD artwork for Clifford circuits in odd prime dimensions" download="Sarah-Meng-Li-02.png">PNG · 3200 × 1600</a>
-</div>
 <p class="source-locations">Sections 1.1–1.2 and 2.2.4, Figure 3, Proposition 3.13, Theorems 4.4 and 4.10</p>
 </article>
 <article class="paper" data-topic="circuits" data-keywords="Sarah Meng Li, Michele Mosca, Neil J. Ross, John van de Wetering, Yuming Zhao completeness rewriting qutrits" id="paper-3">
@@ -457,9 +445,6 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="citation"><span class="paper-title">A Complete and Natural Rule Set for Multi-Qutrit Clifford Circuits</span><div class="authors"><strong>S.M. Li</strong>, M. Mosca, N.J. Ross, J. van de Wetering, Y. Zhao</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Qutrit Clifford circuits"><a href="https://arxiv.org/pdf/2508.14670" aria-label="Paper PDF for Qutrit Clifford circuits">Paper PDF</a>
 <a href="https://arxiv.org/abs/2508.14670" data-keywords="2508.14670 2025" aria-label="arXiv for Qutrit Clifford circuits">arXiv</a><a href="https://doi.org/10.4204/EPTCS.426.2" data-keywords="doi 10.4204/EPTCS.426.2" aria-label="Proceedings for Qutrit Clifford circuits">Proceedings</a><a href="https://cgi.cse.unsw.edu.au/~eptcs/Published/QPL2025/Papers/101/anc/supplement.pdf" data-keywords="supplementary material appendix" aria-label="Supplement for Qutrit Clifford circuits">Supplement</a><a href="https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing" data-keywords="" aria-label="Slides for Qutrit Clifford circuits">Slides</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Qutrit Clifford circuits">Agda proof on GitHub</a></div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Qutrit Clifford circuits"><a href="#role-rewriting" data-keywords="" aria-label="My contribution for Qutrit Clifford circuits">My contribution</a><a href="#talk-6" data-keywords="" aria-label="Talks for Qutrit Clifford circuits">Talks</a>
-<a href="assets/originals/03.png?v=53b71826da0e" aria-label="HD artwork for Qutrit Clifford circuits" download="Sarah-Meng-Li-03.png">PNG · 3200 × 1600</a>
-</div>
 <p class="source-locations">Figures 2–3, Proposition 3.9, Lemma 4.2, Proposition 4.3, Theorem 4.4 and Appendix E</p>
 </article>
 <article class="paper" data-topic="nisq" data-keywords="Dohun Kim, Minyoung Kim, Sarah Meng Li, Michele Mosca noise aware routing optimisation optimization NAPermRowCol" id="paper-4">
@@ -477,9 +462,6 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="citation"><span class="paper-title">Improving the Fidelity of CNOT Circuits on NISQ Hardware</span><div class="authors">D. Kim, M. Kim, <strong>S.M. Li</strong>, M. Mosca</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Noise-aware CNOT synthesis"><a href="https://arxiv.org/pdf/2405.19891" aria-label="Paper PDF for Noise-aware CNOT synthesis">Paper PDF</a>
 <a href="https://arxiv.org/abs/2405.19891" data-keywords="2405.19891 2024" aria-label="arXiv for Noise-aware CNOT synthesis">arXiv</a><a href="https://sarahmengli.com/s/IWQC_2024_final_version.pdf" data-keywords="" aria-label="Slides for Noise-aware CNOT synthesis">Slides</a><a href="https://sarahmengli.com/s/QPL_routing_2024_v2.pdf" data-keywords="" aria-label="Poster PDF for Noise-aware CNOT synthesis">Poster PDF</a></div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Noise-aware CNOT synthesis"><a href="#role-routing" data-keywords="" aria-label="My contribution for Noise-aware CNOT synthesis">My contribution</a><a href="#talk-7" data-keywords="" aria-label="Talks for Noise-aware CNOT synthesis">Talks</a><a href="#poster-2" data-keywords="" aria-label="Poster dates for Noise-aware CNOT synthesis">Poster dates</a>
-<a href="assets/originals/04.png?v=907a6c4620ad" aria-label="HD artwork for Noise-aware CNOT synthesis" download="Sarah-Meng-Li-04.png">PNG · 3200 × 1600</a>
-</div>
 <p class="source-locations">§2.4.2, §3.3, Definition 3.3, §§4–5, pp. 22–23 and 28–42</p>
 </article>
 <article class="paper" data-topic="circuits" data-keywords="Matthew Amy, Andrew N. Glaudell, Sarah Meng Li, Neil J. Ross Householder reflections exact synthesis" id="paper-5">
@@ -497,9 +479,6 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="citation"><span class="paper-title">Improved Synthesis of Toffoli-Hadamard Circuits</span><div class="authors">M. Amy, A.N. Glaudell, <strong>S.M. Li</strong>, N.J. Ross</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Exact Toffoli–Hadamard synthesis"><a href="https://arxiv.org/pdf/2305.11305" aria-label="Paper PDF for Exact Toffoli–Hadamard synthesis">Paper PDF</a>
 <a href="https://arxiv.org/abs/2305.11305" data-keywords="2305.11305 2023" aria-label="arXiv for Exact Toffoli–Hadamard synthesis">arXiv</a><a href="https://sarahmengli.com/s/PCMI_ImpSyn.pdf" data-keywords="" aria-label="Slides for Exact Toffoli–Hadamard synthesis">Slides</a><a href="https://sarahmengli.com/s/VCQ_2022_Poster.pdf" data-keywords="" aria-label="Related poster · VCQ 2022 for Exact Toffoli–Hadamard synthesis">Related poster · VCQ 2022</a><a href="https://www.youtube.com/watch?v=PLh0BoWJRmo" data-keywords="YouTube recording" aria-label="Video for Exact Toffoli–Hadamard synthesis">Video</a></div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Exact Toffoli–Hadamard synthesis"><a href="#role-synthesis" data-keywords="" aria-label="My contribution for Exact Toffoli–Hadamard synthesis">My contribution</a><a href="#talk-10" data-keywords="" aria-label="Talks for Exact Toffoli–Hadamard synthesis">Talks</a>
-<a href="assets/originals/05.png?v=045bd12c302a" aria-label="HD artwork for Exact Toffoli–Hadamard synthesis" download="Sarah-Meng-Li-05.png">PNG · 3200 × 1600</a>
-</div>
 <p class="source-locations">§§4–5, Definition 12, Propositions 7 and 11</p>
 </article>
 <article class="paper" data-topic="circuits" data-keywords="Sarah Meng Li, Neil J. Ross, Peter Selinger dyadic orthogonal matrices completeness" id="paper-6">
@@ -517,9 +496,6 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="citation"><span class="paper-title">Generators and Relations for the Group Oₙ(ℤ[1/2])</span><div class="authors"><strong>S.M. Li</strong>, N.J. Ross, P. Selinger</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Generators and relations"><a href="https://arxiv.org/pdf/2106.01175" aria-label="Paper PDF for Generators and relations">Paper PDF</a>
 <a href="https://arxiv.org/abs/2106.01175" data-keywords="2106.01175 2021" aria-label="arXiv for Generators and relations">arXiv</a><a href="https://sarahmengli.com/s/intrel_QPL2021.pdf" data-keywords="" aria-label="Slides for Generators and relations">Slides</a><a href="https://www.youtube.com/watch?v=1P9_vbXdHEE" data-keywords="YouTube recording" aria-label="Video for Generators and relations">Video</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Generators and relations">Agda proof on GitHub</a></div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Generators and relations"><a href="#role-rewriting" data-keywords="" aria-label="My contribution for Generators and relations">My contribution</a><a href="#talk-13" data-keywords="" aria-label="Talks for Generators and relations">Talks</a>
-<a href="assets/originals/06.png?v=7b2c2c3df5c2" aria-label="HD artwork for Generators and relations" download="Sarah-Meng-Li-06.png">PNG · 3200 × 1600</a>
-</div>
 <p class="source-locations">Definitions 2.3–2.6, Lemmas 3.1–3.4, Algorithm 1, Lemma 4.7 and Theorem 4.10</p>
 </article>
 <article class="paper" data-topic="qec" data-keywords="Jiaxin Huang, Sarah Meng Li, Lia Yeh, Aleks Kissinger, Michele Mosca, Michael Vasmer gauge fixing ZX-calculus" id="paper-7">
@@ -537,9 +513,6 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="citation"><span class="paper-title">Graphical CSS Code Transformation Using ZX Calculus</span><div class="authors">J. Huang, <strong>S.M. Li</strong>, L. Yeh, A. Kissinger, M. Mosca, M. Vasmer</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for CSS code morphing and switching"><a href="https://arxiv.org/pdf/2307.02437" aria-label="Paper PDF for CSS code morphing and switching">Paper PDF</a>
 <a href="https://arxiv.org/abs/2307.02437" data-keywords="2307.02437 2023" aria-label="arXiv for CSS code morphing and switching">arXiv</a><a href="https://uwspace.uwaterloo.ca/handle/10012/20193" data-keywords="Waterloo UWSpace MSc" aria-label="Master’s thesis for CSS code morphing and switching">Master’s thesis</a><a href="https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf" data-keywords="" aria-label="Slides for CSS code morphing and switching">Slides</a><a href="https://sarahmengli.com/s/ZX-CSSPoster.pdf" data-keywords="" aria-label="Poster PDF for CSS code morphing and switching">Poster PDF</a></div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for CSS code morphing and switching"><a href="#role-switching" data-keywords="" aria-label="My contribution for CSS code morphing and switching">My contribution</a><a href="#talk-9" data-keywords="" aria-label="Talks for CSS code morphing and switching">Talks</a><a href="#poster-4" data-keywords="" aria-label="Poster dates for CSS code morphing and switching">Poster dates</a>
-<a href="assets/originals/07.png?v=ba7da24c1ba1" aria-label="HD artwork for CSS code morphing and switching" download="Sarah-Meng-Li-07.png">PNG · 3200 × 1600</a>
-</div>
 <p class="source-locations">§2.2, Lemma 2.1, §3 and §5, Figs. 6–8 (pp. 12–15)</p>
 </article>
 <article class="paper" data-topic="ftqc" data-keywords="Boldizsár Poór, Andrey Boris Khesin, Sarah Meng Li, Benjamin Rodatz, John van de Wetering, Richie Yeung fault equivalence ZX-calculus stabiliser state preparation" id="paper-8">
@@ -557,9 +530,6 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="citation"><span class="paper-title">SpiderCSS: Scalable Fault-Tolerant CSS State Preparation</span><div class="authors">B. Poór, A.B. Khesin, <strong>S.M. Li</strong>, B. Rodatz, J. van de Wetering, R. Yeung</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for SpiderCSS"><a href="https://arxiv.org/pdf/2610.03714" aria-label="Paper PDF for SpiderCSS">Paper PDF</a>
 <a href="https://arxiv.org/abs/2610.03714" data-keywords="2610.03714 2026" aria-label="arXiv for SpiderCSS">arXiv</a><a href="https://sarahmengli.com/s/SpiderState.pdf" data-keywords="" aria-label="SpiderState slides for SpiderCSS">SpiderState slides</a><a href="https://boldar99.github.io/spidercss/" data-keywords="software documentation" aria-label="SpiderCSS API for SpiderCSS">SpiderCSS API</a><a href="https://github.com/boldar99/spidercss" data-keywords="software source code python github repository repo" aria-label="SpiderCSS on GitHub for SpiderCSS">SpiderCSS on GitHub</a></div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for SpiderCSS"><a href="#role-spidercss" data-keywords="" aria-label="My contribution for SpiderCSS">My contribution</a><a href="#talk-2" data-keywords="" aria-label="Talk for SpiderCSS">Talk</a>
-<a href="assets/originals/08.png?v=21f0fed53212" aria-label="HD artwork for SpiderCSS" download="Sarah-Meng-Li-08.png">PNG · 3200 × 1600</a>
-</div>
 <p class="source-locations">§II.A–D, §III, Figs. 5–8, §V and Table I (pp. 18–20)</p>
 </article>
 <article class="paper" data-topic="ftqc" data-keywords="Andrey Boris Khesin, Sarah Meng Li, Boldizsár Poór, Benjamin Rodatz, John van de Wetering, Richie Yeung GHZ fault equivalence ZX-calculus" id="paper-9">
@@ -577,9 +547,6 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="citation"><span class="paper-title">SpiderCat: Optimal Fault-Tolerant Cat State Preparation</span><div class="authors">A.B. Khesin, <strong>S.M. Li</strong>, B. Poór, B. Rodatz, J. van de Wetering, R. Yeung</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for SpiderCat"><a href="https://arxiv.org/pdf/2603.05391" aria-label="Paper PDF for SpiderCat">Paper PDF</a>
 <a href="https://arxiv.org/abs/2603.05391" data-keywords="2603.05391 2026" aria-label="arXiv for SpiderCat">arXiv</a><a href="https://sarahmengli.com/s/cat-state-prep-one-page.pdf" data-keywords="short abstract" aria-label="One-page summary for SpiderCat">One-page summary</a><a href="https://sarahmengli.com/s/cat-state-prep-three-page.pdf" data-keywords="extended abstract" aria-label="Three-page summary for SpiderCat">Three-page summary</a><a href="https://sarahmengli.com/s/SpiderCat-slides.pdf" data-keywords="" aria-label="Slides for SpiderCat">Slides</a><a href="https://sarahmengli.com/s/SpiderCat-Print-Ready.pdf" data-keywords="" aria-label="Poster PDF for SpiderCat">Poster PDF</a><a href="https://boldar99.github.io/spidercat/" data-keywords="software documentation" aria-label="SpiderCat API for SpiderCat">SpiderCat API</a><a href="https://github.com/boldar99/spidercat" data-keywords="software source code python github repository repo" aria-label="SpiderCat on GitHub for SpiderCat">SpiderCat on GitHub</a></div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for SpiderCat"><a href="#role-spidercat" data-keywords="" aria-label="My contribution for SpiderCat">My contribution</a><a href="#talk-4" data-keywords="" aria-label="Talks for SpiderCat">Talks</a>
-<a href="assets/originals/09.png?v=16855393b4e2" aria-label="HD artwork for SpiderCat" download="Sarah-Meng-Li-09.png">PNG · 3200 × 1600</a>
-</div>
 <p class="source-locations">Definition 5.2, §§4–6, Theorem 5.5, and Appendix C, Fig. 21</p>
 </article>
 <article class="paper" data-topic="nisq" data-keywords="Vlad Gheorghiu, Jiaxin Huang, Sarah Meng Li, Michele Mosca, Priyanka Mukhopadhyay TCAD 2023 routing optimisation optimization" id="paper-10">
@@ -597,9 +564,6 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="citation"><span class="paper-title">Reducing the CNOT Count for Clifford+T Circuits on NISQ Architectures</span><div class="authors">V. Gheorghiu, J. Huang, <strong>S.M. Li</strong>, M. Mosca, P. Mukhopadhyay</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Compiling Clifford+T circuits"><a href="https://arxiv.org/pdf/2011.12191" aria-label="Paper PDF for Compiling Clifford+T circuits">Paper PDF</a>
 <a href="https://arxiv.org/abs/2011.12191" data-keywords="2011.12191 2020" aria-label="arXiv for Compiling Clifford+T circuits">arXiv</a><a href="https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf" data-keywords="" aria-label="Slides for Compiling Clifford+T circuits">Slides</a><a href="https://www.youtube.com/watch?v=pn78Hy87Gcg" data-keywords="YouTube recording" aria-label="Video for Compiling Clifford+T circuits">Video</a><a href="https://github.com/SarahMLi/cnotcount" data-keywords="results dataset cnotcount github repository repo" aria-label="Benchmark data on GitHub for Compiling Clifford+T circuits">Benchmark data on GitHub</a></div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Compiling Clifford+T circuits"><a href="#role-routing" data-keywords="" aria-label="My contribution for Compiling Clifford+T circuits">My contribution</a><a href="#talk-12" data-keywords="" aria-label="Talks for Compiling Clifford+T circuits">Talks</a>
-<a href="assets/originals/10.png?v=4bcb0880fe35" aria-label="HD artwork for Compiling Clifford+T circuits" download="Sarah-Meng-Li-10.png">PNG · 3200 × 1600</a>
-</div>
 <p class="source-locations">Figure 1, §§2.2–2.3, §§3–4, Algorithms 4–6, pp. 3 and 6–19</p>
 </article>
 <article class="paper" data-topic="nisq" data-keywords="Arianne Meijer-van de Griend, Sarah Meng Li PyZX PermRowCol" id="paper-12">
@@ -617,9 +581,6 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="citation"><span class="paper-title">Dynamic Qubit Routing with CNOT Circuit Synthesis for Quantum Compilation</span><div class="authors">A. Meijer-van de Griend, <strong>S.M. Li</strong></div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Dynamic qubit routing"><a href="https://arxiv.org/pdf/2205.00724" aria-label="Paper PDF for Dynamic qubit routing">Paper PDF</a>
 <a href="https://arxiv.org/abs/2205.00724" data-keywords="2205.00724 2022" aria-label="arXiv for Dynamic qubit routing">arXiv</a><a href="https://github.com/Aerylia/pyzx/tree/rowcol" data-keywords="software source code python PermRowCol github repository repo" aria-label="PyZX on GitHub for Dynamic qubit routing">PyZX on GitHub</a><a href="https://sarahmengli.com/s/IQC_2022_QubitMapping.pptx" data-keywords="" aria-label="Slides for Dynamic qubit routing">Slides</a></div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Dynamic qubit routing"><a href="#role-routing" data-keywords="" aria-label="My contribution for Dynamic qubit routing">My contribution</a><a href="#talk-11" data-keywords="" aria-label="Talks for Dynamic qubit routing">Talks</a>
-<a href="assets/originals/12.png?v=d0a682124c02" aria-label="HD artwork for Dynamic qubit routing" download="Sarah-Meng-Li-12.png">PNG · 3200 × 1600</a>
-</div>
 <p class="source-locations">Figure 2, §§2.1–2.5, §3, Algorithm 1 and Appendix A, pp. 365–372 and 379–380</p>
 </article></div>
 </section>

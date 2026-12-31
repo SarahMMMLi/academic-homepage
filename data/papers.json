@@ -22,10 +22,6 @@
         "label": "Quantum Circuit Zoo",
         "href": "https://qc-outreach.github.io/quantum-circuit-zoo/",
         "keywords": "community guide"
-      },
-      {
-        "label": "My contribution",
-        "href": "#role-rewriting"
       }
     ],
     "alt": "A person compares a paper’s claim and its formal statement. An LLM helps draft the proof for checking in Agda or Lean.",
@@ -64,17 +60,9 @@
         "href": "https://sarahmengli.com/s/qudit-slides-sarah.pdf"
       },
       {
-        "label": "Talks",
-        "href": "#talk-3"
-      },
-      {
         "label": "Agda proof on GitHub",
         "href": "https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda",
         "keywords": "formalisation formalization source code software"
-      },
-      {
-        "label": "My contribution",
-        "href": "#role-rewriting"
       }
     ],
     "alt": "Alternating Z and X blocks form a staircase from n qudits down to one.",
@@ -117,17 +105,9 @@
         "href": "https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing"
       },
       {
-        "label": "Talks",
-        "href": "#talk-6"
-      },
-      {
         "label": "Agda proof on GitHub",
         "href": "https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda",
         "keywords": "formalisation formalization source code software"
-      },
-      {
-        "label": "My contribution",
-        "href": "#role-rewriting"
       }
     ],
     "alt": "The gate g and circuit N on the left become a single N′ block after successive rewrites.",
@@ -163,18 +143,6 @@
       {
         "label": "Poster PDF",
         "href": "https://sarahmengli.com/s/QPL_routing_2024_v2.pdf"
-      },
-      {
-        "label": "Talks",
-        "href": "#talk-7"
-      },
-      {
-        "label": "Poster dates",
-        "href": "#poster-2"
-      },
-      {
-        "label": "My contribution",
-        "href": "#role-routing"
       }
     ],
     "alt": "Seven qubits form two rows joined by qubit 3. Each link carries its error rate, with the largest on the 3–5 link.",
@@ -215,14 +183,6 @@
         "label": "Video",
         "href": "https://www.youtube.com/watch?v=PLh0BoWJRmo",
         "keywords": "YouTube recording"
-      },
-      {
-        "label": "Talks",
-        "href": "#talk-10"
-      },
-      {
-        "label": "My contribution",
-        "href": "#role-synthesis"
       }
     ],
     "alt": "All fourteen 8 by 8 patterns A to N in order. A dark square denotes one and a small grey dot denotes zero.",
@@ -261,17 +221,9 @@
         "keywords": "YouTube recording"
       },
       {
-        "label": "Talks",
-        "href": "#talk-13"
-      },
-      {
         "label": "Agda proof on GitHub",
         "href": "https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda",
         "keywords": "formalisation formalization source code software"
-      },
-      {
-        "label": "My contribution",
-        "href": "#role-rewriting"
       }
     ],
     "alt": "A square with paths from s through r or t to q, with single horizontal and double vertical arrows.",
@@ -312,18 +264,6 @@
       {
         "label": "Poster PDF",
         "href": "https://sarahmengli.com/s/ZX-CSSPoster.pdf"
-      },
-      {
-        "label": "Talks",
-        "href": "#talk-9"
-      },
-      {
-        "label": "Poster dates",
-        "href": "#poster-4"
-      },
-      {
-        "label": "My contribution",
-        "href": "#role-switching"
       }
     ],
     "alt": "A k₁π phase passes through an X spider to outputs 2, 3, 10, and 11.",
@@ -362,17 +302,9 @@
         "keywords": "software documentation"
       },
       {
-        "label": "Talk",
-        "href": "#talk-2"
-      },
-      {
         "label": "SpiderCSS on GitHub",
         "href": "https://github.com/boldar99/spidercss",
         "keywords": "software source code python"
-      },
-      {
-        "label": "My contribution",
-        "href": "#role-spidercss"
       }
     ],
     "alt": "Two ZX diagrams have seven outputs each. On the right, three teal nodes have each become a loop of four nodes.",
@@ -425,17 +357,9 @@
         "keywords": "software documentation"
       },
       {
-        "label": "Talks",
-        "href": "#talk-4"
-      },
-      {
         "label": "SpiderCat on GitHub",
         "href": "https://github.com/boldar99/spidercat",
         "keywords": "software source code python"
-      },
-      {
-        "label": "My contribution",
-        "href": "#role-spidercat"
       }
     ],
     "alt": "Twelve gold strokes mark edges of a graph fragment. The six boundary vertices are labelled A, B, C and their primed partners.",
@@ -474,17 +398,9 @@
         "keywords": "YouTube recording"
       },
       {
-        "label": "Talks",
-        "href": "#talk-12"
-      },
-      {
         "label": "Benchmark data on GitHub",
         "href": "https://github.com/SarahMLi/cnotcount",
         "keywords": "results dataset cnotcount"
-      },
-      {
-        "label": "My contribution",
-        "href": "#role-routing"
       }
     ],
     "alt": "On a six-qubit grid the path 1–2–3–4–5 splits into 1–2–3, 3–4 and 4–5. Qubit 1 is the pivot.",
@@ -514,10 +430,6 @@
         "href": "https://arxiv.org/abs/2205.00724"
       },
       {
-        "label": "Talks",
-        "href": "#talk-11"
-      },
-      {
         "label": "PyZX on GitHub",
         "href": "https://github.com/Aerylia/pyzx/tree/rowcol",
         "keywords": "software source code python PermRowCol"
@@ -525,10 +437,6 @@
       {
         "label": "Slides",
         "href": "https://sarahmengli.com/s/IQC_2022_QubitMapping.pptx"
-      },
-      {
-        "label": "My contribution",
-        "href": "#role-routing"
       }
     ],
     "alt": "Two five-wire circuits use six and three SWAPs respectively. The 1 ⊕ 9 output moves from the fifth wire to the fourth.",

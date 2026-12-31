@@ -37,10 +37,7 @@ def article(item):
     png = artwork(f'assets/originals/{n}.png')
     webp = artwork(f'assets/preview/{n}.webp')
     names = p['authors'].replace("S.M. Li", "<strong>S.M. Li</strong>")
-    action = lambda x: link(x,p['short'])
-    role = action(next(x for x in item['links'] if x['href'].startswith('#role-')))
-    materials = ''.join(action(x) for x in item['links'] if not x['href'].startswith('#'))
-    events = ''.join(action(x) for x in item['links'] if x['href'].startswith(('#talk-', '#poster-')))
+    materials = ''.join(link(x, p['short']) for x in item['links'])
     keywords = escape(" ".join(item.get(k, "") for k in ("author_names", "keywords")))
     note = f'<p class="reading-note">{p["scope"]}</p>' if i in ('5','9') else ''
     return f"""<article class="paper" data-topic="{p['topic']}" data-keywords="{keywords}" id="paper-{i}">
@@ -58,9 +55,6 @@ def article(item):
 <div class="citation"><span class="paper-title">{p['title']}</span><div class="authors">{names}</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for {p['short']}"><a href="{p['source']}" aria-label="Paper PDF for {p['short']}">Paper PDF</a>
 {materials}</div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for {p['short']}">{role}{events}
-<a href="{png}" aria-label="HD artwork for {p['short']}" download="Sarah-Meng-Li-{n}.png">PNG · 3200 × 1600</a>
-</div>
 <p class="source-locations">{p['locator']}</p>
 </article>"""
 
