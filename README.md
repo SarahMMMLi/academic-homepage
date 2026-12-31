@@ -228,7 +228,7 @@ A CSS state can be described by two families of checks, one using X operators an
 <details>
 <summary>How we approached it</summary>
 
-We simplify the checks and draw them as a two-colour ZX diagram. We split large nodes into cat-state circuits and schedule their connections. Each rewrite preserves the guarantee that, within the fault budget, any undetected output error can be represented by at most one error per fault.
+We simplify the checks and draw them as a two-colour ZX diagram. We split large nodes into CAT-state circuits and schedule their connections. Each rewrite preserves the guarantee that, within the fault budget, any undetected output error can be represented by at most one error per fault.
 
 The two diagrams have the same fault behaviour under the CSS noise model used in this paper.
 
@@ -244,18 +244,18 @@ B. Poór, A.B. Khesin, S.M. Li, B. Rodatz, J. van de Wetering, R. Yeung
 
 Each gold tick marks one output qubit. Identifying A, B, and C with their primed partners gives the Petersen graph. [Adapted from Fig. 21 · p. 39](https://arxiv.org/pdf/2603.05391#page=39)
 
-A cat state is an equal superposition of all zeros and all ones. It helps measure a property shared by several qubits. An early fault can spread through later gates. How few CNOT gates can prepare the state while controlling this spread?
+A CAT state is an equal superposition of all zeros and all ones. It helps measure a property shared by several qubits. An early fault can spread through later gates. How few CNOT gates can prepare the state while controlling this spread?
 
 <details>
 <summary>How we approached it</summary>
 
-We mark outputs on a graph and model faults by cutting edges. Flipping every bit leaves a cat state unchanged, so we count flips on the smaller side of the cut. In a six-output example, if cutting two edges separates the outputs into two groups of three, two faults can leave three undetected flips.
+We mark outputs on a graph and model faults by cutting edges. Flipping every bit leaves a CAT state unchanged, so we count flips on the smaller side of the cut. In a six-output example, if cutting two edges separates the outputs into two groups of three, two faults can leave three undetected flips.
 
 For four faults, the Petersen graph obtained by identifying the three labelled pairs has 10 vertices and 12 marks. Their ratio, 5/6, is optimal.
 
 </details>
 
-**[9] SpiderCat: Optimal Fault-Tolerant Cat State Preparation**  
+**[9] SpiderCat: Optimal Fault-Tolerant CAT State Preparation**  
 A.B. Khesin, S.M. Li, B. Poór, B. Rodatz, J. van de Wetering, R. Yeung  
 [Read the paper](https://arxiv.org/pdf/2603.05391) · [arXiv](https://arxiv.org/abs/2603.05391) · [One-page summary](https://sarahmengli.com/s/cat-state-prep-one-page.pdf) · [Three-page summary](https://sarahmengli.com/s/cat-state-prep-three-page.pdf) · [Slides](https://sarahmengli.com/s/SpiderCat-slides.pdf) · [Poster PDF](https://sarahmengli.com/s/SpiderCat-Print-Ready.pdf) · [SpiderCat API](https://boldar99.github.io/spidercat/) · [SpiderCat on GitHub](https://github.com/boldar99/spidercat)
 
