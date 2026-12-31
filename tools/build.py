@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 import json
 from hashlib import sha256
 from guide import write_guide
+from cv import build_cv
 from profile_section import header
 ROOT = Path(__file__).resolve().parents[1]
 DATE_LABELS = {
@@ -81,6 +82,7 @@ def main():
         html = html.replace(key,value)
     assert '@@' not in html
     (ROOT / 'index.html').write_text(html,encoding='utf-8')
+    build_cv()
     write_guide()
 if __name__ == '__main__':
     main()

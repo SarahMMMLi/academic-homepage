@@ -78,15 +78,12 @@
 .gold-star{color:#bc7e09;display:inline-block;margin-right:.45em;font-size:1.08rem}
 #research{scroll-margin-top:1rem}
 @media(min-width:691px) and (max-width:1180px){
- .contacts a:not([href^="mailto"]):not([href="https://sarahmengli.com/"]) span{display:none}
+ .contacts a:not([href^="mailto"]) span{display:none}
  .contacts{column-gap:.22rem}
-}
-@media(min-width:691px) and (max-width:830px){
- .contacts a[href="https://sarahmengli.com/"] span{display:none}
 }
 @media(max-width:690px){
  .profile{column-gap:1rem;row-gap:.14rem;padding-block:1.25rem .74rem}
- .profile .contacts{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;max-width:410px;width:100%;margin:.62rem auto 0}
+ .profile .contacts{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;max-width:410px;width:100%;margin:.62rem auto 0}
  .contacts a{min-width:0;gap:0}
  .contacts a span{display:none}
  .bio{display:block;padding:.88rem 0 .64rem}

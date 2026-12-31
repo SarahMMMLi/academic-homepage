@@ -20,7 +20,7 @@ def contact(record,github=False):
 
 def header():
     profile=about()
-    links='\n'.join(contact(a) for a in profile['profiles'])
+    links='\n'.join(contact(a) for a in profile['profiles'] if a[0] != 'website')
     lead,*methods,zoo=map(inline,profile['paragraphs'])
     body='\n'.join(f'<p>{paragraph}</p>' for paragraph in methods)
     return f"""<section id="about" aria-labelledby="name">

@@ -180,15 +180,26 @@ def run(root):
     require('<p class="lead">' in bio and 'Quantum Circuit Zoo' in bio, 'Missing research introduction or Zoo')
     nav = html.partition('<nav aria-label="Main">')[2].partition('</nav>')[0]
     require('Beyond Research' in nav and 'href="https://sarahmengli.com/"' in nav, 'Missing Beyond Research link')
-    require(len(about['profiles']) == 7, 'Expected seven profile links')
+    require(html.count('href="https://sarahmengli.com/"') == 1, 'Duplicate personal site link')
+    require('href="cv.html"' in nav and 'download' not in nav, 'CV must open the reader')
+    from hashlib import sha256
+    cv = (root/'cv.html').read_text(encoding='utf-8')
+    stamp = sha256((root/'assets/Sarah-Meng-Li-CV.pdf').read_bytes()).hexdigest()[:16]
+    require(f'href="assets/Sarah-Meng-Li-CV.pdf?v={stamp}" download="Sarah-Meng-Li-CV.pdf"' in cv, 'CV download missing or stale')
+    pages = re.findall(r'<img src="(assets/cv/page-\d+[.]webp)\?v='+stamp+'"',cv)
+    require(pages and len(pages)==cv.count('class="cv-sheet"'), 'CV preview missing or stale')
+    for num, name in enumerate(pages,1):
+        require(name==f'assets/cv/page-{num:02}.webp' and (root/name).is_file(), 'Missing preview '+name)
+    require(all(f'id="{key}"' in cv for key in re.findall(r'href="#([^"]+)"',cv)), 'Invalid CV cross-reference')
     guide = (root/'README.md').read_text(encoding='utf-8')
     for key,label,href in about['profiles']:
-        require(('href="'+escape(href)+'"') in bio, 'Missing profile link '+key)
+        if key != 'website':
+            require(('href="'+escape(href)+'"') in bio, 'Missing profile link '+key)
         require(('href="'+escape(href)+'"') in guide, 'Missing GitHub profile link '+key)
         icon = root/'assets/icons'/(key+'.svg')
         require(ElementTree.parse(icon).getroot().tag.endswith('svg'), 'Invalid icon '+key)
-    require(bio.count('<svg ')==7, 'Missing inline icons')
-    print('About section and seven profile icons verified')
+    require(bio.count('<svg ')==6, 'Expected six profile icons')
+    print('About, six profile icons and',len(pages),'CV pages verified')
     for ident in ('paper-query','filter-status','clear-query','reset-papers','no-papers'):
         require(page.ids[ident]==1, 'Search control missing #'+ident)
     require((root/'tools/paper-search.js').read_text(encoding="utf-8") in html, 'Rebuild to refresh paper search')

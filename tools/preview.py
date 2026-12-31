@@ -15,7 +15,16 @@ html=re.sub(r'<a href="assets/originals/\d+.png" download="[^"]+"[^>]*>[^<]*</a>
 html=re.sub(r'<a href="assets/originals/\d+.png" aria-label="HD artwork[^"]+"[^>]*>[^<]*</a>','',html)
 html=re.sub(r'<a href="assets/originals/(\d+).png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for ([^"]+)">',r'<a class="enlarge" href="#art-dialog" aria-label="View full-resolution illustration for \2">',html)
 html=html.replace('assets/portrait.webp',data('assets/portrait.webp'))
-html=html.replace('assets/Sarah-Meng-Li-CV.pdf',data('assets/Sarah-Meng-Li-CV.pdf'))
+# Embed the reader in the offline edition using the site's existing hash navigation.
+cv=(ROOT/'cv.html').read_text(encoding='utf-8')
+css=cv.split('<style>',1)[1].split('</style>',1)[0].split('.cv-bar{',1)[1]
+html=html.replace('</style>',".cv-bar{"+css+'\n#cv .cv-bar{position:sticky;top:calc(var(--nav-height, 68px))} #cv .cv-home{display:none!important} #cv .cv-sheet span{scroll-margin-top:160px}</style>',1)
+html=html.replace('document.documentElement.style.scrollPaddingTop=',"document.documentElement.style.setProperty('--nav-height',navigation.offsetHeight+'px');document.documentElement.style.scrollPaddingTop=")
+reader=cv.split('<body>',1)[1].split('</body>',1)[0].replace('href="index.html#about"','href="#about"')
+reader=reader.replace('<main class="cv-pages">','<div class="cv-pages">').replace('</main>','</div>')
+reader=re.sub(r'assets/(Sarah-Meng-Li-CV[.]pdf|cv/page-\d+[.]webp)[?]v=[0-9a-f]+',lambda m:data("assets/"+m[1]),reader)
+html=html.replace('href="cv.html"','href="#cv" data-page="cv"')
+html=html.replace('</main>','<section class="page" hidden id="cv">'+reader+'</section></main>')
 papers=json.loads((ROOT/'data/papers.json').read_text(encoding='utf-8'))
 for item in papers:
     p='assets/preview/'+item['number']+'.webp'
@@ -28,9 +37,9 @@ html=html.replace('</style>',"""
 #art-dialog button,#art-dialog a{min-height:44px;font-weight:600;display:inline-flex;align-items:center}
 #art-dialog h2{font-size:clamp(1.25rem,2.1vw,1.9rem);max-width:56ch;margin:0 0 .7rem}
 </style>""",1)
-html=html.replace('<script>',"""<dialog id="art-dialog" aria-labelledby="art-question">
+html=html.replace('<main>',"""<main><dialog id="art-dialog" aria-labelledby="art-question">
 <div class="controls"><a id="art-download" download>Save full-size WebP</a><button type="button" id="close-art">Close ×</button></div>
-<h2 id="art-question"></h2><img id="large-scene" alt=""></dialog><script>""",1)
+<h2 id="art-question"></h2><img id="large-scene" alt=""></dialog>""",1)
 html=html.replace("function compact(on){","""const dlg=$('#art-dialog');
 all('a.enlarge').forEach(a=>a.addEventListener('click',e=>{
  e.preventDefault();

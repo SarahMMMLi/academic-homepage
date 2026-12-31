@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@SCRIPT@@'; style-src 'unsafe-inline'; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>CV · Sarah Meng Li</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffdf9;color:#302d2b;font:1rem/1.5 'Avenir Next','Segoe UI',system-ui,sans-serif}
+.cv-bar{background:#fffdf9;position:sticky;top:0;z-index:2;border-bottom:1px solid #e4d9ca}
+.cv-row{max-width:980px;min-height:72px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px}
+.cv-row h1{font:500 1.65rem/1.2 'Iowan Old Style',Palatino,Georgia,serif;letter-spacing:-.03em;margin:0}
+.cv-row a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:.45em;font-size:1rem;font-weight:550;color:#165d5b;text-decoration:none}
+.cv-row .cv-save{font-size:.94rem;padding:0 1.05rem;color:#fff;border-radius:6px;background:#165d5b}
+.cv-row a:hover{color:#82365c}
+.cv-row .cv-save:hover{color:#fff;background:#82365c}
+.cv-row a:focus-visible,.cv-sheet a:focus-visible{outline:3px solid #bf7731;outline-offset:3px}
+.cv-pages{max-width:980px;margin:0 auto;padding:20px}
+.cv-sheet{position:relative;background:#fff;margin-bottom:20px;border:1px solid #e4d9ca}
+.cv-sheet img{display:block;width:100%;height:auto}
+.cv-sheet svg{position:absolute;inset:0;width:100%;height:100%;cursor:text;user-select:text;-webkit-user-select:text}
+.cv-sheet text::selection{background:#26718b40}
+.cv-sheet a,.cv-sheet span{position:absolute;scroll-margin-top:100px}
+.cv-sheet a:is(:hover,:focus-visible){background:#165d5b20}
+@media(max-width:680px){
+ .cv-row{min-height:62px;padding:0 4vw;gap:5px}
+ .cv-row h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cv-row a,.cv-row .cv-save{font-size:clamp(.83rem,3.8vw,.94rem)}
+ .cv-row .cv-save{padding:0 .67rem}
+ .cv-row .cv-zoom:not([hidden]){display:inline-flex}
+ .cv-pages{padding:10px 0}
+ .cv-sheet{margin-bottom:10px;border-inline:0}
+ .cv-pages.is-zoomed{overflow-x:auto;overflow-anchor:none}
+ .cv-pages.is-zoomed .cv-sheet{width:max(940px,155%)}
+}
+.cv-zoom{display:none;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0;border:0;background:none;color:#165d5b;cursor:pointer}
+.cv-zoom:focus-visible{outline:3px solid #bf7731;outline-offset:1px}
+.cv-zoom[data-large=true] .cv-plus{display:none}
+@media(max-width:360px){
+ .cv-row{padding:0 2vw;gap:0}
+ .cv-row .cv-save{padding:0 .55rem}
+ .cv-row .cv-save svg{display:none}
+}
+@media print{
+ .cv-bar{display:none}
+ .cv-pages{padding:0;max-width:none}
+ .cv-sheet{break-inside:avoid;break-after:page;margin:0;border:0}
+ .cv-sheet:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+<header class="cv-bar">
+<div class="cv-row">
+<a class="cv-home" href="index.html#about"><span aria-hidden="true">←</span> Sarah Meng Li</a>
+<h1>Curriculum vitae</h1>
+<button hidden type="button" class="cv-zoom" aria-label="Zoom in" title="Zoom in">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l5.5 5.5M6.5 10h7"/><path class="cv-plus" d="M10 6.5v7"/></svg>
+</button>
+<a class="cv-save" href="assets/Sarah-Meng-Li-CV.pdf?v=@@VERSION@@" download="Sarah-Meng-Li-CV.pdf"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download PDF</a>
+</div>
+</header>
+<main class="cv-pages">
+@@PAGES@@
+</main>
+<script>
+(function(){
+ const button=document.querySelector('.cv-zoom');
+ const pages=document.querySelector('.cv-pages');
+ const sheets=Array.from(pages.children);
+ button.hidden=false;
+ button.addEventListener('click',()=>{
+  const edge=button.closest('header').getBoundingClientRect().bottom;
+  const sheet=sheets.find(el=>el.getBoundingClientRect().bottom>edge)||sheets[sheets.length-1];
+  const before=sheet.getBoundingClientRect();
+  const fraction=Math.max(0,(edge-before.top)/before.height);
+  const large=pages.classList.toggle('is-zoomed');
+  button.setAttribute('data-large',String(large));
+  button.title=large?'Fit to width':'Zoom in';
+  button.setAttribute('aria-label', button.title);
+  const after=sheet.getBoundingClientRect();
+  pages.scrollLeft=large?Math.round(after.width*.085):0;
+  window.scrollBy(0,after.top+fraction*after.height-Math.max(edge,before.top));
+ });
+})();
+</script>
+</body>
+</html>

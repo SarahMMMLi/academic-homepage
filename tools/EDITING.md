@@ -9,7 +9,7 @@ The website works offline. Open `index.html` from the project directory. Links t
 - `tools/layout.html` contains the homepage, research contributions and navigation. The presentation lists are in `data/talks.html` and `data/posters.html`.
 - `assets/originals` holds the 3200 × 1600 PNGs. The matching lossless WebP files in `assets/preview` load on demand.
 - Each diagram is adapted from its paper. Check the figure or equation, source page, caption, and alt text against the original before publication.
-- The CV lives in `assets/Sarah-Meng-Li-CV.pdf`. The presentation list distinguishes upcoming invitations from past talks.
+- The CV link opens `cv.html`. Only “Download PDF” retrieves `assets/Sarah-Meng-Li-CV.pdf`. After replacing the PDF, run the usual build with Python package `pypdf`, Poppler (`pdftotext` and `pdftoppm`), and `cwebp` installed. Commit the PDF, `cv.html`, and `assets/cv/` together. The build reuses the rendered pages when the PDF is unchanged. Run `python3 tools/cv.py` to force a fresh render. The presentation list distinguishes upcoming invitations from past talks.
 
 ## Rebuild
 
@@ -21,7 +21,7 @@ Run the following from the project root using Python 3.10 or later.
 
 ## About and icons
 
-Edit `data/about.json` to update the short biography and profile links in both the website and README. The GitHub, YouTube, X, LinkedIn and Google Scholar marks use [Simple Icons 11.15.0](https://github.com/simple-icons/simple-icons/tree/11.15.0) paths with custom colours. The envelope and globe are local line drawings. No external icon service or font is required.
+Edit `data/about.json` to update the short biography and profile links in both the website and README. The website icon appears only in the README. On the homepage the main navigation provides the Beyond Research link. The GitHub, YouTube, X, LinkedIn and Google Scholar marks use [Simple Icons 11.15.0](https://github.com/simple-icons/simple-icons/tree/11.15.0) paths with custom colours. The envelope and globe are local line drawings. No external icon service or font is required.
 
 ## Paper search
 
