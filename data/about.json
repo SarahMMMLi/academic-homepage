@@ -37,8 +37,9 @@
     ]
   ],
   "paragraphs": [
-    "I work on **fault-tolerant quantum compilation**.",
-    "How can we simplify a quantum circuit without changing what it does? How can we keep a single fault from spreading? I use algebra and ZX diagrams to study both questions.",
+    "I work on **fault-tolerant quantum compilation**. My goal is to develop scalable compilation methods that minimise resource overhead while guaranteeing fault tolerance.",
+    "I use algebraic number theory to study the structure of quantum circuit families, with applications to the exact synthesis and optimisation of logical circuits.",
+    "I use ZX calculus to understand how quantum information flows through quantum protocols and to construct fault-tolerant circuits that implement them.",
     "I created and curate the [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/), an interactive guide to circuit synthesis, rewrite rules and open problems."
   ]
 }

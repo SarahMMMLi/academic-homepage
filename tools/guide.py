@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def write_guide():
     papers=json.loads((ROOT/'data/papers.json').read_text(encoding="utf-8"))
     zoo = json.loads((ROOT/'data/zoo.json').read_text(encoding="utf-8"))
-    sections={'circuits':'Quantum circuits','qec':'Quantum error correction','ftqc':'Fault-tolerant quantum computing'}
+    sections={'circuits':'Quantum circuits','nisq':'NISQ','qec':'Quantum error correction','ftqc':'Fault-tolerant quantum computing'}
     out=['# Sarah Meng Li', *guide_profile(),
          '[All illustrated papers](illustrated/Research-in-Pictures.pdf) · [CV](assets/Sarah-Meng-Li-CV.pdf)',
          ' · '.join(f'[{title}](#{title.lower().replace(" ","-")})' for title in sections.values())]

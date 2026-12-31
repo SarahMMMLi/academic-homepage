@@ -207,13 +207,23 @@ def run(root):
     require('Research resources' not in research and 'id="zoo"' not in research, 'Unexpected resource blocks below Research')
     print('Paper search, per-paper resources and Zoo links in About and the GitHub guide verified')
     focus = html.partition('<div class="focus-list">')[2].partition('<section class="area"')[0]
-    require(page.counts['focus'] == 3, 'Expected three research directions')
+    areas = ['circuits', 'nisq', 'qec', 'ftqc']
+    require(page.counts['focus'] == len(areas), 'Expected four research directions')
     require('assets/cover.' not in html + guide, 'Unexpected cover illustration')
-    for area, paper in [('circuits',10), ('qec',7), ('ftqc',9)]:
-        row = focus.partition('href="#'+area+'"')[2].partition('</section>')[0]
-        require('href="#paper-'+str(paper)+'"' in row, 'Missing question link for '+area)
+    require(re.findall(r'<h3><a href="#([^"]+)">', focus) == areas, 'Research focus order')
+    require(re.findall(r'<section class="area" id="([^"]+)">', research) == areas, 'Research section order')
+    require(re.findall(r'<button data-filter="([^"]+)"', html) == ['all', *areas], 'Paper filter order')
     topics = len(page.topics)
-    require(topics == 3, 'Expected 3 topics, found '+str(page.topics))
+    require(page.topics == set(areas), 'Unexpected topics: '+str(page.topics))
+    assigned = {int(num):topic for topic,num in re.findall(r'<article class="paper" data-topic="([^"]+)"[^>]* id="paper-([0-9]+)"', html)}
+    require({n for n,t in assigned.items() if t == 'nisq'} == {4,10,12}, 'Unexpected NISQ papers')
+    for area in areas:
+        row = focus.partition('href="#'+area+'"')[2].partition('</section>')[0]
+        link = re.search(r'class="overview" href="#paper-([0-9]+)">[^<]+</a>', row)
+        require(link and assigned.get(int(link[1])) == area, 'Missing or misplaced overview link for '+area)
+        section = research.partition('<section class="area" id="'+area+'">')[2].partition('</section>')[0]
+        pubs = {int(n) for ids in re.findall(r'data-pubs="([^"]+)"', section) for n in ids.split()}
+        require(pubs == {n for n,t in assigned.items() if t == area}, 'Research and Papers disagree for '+area)
     for label, count in [('talk',54), ('poster',8)]:
         require(page.counts[label] == count, 'Expected %d %s appearances, found %d' % (count,label,page.counts[label]))
     scripts = list(page.scripts)

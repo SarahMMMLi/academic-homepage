@@ -1,6 +1,6 @@
 #let papers = json("../data/papers.json")
 #let only = sys.inputs.at("paper", default: "all")
-#let area = (circuits: "Quantum circuits", qec: "Quantum error correction", ftqc: "Fault-tolerant quantum computing")
+#let area = (circuits: "Quantum circuits", nisq: "NISQ", qec: "Quantum error correction", ftqc: "Fault-tolerant quantum computing")
 #let ink = rgb("#322b28")
 #let green = rgb("#155955")
 #let wine = rgb("#873451")

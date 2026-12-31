@@ -145,7 +145,7 @@
     "title": "Improving the Fidelity of CNOT Circuits on NISQ Hardware",
     "authors": "D. Kim, M. Kim, S.M. Li, M. Mosca",
     "venue": "Preprint · 2024",
-    "topic": "circuits",
+    "topic": "nisq",
     "source": "https://arxiv.org/pdf/2405.19891",
     "locator": "§2.4.2, §3.3, Definition 3.3, §§4–5, pp. 22–23 and 28–42",
     "links": [
@@ -447,7 +447,7 @@
     "title": "Reducing the CNOT Count for Clifford+T Circuits on NISQ Architectures",
     "authors": "V. Gheorghiu, J. Huang, S.M. Li, M. Mosca, P. Mukhopadhyay",
     "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
-    "topic": "circuits",
+    "topic": "nisq",
     "source": "https://arxiv.org/pdf/2011.12191",
     "locator": "Figure 1, §§2.2–2.3, §§3–4, Algorithms 4–6, pp. 3 and 6–19",
     "links": [
@@ -529,7 +529,7 @@
     "title": "Dynamic Qubit Routing with CNOT Circuit Synthesis for Quantum Compilation",
     "authors": "A. Meijer-van de Griend, S.M. Li",
     "venue": "QPL 2022",
-    "topic": "circuits",
+    "topic": "nisq",
     "source": "https://arxiv.org/pdf/2205.00724",
     "locator": "Figure 2, §§2.1–2.5, §3, Algorithm 1 and Appendix A, pp. 365–372 and 379–380",
     "links": [

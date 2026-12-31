@@ -6,9 +6,11 @@ PhD student in Computer Science · University of Amsterdam, QuSoft & CWI
 
 ## About
 
-I work on **fault-tolerant quantum compilation**.
+I work on **fault-tolerant quantum compilation**. My goal is to develop scalable compilation methods that minimise resource overhead while guaranteeing fault tolerance.
 
-How can we simplify a quantum circuit without changing what it does? How can we keep a single fault from spreading? I use algebra and ZX diagrams to study both questions.
+I use algebraic number theory to study the structure of quantum circuit families, with applications to the exact synthesis and optimisation of logical circuits.
+
+I use ZX calculus to understand how quantum information flows through quantum protocols and to construct fault-tolerant circuits that implement them.
 
 I created and curate the [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/), an interactive guide to circuit synthesis, rewrite rules and open problems.
 
@@ -16,7 +18,7 @@ I created and curate the [Quantum Circuit Zoo](https://qc-outreach.github.io/qua
 
 [All illustrated papers](illustrated/Research-in-Pictures.pdf) · [CV](assets/Sarah-Meng-Li-CV.pdf)
 
-[Quantum circuits](#quantum-circuits) · [Quantum error correction](#quantum-error-correction) · [Fault-tolerant quantum computing](#fault-tolerant-quantum-computing)
+[Quantum circuits](#quantum-circuits) · [NISQ](#nisq) · [Quantum error correction](#quantum-error-correction) · [Fault-tolerant quantum computing](#fault-tolerant-quantum-computing)
 
 ## Quantum circuits
 
@@ -80,26 +82,6 @@ S.M. Li, M. Mosca, N.J. Ross, J. van de Wetering, Y. Zhao
 [Read the paper](https://arxiv.org/pdf/2508.14670) · [arXiv](https://arxiv.org/abs/2508.14670) · [Proceedings](https://doi.org/10.4204/EPTCS.426.2) · [Supplement](https://cgi.cse.unsw.edu.au/~eptcs/Published/QPL2025/Papers/101/anc/supplement.pdf) · [Slides](https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda)<br>
 [One-page illustration](illustrated/03.pdf) · [Full-resolution PNG](assets/originals/03.png)
 
-### When is a longer route more reliable?
-
-[![The mouse and cat face a damaged footbridge. A map reveals another path across the water.](assets/preview/04.webp)](illustrated/04.pdf)
-
-A CNOT flips its target bit when its control is one. On a chip, some connections implement this gate more reliably than others. Even if a route uses fewer gates, it may cross the noisiest connection.
-
-<details>
-<summary>How we approached it</summary>
-
-Fidelity measures how closely a noisy operation matches an ideal one. We weight each connection by its CNOT error rate. The compiler compares branching routes that connect the required qubits and uses the estimated loss in fidelity to choose what to build next.
-
-The shaky bridge is a noisy link. Our estimate assumes sequential CNOTs, Pauli noise and noiseless idle qubits.
-
-</details>
-
-**[4] Improving the Fidelity of CNOT Circuits on NISQ Hardware**  
-D. Kim, M. Kim, S.M. Li, M. Mosca  
-[Read the paper](https://arxiv.org/pdf/2405.19891) · [arXiv](https://arxiv.org/abs/2405.19891) · [Slides](https://sarahmengli.com/s/IWQC_2024_final_version.pdf) · [Poster PDF](https://sarahmengli.com/s/QPL_routing_2024_v2.pdf)<br>
-[One-page illustration](illustrated/04.pdf) · [Full-resolution PNG](assets/originals/04.png)
-
 ### How can we hit a target exactly with a small set of gates?
 
 [![A tray of mirrors lies beneath a target. Two tilted mirrors guide a ray of light through its centre.](assets/preview/05.webp)](illustrated/05.pdf)
@@ -139,6 +121,28 @@ The square jig represents a four-coordinate operation. These are matrix identiti
 S.M. Li, N.J. Ross, P. Selinger  
 [Read the paper](https://arxiv.org/pdf/2106.01175) · [arXiv](https://arxiv.org/abs/2106.01175) · [Slides](https://sarahmengli.com/s/intrel_QPL2021.pdf) · [Video](https://www.youtube.com/watch?v=1P9_vbXdHEE) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda)<br>
 [One-page illustration](illustrated/06.pdf) · [Full-resolution PNG](assets/originals/06.png)
+
+## NISQ
+
+### When is a longer route more reliable?
+
+[![The mouse and cat face a damaged footbridge. A map reveals another path across the water.](assets/preview/04.webp)](illustrated/04.pdf)
+
+A CNOT flips its target bit when its control is one. On a chip, some connections implement this gate more reliably than others. Even if a route uses fewer gates, it may cross the noisiest connection.
+
+<details>
+<summary>How we approached it</summary>
+
+Fidelity measures how closely a noisy operation matches an ideal one. We weight each connection by its CNOT error rate. The compiler compares branching routes that connect the required qubits and uses the estimated loss in fidelity to choose what to build next.
+
+The shaky bridge is a noisy link. Our estimate assumes sequential CNOTs, Pauli noise and noiseless idle qubits.
+
+</details>
+
+**[4] Improving the Fidelity of CNOT Circuits on NISQ Hardware**  
+D. Kim, M. Kim, S.M. Li, M. Mosca  
+[Read the paper](https://arxiv.org/pdf/2405.19891) · [arXiv](https://arxiv.org/abs/2405.19891) · [Slides](https://sarahmengli.com/s/IWQC_2024_final_version.pdf) · [Poster PDF](https://sarahmengli.com/s/QPL_routing_2024_v2.pdf)<br>
+[One-page illustration](illustrated/04.pdf) · [Full-resolution PNG](assets/originals/04.png)
 
 ### Can we connect distant qubits without swapping them back and forth?
 
