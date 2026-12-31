@@ -150,7 +150,7 @@ nav .personal{gap:.22em}
 .story figure a{display:block}
 .story figure img{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:4px}
 .story figure a:hover img{outline:2px solid #bd8253;outline-offset:3px}
-.story figcaption{display:grid;grid-template-columns:1fr 1fr;gap:4%;padding:.55rem .2rem .3rem;text-align:center;font:italic 1rem/1.3 var(--serif);color:#654a39;text-wrap:pretty}
+.story figcaption{display:block;padding:.65rem .25rem .25rem;text-align:center;font:italic 1rem/1.3 var(--serif);color:#654a39;text-wrap:pretty}
 .story-copy{line-height:1.49;font-size:1.01rem}
 .story-copy h3{color:var(--blue);font-size:1.22rem;letter-spacing:0;font-weight:600;margin:0 0 .36rem}
 .story-copy p{margin:0 0 .86rem}
@@ -160,7 +160,6 @@ nav .personal{gap:.22em}
 .citation .paper-title{display:block;font:600 1.16rem/1.35 var(--serif);color:var(--ink);margin:0 0 .26rem}
 .citation .authors{font-size:.95rem;color:var(--sub)}
 .paper .links{gap:.15rem 1.18rem;line-height:1.35}
-.paper a.single-sheet{font-weight:650;color:var(--berry)}
 .paper .source-locations{color:var(--sub);font-size:.88rem;margin:.3rem 0 0;max-width:none}
 .compact .story,.compact .source-locations,.compact .reading-note,.compact .meta .short{display:none}
 .compact .paper{padding:1.1rem 0}
@@ -280,11 +279,17 @@ nav .personal{gap:.22em}
 .paper .paper-materials{margin-top:.62rem}
 .paper .paper-materials>a:first-child{font-weight:650}
 .paper .paper-extras{margin-top:.06rem;font-size:.925rem}
-.paper .paper-extras a:not(.single-sheet){color:var(--sub)}
+.paper .paper-extras a{color:var(--sub)}
 .paper .paper-extras a:is(:hover,:focus-visible){color:var(--berry)}
 @media(max-width:690px){
  .paper .paper-extras{margin-top:.25rem;padding-top:.28rem;border-top:1px dotted var(--rule)}
 }
+
+.story figcaption .source-credit{display:block;font:500 .83rem/1.45 var(--sans);padding:.5rem 0 .22rem;color:var(--blue)}
+.story figure{min-width:0}
+.story figure img{background:#faf6eb}
+.story figure>a{cursor:zoom-in}
+
 
 </style>
 <noscript><style>
@@ -330,7 +335,7 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="focus-list">
 <section class="focus-area"><h3><a href="#circuits">Quantum Circuits</a></h3><a class="overview" href="#paper-2">I use number-theoretic characterisations of circuit families to study completeness for qubit and qudit circuits. I also work on exact synthesis and circuit optimisation.</a></section>
 <section class="focus-area"><h3><a href="#nisq">NISQ</a></h3><a class="overview" href="#paper-10">I design routing algorithms that use a device’s connectivity to reduce CNOT counts and its error rates to improve circuit fidelity.</a></section>
-<section class="focus-area"><h3><a href="#qec">Quantum Error Correction</a></h3><a class="overview" href="#paper-7">I use ZX calculus to study code switching and code morphing for CSS codes, as well as normal forms for stabiliser codes.</a></section>
+<section class="focus-area"><h3><a href="#qec">Quantum Error Correction</a></h3><a class="overview" href="#paper-7">I use ZX calculus to study code switching and code morphing for CSS codes.</a></section>
 <section class="focus-area"><h3><a href="#ftqc">Fault-Tolerant Quantum Computing</a></h3><a class="overview" href="#paper-9">I use ZX diagrams and graph theory to construct fault-tolerant circuits for preparing cat and CSS states and to bound their resource costs.</a></section>
 </div>
 <section class="area" id="circuits">
@@ -361,11 +366,6 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div><p class="problem">One code makes a particular logical gate easy to implement. Another code makes a different gate easy. Can we switch between them without ever learning the state of the logical qubit?</p>
 <details class="contribution" id="role-switching" open><summary aria-label="My contribution to changing quantum codes">My contribution</summary><p>I proposed connecting code switching with subsystem codes, led the project and wrote the paper. Our ZX diagrams show how to change the protection around a logical qubit and how to morph a code by reversing part of its encoder.</p></details>
 <div class="links"><a href="#paper-7">Graphical CSS code transformation [7]</a><a href="#talk-9">Talks and slides</a></div></div></div>
-<div class="work" id="normal-form" data-pubs="11">
-<h3>Normal forms for stabiliser codes</h3>
-<div><p class="problem">I draw a ZX diagram. You hand me a stabiliser tableau. How can we tell whether they describe the same code and construct an encoding circuit for it?</p>
-<details class="contribution" id="role-normal-form" open><summary aria-label="My contribution to stabiliser encoders">My contribution</summary><p>I helped develop a common description of stabiliser encoders that lets us translate between diagrams, circuits and tableaus. I co-wrote the paper and presented our work.</p></details>
-<div class="links"><a href="#paper-11">Three-way normal form [11]</a></div></div></div>
 </section>
 <section class="area" id="ftqc">
 <h2>Fault-Tolerant Quantum Computing</h2>
@@ -384,7 +384,7 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </section>
 </section>
 <section id="papers" class="page" hidden>
-<header class="intro"><h1>Papers</h1><div class="paper-intro"><p>The numbers match my CV. Each drawing opens in full resolution.</p><div class="links"><a href="illustrated/Research-in-Pictures.pdf">All 12 illustrated pages · PDF (11.8 MB)</a><button type="button" id="compact" aria-controls="paperlist" aria-pressed="false">Compact list</button></div></div></header>
+<header class="intro"><h1>Papers</h1><div class="paper-intro"><p>The numbers match my CV. Select a figure to open the full-resolution image.</p><div class="links"><button type="button" id="compact" aria-controls="paperlist" aria-pressed="false">Compact list</button></div></div></header>
 <div class="paper-search" role="search" aria-label="Papers">
 <div class="search-field">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
@@ -404,43 +404,41 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </div>
 <div id="paperlist"><article class="paper" data-topic="circuits" data-keywords="Xiaoning Bian, Sarah Meng Li, John van de Wetering, Yuan Feng formal verification equational theories rewrite rules" id="paper-1">
 <div class="meta"><span class="pub-number">[1]</span><strong class="short">EquaCert</strong><span class="venue">Accepted at PLanQC 2027</span><span class="resource-hits"></span></div>
-<h2>Can we prove this step using only the rules on the page?</h2>
+<h2>How can we verify that a set of circuit rules is complete?</h2>
 <div class="story">
-<figure><a href="assets/originals/01.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for EquaCert">
-<img src="assets/preview/01.webp" width="1774" height="887" loading="lazy" decoding="async" alt="The mouse follows a long proof scroll. The cat feeds illustrated cards into a brass checker."></a>
-<figcaption><span>A long proof scroll and a short list of rules</span><span>A machine checks the proof one step at a time</span></figcaption></figure>
+<figure><a href="assets/originals/01.png?v=dbddc92a7f61" target="_blank" rel="noopener" aria-label="View full-resolution illustration for EquaCert">
+<img src="assets/preview/01.webp?v=e65bfff17de0" width="3200" height="1600" loading="lazy" decoding="async" alt="A person compares a paper’s claim and its formal statement. An LLM helps draft the proof for checking in Agda or Lean."></a>
+<figcaption><span>We check the theorem and its definitions against the paper. In this work, Agda checks the proof.</span><a class="source-credit" href="https://arxiv.org/pdf/2612.27300#page=3">Adapted from Fig. 1 · p. 3</a></figcaption></figure>
 <div class="story-copy">
 <section><h3>The problem</h3><p>Two circuits have the same effect. Can we replace one with the other using just the listed rules? The rule set is complete if it can prove every true circuit equality in its family. A single missing step can put an entire proof in doubt.</p></section>
-<section><h3>The idea</h3><p>We give gates a precise meaning in Agda. People check that the formal statement matches the paper, language models help write the proof, and Agda checks each step. To expose a gap, we look for a different interpretation that respects every listed rule but breaks the disputed equality.</p></section>
+<section><h3>The idea</h3><p>We formalise the circuit rules in Agda. A language model helps translate the paper’s argument into a proof that Agda can check. When one result relies on another, Agda also checks that the assumptions match.</p></section>
 </div></div>
-<p class="reading-note">A checked proof needs both a faithful statement and a valid chain of steps. A proof assistant can check the chain.</p>
+
 <div class="citation"><span class="paper-title">EquaCert: Verifying Completeness Results for Quantum Circuits in Agda</span><div class="authors">X. Bian, <strong>S.M. Li</strong>, J. van de Wetering, Y. Feng</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for EquaCert"><a href="https://arxiv.org/pdf/2612.27300" aria-label="Paper PDF for EquaCert">Paper PDF</a>
 <a href="https://arxiv.org/abs/2612.27300" data-keywords="2612.27300 2026" aria-label="arXiv for EquaCert">arXiv</a><a href="https://github.com/qc-outreach/EquaCert" data-keywords="Agda formalisation formalization source code software github repository repo" aria-label="EquaCert on GitHub for EquaCert">EquaCert on GitHub</a><a href="https://qc-outreach.github.io/quantum-circuit-zoo/" data-keywords="community guide" aria-label="Quantum Circuit Zoo for EquaCert">Quantum Circuit Zoo</a></div>
 <div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for EquaCert"><a href="#role-rewriting" data-keywords="" aria-label="My contribution for EquaCert">My contribution</a>
-<a class="single-sheet" aria-label="One-page illustration for EquaCert" href="illustrated/01.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
-<a href="assets/originals/01.png" aria-label="HD artwork for EquaCert" download="Sarah-Meng-Li-01.png">HD artwork · PNG</a>
+<a href="assets/originals/01.png?v=dbddc92a7f61" aria-label="HD artwork for EquaCert" download="Sarah-Meng-Li-01.png">PNG · 3200 × 1600</a>
 </div>
-<p class="source-locations">Sections 2.2, 3.3–3.4, 4, 5.1 and 7, Appendix B.2</p>
+<p class="source-locations">Fig. 1 and §§2.2, 3, 4, and 5.1</p>
 </article>
 <article class="paper" data-topic="circuits" data-keywords="Xiaoning Bian, Sarah Meng Li, Neil J. Ross, John van de Wetering, Yuming Zhao completeness rewriting normal form symplectic qudits" id="paper-2">
 <div class="meta"><span class="pub-number">[2]</span><strong class="short">Clifford circuits in odd prime dimensions</strong><span class="venue">QPL 2026 · LIQCS 2026</span><span class="resource-hits"></span></div>
 <h2>Can one rule book work for both five and seven levels?</h2>
 <div class="story">
-<figure><a href="assets/originals/02.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Clifford circuits in odd prime dimensions">
-<img src="assets/preview/02.webp" width="1774" height="887" loading="lazy" decoding="async" alt="A mouse and a cat inspect the gears of several clocks and compare dials of different sizes."></a>
-<figcaption><span>The clocks come in different sizes</span><span>The same tools work on each clock</span></figcaption></figure>
+<figure><a href="assets/originals/02.png?v=38d38faa2be2" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Clifford circuits in odd prime dimensions">
+<img src="assets/preview/02.webp?v=44e290876b37" width="3200" height="1600" loading="lazy" decoding="async" alt="Alternating Z and X blocks form a staircase from n qudits down to one."></a>
+<figcaption><span>Each Z–X pair acts on one fewer qudit. The last pair acts on just one.</span><a class="source-credit" href="https://arxiv.org/pdf/2609.40106#page=19">Adapted from Definition 3.2, right-hand circuit · p. 19</a></figcaption></figure>
 <div class="story-copy">
-<section><h3>The problem</h3><p>A qudit has p basis states. X cycles through them like a clock hand. Z changes their phases. Conjugating a product of X and Z gates by a Clifford circuit gives another such product, up to phase. Can one family of rules prove all their circuit identities?</p></section>
+<section><h3>The problem</h3><p>A qudit has p basis states. X cycles through them and Z changes their phases. Conjugating a product of X and Z by a Clifford circuit gives another such product, up to phase. Can the same recipe give a complete set of rules for every odd prime p?</p></section>
 <section><h3>The idea</h3><p>We track what happens to X and Z on each wire, first setting phases aside. The resulting table uses arithmetic modulo p. We build a standard circuit for this table. Comparing it with the original tells us which Pauli correction and overall phase to restore.</p></section>
 </div></div>
-<p class="reading-note">The clock size stands for p. In each circuit all wires have the same odd prime dimension. The rules depend on p.</p>
+
 <div class="citation"><span class="paper-title">A Complete and Natural Rule Set for Multi-Qudit Clifford Circuits in All Odd Prime Dimensions</span><div class="authors">X. Bian, <strong>S.M. Li</strong>, N.J. Ross, J. van de Wetering, Y. Zhao</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Clifford circuits in odd prime dimensions"><a href="https://arxiv.org/pdf/2609.40106" aria-label="Paper PDF for Clifford circuits in odd prime dimensions">Paper PDF</a>
 <a href="https://arxiv.org/abs/2609.40106" data-keywords="2609.40106 2026" aria-label="arXiv for Clifford circuits in odd prime dimensions">arXiv</a><a href="https://sarahmengli.com/s/qudit-ext-abs.pdf" data-keywords="extended abstract" aria-label="Three-page summary for Clifford circuits in odd prime dimensions">Three-page summary</a><a href="https://sarahmengli.com/s/qudit-slides-sarah.pdf" data-keywords="" aria-label="Slides for Clifford circuits in odd prime dimensions">Slides</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Clifford circuits in odd prime dimensions">Agda proof on GitHub</a></div>
 <div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Clifford circuits in odd prime dimensions"><a href="#role-rewriting" data-keywords="" aria-label="My contribution for Clifford circuits in odd prime dimensions">My contribution</a><a href="#talk-3" data-keywords="" aria-label="Talks for Clifford circuits in odd prime dimensions">Talks</a>
-<a class="single-sheet" aria-label="One-page illustration for Clifford circuits in odd prime dimensions" href="illustrated/02.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
-<a href="assets/originals/02.png" aria-label="HD artwork for Clifford circuits in odd prime dimensions" download="Sarah-Meng-Li-02.png">HD artwork · PNG</a>
+<a href="assets/originals/02.png?v=38d38faa2be2" aria-label="HD artwork for Clifford circuits in odd prime dimensions" download="Sarah-Meng-Li-02.png">PNG · 3200 × 1600</a>
 </div>
 <p class="source-locations">Sections 1.1–1.2 and 2.2.4, Figure 3, Proposition 3.13, Theorems 4.4 and 4.10</p>
 </article>
@@ -448,20 +446,19 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="meta"><span class="pub-number">[3]</span><strong class="short">Qutrit Clifford circuits</strong><span class="venue">QPL 2025</span><span class="resource-hits"></span></div>
 <h2>Can equivalent qutrit Clifford circuits be rewritten alike?</h2>
 <div class="story">
-<figure><a href="assets/originals/03.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Qutrit Clifford circuits">
-<img src="assets/preview/03.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Two winding paths of coloured tiles lead to the same emblem. The mouse arranges the tiles in a tray."></a>
-<figcaption><span>Two arrangements of the same kinds of tiles</span><span>One standard arrangement for each operation</span></figcaption></figure>
+<figure><a href="assets/originals/03.png?v=53b71826da0e" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Qutrit Clifford circuits">
+<img src="assets/preview/03.webp?v=8581038992ba" width="3200" height="1600" loading="lazy" decoding="async" alt="The gate g and circuit N on the left become a single N′ block after successive rewrites."></a>
+<figcaption><span>Successive rewrites absorb gate g into the normal form N, giving N′.</span><a class="source-credit" href="https://arxiv.org/pdf/2508.14670#page=3">Adapted from Fig. 2 · p. 3</a></figcaption></figure>
 <div class="story-copy">
 <section><h3>The problem</h3><p>A qutrit is a three-level quantum system. Two strings of Clifford gates can look very different yet perform the same operation. A normal form picks one standard circuit for each operation. Can local moves always get us there?</p></section>
 <section><h3>The idea</h3><p>We build a standard sequence from small blocks. Pushing a gate through one block can leave extra gates behind, which later blocks can absorb. Count the gates still waiting before each block. The first count that changes always decreases, so the procedure ends.</p></section>
 </div></div>
-<p class="reading-note">The tray stands for one standard form per operation. Here we consider qutrit Clifford circuits and keep track of the overall phase.</p>
+
 <div class="citation"><span class="paper-title">A Complete and Natural Rule Set for Multi-Qutrit Clifford Circuits</span><div class="authors"><strong>S.M. Li</strong>, M. Mosca, N.J. Ross, J. van de Wetering, Y. Zhao</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Qutrit Clifford circuits"><a href="https://arxiv.org/pdf/2508.14670" aria-label="Paper PDF for Qutrit Clifford circuits">Paper PDF</a>
 <a href="https://arxiv.org/abs/2508.14670" data-keywords="2508.14670 2025" aria-label="arXiv for Qutrit Clifford circuits">arXiv</a><a href="https://doi.org/10.4204/EPTCS.426.2" data-keywords="doi 10.4204/EPTCS.426.2" aria-label="Proceedings for Qutrit Clifford circuits">Proceedings</a><a href="https://cgi.cse.unsw.edu.au/~eptcs/Published/QPL2025/Papers/101/anc/supplement.pdf" data-keywords="supplementary material appendix" aria-label="Supplement for Qutrit Clifford circuits">Supplement</a><a href="https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing" data-keywords="" aria-label="Slides for Qutrit Clifford circuits">Slides</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Qutrit Clifford circuits">Agda proof on GitHub</a></div>
 <div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Qutrit Clifford circuits"><a href="#role-rewriting" data-keywords="" aria-label="My contribution for Qutrit Clifford circuits">My contribution</a><a href="#talk-6" data-keywords="" aria-label="Talks for Qutrit Clifford circuits">Talks</a>
-<a class="single-sheet" aria-label="One-page illustration for Qutrit Clifford circuits" href="illustrated/03.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
-<a href="assets/originals/03.png" aria-label="HD artwork for Qutrit Clifford circuits" download="Sarah-Meng-Li-03.png">HD artwork · PNG</a>
+<a href="assets/originals/03.png?v=53b71826da0e" aria-label="HD artwork for Qutrit Clifford circuits" download="Sarah-Meng-Li-03.png">PNG · 3200 × 1600</a>
 </div>
 <p class="source-locations">Figures 2–3, Proposition 3.9, Lemma 4.2, Proposition 4.3, Theorem 4.4 and Appendix E</p>
 </article>
@@ -469,20 +466,19 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="meta"><span class="pub-number">[4]</span><strong class="short">Noise-aware CNOT synthesis</strong><span class="venue">Preprint · 2024</span><span class="resource-hits"></span></div>
 <h2>When is a longer route more reliable?</h2>
 <div class="story">
-<figure><a href="assets/originals/04.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Noise-aware CNOT synthesis">
-<img src="assets/preview/04.webp" width="1774" height="887" loading="lazy" decoding="async" alt="The mouse and cat face a damaged footbridge. A map reveals another path across the water."></a>
-<figcaption><span>A shortcut crosses a weak plank</span><span>A detour can avoid the weakest link</span></figcaption></figure>
+<figure><a href="assets/originals/04.png?v=907a6c4620ad" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Noise-aware CNOT synthesis">
+<img src="assets/preview/04.webp?v=f73454d1e091" width="3200" height="1600" loading="lazy" decoding="async" alt="Seven qubits form two rows joined by qubit 3. Each link carries its error rate, with the largest on the 3–5 link."></a>
+<figcaption><span>Of the six links in this Nairobi simulation, 3–5 has the highest CNOT error rate (0.01016).</span><a class="source-credit" href="https://arxiv.org/pdf/2405.19891#page=51">Adapted from Fig. 23(a–b) · p. 51</a></figcaption></figure>
 <div class="story-copy">
 <section><h3>The problem</h3><p>A CNOT flips its target bit when its control is one. On a chip, some connections implement this gate more reliably than others. Even if a route uses fewer gates, it may cross the noisiest connection.</p></section>
 <section><h3>The idea</h3><p>Fidelity measures how closely a noisy operation matches an ideal one. We weight each connection by its CNOT error rate. The compiler compares branching routes that connect the required qubits and uses the estimated loss in fidelity to choose what to build next.</p></section>
 </div></div>
-<p class="reading-note">The shaky bridge is a noisy link. Our estimate assumes sequential CNOTs, Pauli noise and noiseless idle qubits.</p>
+
 <div class="citation"><span class="paper-title">Improving the Fidelity of CNOT Circuits on NISQ Hardware</span><div class="authors">D. Kim, M. Kim, <strong>S.M. Li</strong>, M. Mosca</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Noise-aware CNOT synthesis"><a href="https://arxiv.org/pdf/2405.19891" aria-label="Paper PDF for Noise-aware CNOT synthesis">Paper PDF</a>
 <a href="https://arxiv.org/abs/2405.19891" data-keywords="2405.19891 2024" aria-label="arXiv for Noise-aware CNOT synthesis">arXiv</a><a href="https://sarahmengli.com/s/IWQC_2024_final_version.pdf" data-keywords="" aria-label="Slides for Noise-aware CNOT synthesis">Slides</a><a href="https://sarahmengli.com/s/QPL_routing_2024_v2.pdf" data-keywords="" aria-label="Poster PDF for Noise-aware CNOT synthesis">Poster PDF</a></div>
 <div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Noise-aware CNOT synthesis"><a href="#role-routing" data-keywords="" aria-label="My contribution for Noise-aware CNOT synthesis">My contribution</a><a href="#talk-7" data-keywords="" aria-label="Talks for Noise-aware CNOT synthesis">Talks</a><a href="#poster-2" data-keywords="" aria-label="Poster dates for Noise-aware CNOT synthesis">Poster dates</a>
-<a class="single-sheet" aria-label="One-page illustration for Noise-aware CNOT synthesis" href="illustrated/04.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
-<a href="assets/originals/04.png" aria-label="HD artwork for Noise-aware CNOT synthesis" download="Sarah-Meng-Li-04.png">HD artwork · PNG</a>
+<a href="assets/originals/04.png?v=907a6c4620ad" aria-label="HD artwork for Noise-aware CNOT synthesis" download="Sarah-Meng-Li-04.png">PNG · 3200 × 1600</a>
 </div>
 <p class="source-locations">§2.4.2, §3.3, Definition 3.3, §§4–5, pp. 22–23 and 28–42</p>
 </article>
@@ -490,41 +486,39 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="meta"><span class="pub-number">[5]</span><strong class="short">Exact Toffoli–Hadamard synthesis</strong><span class="venue">Reversible Computation 2023</span><span class="resource-hits"></span></div>
 <h2>How can we hit a target exactly with a small set of gates?</h2>
 <div class="story">
-<figure><a href="assets/originals/05.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Exact Toffoli–Hadamard synthesis">
-<img src="assets/preview/05.webp" width="1774" height="887" loading="lazy" decoding="async" alt="A tray of mirrors lies beneath a target. Two tilted mirrors guide a ray of light through its centre."></a>
-<figcaption><span>A fixed set of pieces and an exact target</span><span>A sequence of reflections aligns the beam</span></figcaption></figure>
+<figure><a href="assets/originals/05.png?v=045bd12c302a" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Exact Toffoli–Hadamard synthesis">
+<img src="assets/preview/05.webp?v=948a1b7df47e" width="3200" height="1600" loading="lazy" decoding="async" alt="All fourteen 8 by 8 patterns A to N in order. A dark square denotes one and a small grey dot denotes zero."></a>
+<figcaption><span>For three qubits, the global synthesis algorithm uses these 14 patterns of odd and even numerators.</span><a class="source-credit" href="https://arxiv.org/pdf/2305.11305#page=9">Adapted from Fig. 1 · p. 9</a></figcaption></figure>
 <div class="story-copy">
-<section><h3>The problem</h3><p>An exact circuit implements a matrix with no approximation. For m qubits we start with a real orthogonal matrix of size 2ᵐ with integer numerators and a shared denominator (√2)ᵏ. Using X, CNOT, Toffoli and Hadamard gates, how can we build one column without complicating the next?</p></section>
-<section><h3>The idea</h3><p>We add a qubit and embed the matrix in twice the dimension. Each original column determines one geometric reflection. We implement each reflection by changing basis, flipping a sign and undoing the basis change. The extra qubit returns to zero.</p></section>
+<section><h3>The problem</h3><p>We want to synthesise a real orthogonal matrix using X, CNOT, Toffoli, and Hadamard gates. Its entries have integer numerators and a common denominator (√2)ᵏ. Reducing one column can increase the denominators in later columns.</p></section>
+<section><h3>The idea</h3><p>For three qubits we look at the whole matrix at once. The parity pattern of the numerators tells us how to reduce the denominator. For any number of qubits, we can instead use one Householder reflection per column. The full circuit returns its extra qubit to zero.</p></section>
 </div></div>
-<p class="reading-note">The mirrors stand for Householder reflections. Each uses an original column, so earlier reflections do not complicate the next one.</p>
+<p class="reading-note">Take the smallest possible k. For k ≥ 2, the 14 patterns cover all cases up to row and column permutations and transposition. Squares mark odd numerators and dots mark even ones.</p>
 <div class="citation"><span class="paper-title">Improved Synthesis of Toffoli-Hadamard Circuits</span><div class="authors">M. Amy, A.N. Glaudell, <strong>S.M. Li</strong>, N.J. Ross</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Exact Toffoli–Hadamard synthesis"><a href="https://arxiv.org/pdf/2305.11305" aria-label="Paper PDF for Exact Toffoli–Hadamard synthesis">Paper PDF</a>
 <a href="https://arxiv.org/abs/2305.11305" data-keywords="2305.11305 2023" aria-label="arXiv for Exact Toffoli–Hadamard synthesis">arXiv</a><a href="https://sarahmengli.com/s/PCMI_ImpSyn.pdf" data-keywords="" aria-label="Slides for Exact Toffoli–Hadamard synthesis">Slides</a><a href="https://sarahmengli.com/s/VCQ_2022_Poster.pdf" data-keywords="" aria-label="Related poster · VCQ 2022 for Exact Toffoli–Hadamard synthesis">Related poster · VCQ 2022</a><a href="https://www.youtube.com/watch?v=PLh0BoWJRmo" data-keywords="YouTube recording" aria-label="Video for Exact Toffoli–Hadamard synthesis">Video</a></div>
 <div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Exact Toffoli–Hadamard synthesis"><a href="#role-synthesis" data-keywords="" aria-label="My contribution for Exact Toffoli–Hadamard synthesis">My contribution</a><a href="#talk-10" data-keywords="" aria-label="Talks for Exact Toffoli–Hadamard synthesis">Talks</a>
-<a class="single-sheet" aria-label="One-page illustration for Exact Toffoli–Hadamard synthesis" href="illustrated/05.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
-<a href="assets/originals/05.png" aria-label="HD artwork for Exact Toffoli–Hadamard synthesis" download="Sarah-Meng-Li-05.png">HD artwork · PNG</a>
+<a href="assets/originals/05.png?v=045bd12c302a" aria-label="HD artwork for Exact Toffoli–Hadamard synthesis" download="Sarah-Meng-Li-05.png">PNG · 3200 × 1600</a>
 </div>
-<p class="source-locations">§2, Definitions 3–5 and 10, §4, Propositions 3–6, §§5–6, pp. 2–4 and 6–13</p>
+<p class="source-locations">§§4–5, Definition 12, Propositions 7 and 11</p>
 </article>
 <article class="paper" data-topic="circuits" data-keywords="Sarah Meng Li, Neil J. Ross, Peter Selinger dyadic orthogonal matrices completeness" id="paper-6">
 <div class="meta"><span class="pub-number">[6]</span><strong class="short">Generators and relations</strong><span class="venue">QPL 2021</span><span class="resource-hits"></span></div>
-<h2>How can we prove that two recipes give the same matrix?</h2>
+<h2>Why do different reductions of the same matrix agree?</h2>
 <div class="story">
-<figure><a href="assets/originals/06.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Generators and relations">
-<img src="assets/preview/06.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Two lines of wooden blocks cast matching shadows. The mouse uses a four-place frame to rearrange them."></a>
-<figcaption><span>Different recipes give the same matrix</span><span>Simplify one column, then the next</span></figcaption></figure>
+<figure><a href="assets/originals/06.png?v=7b2c2c3df5c2" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Generators and relations">
+<img src="assets/preview/06.webp?v=59995f8f73f7" width="3200" height="1600" loading="lazy" decoding="async" alt="A square with paths from s through r or t to q, with single horizontal and double vertical arrows."></a>
+<figcaption><span>The simple step G and the normal step N extend to equivalent paths from s to q.</span><a class="source-credit" href="https://arxiv.org/pdf/2106.01175#page=7">Adapted from Lemma 4.7, commuting square · p. 7</a></figcaption></figure>
 <div class="story-copy">
 <section><h3>The problem</h3><p>A dyadic fraction is an integer divided by a power of two. An orthogonal matrix preserves lengths and angles. Can we reduce every such dyadic matrix to the identity and explain why two different reductions agree?</p></section>
-<section><h3>The idea</h3><p>Take a unit column such as (½, ½, ½, ½). A double Hadamard mixes those four entries into (1, 0, 0, 0). In general, we group odd numerators in fours, adjust signs and mix to reduce denominators. We show that every expression for a matrix rewrites to the same standard sequence.</p></section>
+<section><h3>The idea</h3><p>We group odd numerators in fours, change signs, and use double Hadamards to reduce denominators. To prove completeness, we show that a different first step can always be reconciled with the prescribed reduction.</p></section>
 </div></div>
-<p class="reading-note">The square jig represents a four-coordinate operation. These are matrix identities, valid even when the dimension is not a power of two.</p>
+
 <div class="citation"><span class="paper-title">Generators and Relations for the Group Oₙ(ℤ[1/2])</span><div class="authors"><strong>S.M. Li</strong>, N.J. Ross, P. Selinger</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Generators and relations"><a href="https://arxiv.org/pdf/2106.01175" aria-label="Paper PDF for Generators and relations">Paper PDF</a>
 <a href="https://arxiv.org/abs/2106.01175" data-keywords="2106.01175 2021" aria-label="arXiv for Generators and relations">arXiv</a><a href="https://sarahmengli.com/s/intrel_QPL2021.pdf" data-keywords="" aria-label="Slides for Generators and relations">Slides</a><a href="https://www.youtube.com/watch?v=1P9_vbXdHEE" data-keywords="YouTube recording" aria-label="Video for Generators and relations">Video</a><a href="https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda" data-keywords="formalisation formalization source code software github repository repo" aria-label="Agda proof on GitHub for Generators and relations">Agda proof on GitHub</a></div>
 <div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Generators and relations"><a href="#role-rewriting" data-keywords="" aria-label="My contribution for Generators and relations">My contribution</a><a href="#talk-13" data-keywords="" aria-label="Talks for Generators and relations">Talks</a>
-<a class="single-sheet" aria-label="One-page illustration for Generators and relations" href="illustrated/06.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
-<a href="assets/originals/06.png" aria-label="HD artwork for Generators and relations" download="Sarah-Meng-Li-06.png">HD artwork · PNG</a>
+<a href="assets/originals/06.png?v=7b2c2c3df5c2" aria-label="HD artwork for Generators and relations" download="Sarah-Meng-Li-06.png">PNG · 3200 × 1600</a>
 </div>
 <p class="source-locations">Definitions 2.3–2.6, Lemmas 3.1–3.4, Algorithm 1, Lemma 4.7 and Theorem 4.10</p>
 </article>
@@ -532,20 +526,19 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="meta"><span class="pub-number">[7]</span><strong class="short">CSS code morphing and switching</strong><span class="venue">QPL 2023</span><span class="resource-hits"></span></div>
 <h2>Can we change the protection without disturbing the state?</h2>
 <div class="story">
-<figure><a href="assets/originals/07.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for CSS code morphing and switching">
-<img src="assets/preview/07.webp" width="1774" height="887" loading="lazy" decoding="async" alt="The mouse holds a star between two containers. The cat opens a woven cover to reveal the star inside."></a>
-<figcaption><span>One precious object, two ways to protect it</span><span>Change the wrapping while preserving the star</span></figcaption></figure>
+<figure><a href="assets/originals/07.png?v=ba7da24c1ba1" target="_blank" rel="noopener" aria-label="View full-resolution illustration for CSS code morphing and switching">
+<img src="assets/preview/07.webp?v=9068502b9a8c" width="3200" height="1600" loading="lazy" decoding="async" alt="A k₁π phase passes through an X spider to outputs 2, 3, 10, and 11."></a>
+<figcaption><span>When the first gauge measurement gives −1 (k₁ = 1), the correction acts on qubits 2, 3, 10, and 11.</span><a class="source-credit" href="https://arxiv.org/pdf/2307.02437#page=15">Adapted from Fig. 8(iv–v) · p. 15</a></figcaption></figure>
 <div class="story-copy">
 <section><h3>The problem</h3><p>A logical qubit stores one quantum state across several physical qubits. The seven-qubit Steane code and the fifteen-qubit Reed–Muller code make different gates easy to perform. How can we switch codes without reading the logical qubit?</p></section>
 <section><h3>The idea</h3><p>We draw the encoders as ZX diagrams and extend Steane with eight qubits in a fixed auxiliary state. The codes then differ in how three gauge qubits are set. We can measure and adjust these without learning the logical state. We also show code morphing by undoing part of an encoder.</p></section>
 </div></div>
-<p class="reading-note">The star is the unknown state. Switching changes its container. Morphing changes how part of the container is built.</p>
+
 <div class="citation"><span class="paper-title">Graphical CSS Code Transformation Using ZX Calculus</span><div class="authors">J. Huang, <strong>S.M. Li</strong>, L. Yeh, A. Kissinger, M. Mosca, M. Vasmer</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for CSS code morphing and switching"><a href="https://arxiv.org/pdf/2307.02437" aria-label="Paper PDF for CSS code morphing and switching">Paper PDF</a>
 <a href="https://arxiv.org/abs/2307.02437" data-keywords="2307.02437 2023" aria-label="arXiv for CSS code morphing and switching">arXiv</a><a href="https://uwspace.uwaterloo.ca/handle/10012/20193" data-keywords="Waterloo UWSpace MSc" aria-label="Master’s thesis for CSS code morphing and switching">Master’s thesis</a><a href="https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf" data-keywords="" aria-label="Slides for CSS code morphing and switching">Slides</a><a href="https://sarahmengli.com/s/ZX-CSSPoster.pdf" data-keywords="" aria-label="Poster PDF for CSS code morphing and switching">Poster PDF</a></div>
 <div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for CSS code morphing and switching"><a href="#role-switching" data-keywords="" aria-label="My contribution for CSS code morphing and switching">My contribution</a><a href="#talk-9" data-keywords="" aria-label="Talks for CSS code morphing and switching">Talks</a><a href="#poster-4" data-keywords="" aria-label="Poster dates for CSS code morphing and switching">Poster dates</a>
-<a class="single-sheet" aria-label="One-page illustration for CSS code morphing and switching" href="illustrated/07.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
-<a href="assets/originals/07.png" aria-label="HD artwork for CSS code morphing and switching" download="Sarah-Meng-Li-07.png">HD artwork · PNG</a>
+<a href="assets/originals/07.png?v=ba7da24c1ba1" aria-label="HD artwork for CSS code morphing and switching" download="Sarah-Meng-Li-07.png">PNG · 3200 × 1600</a>
 </div>
 <p class="source-locations">§2.2, Lemma 2.1, §3 and §5, Figs. 6–8 (pp. 12–15)</p>
 </article>
@@ -553,20 +546,19 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="meta"><span class="pub-number">[8]</span><strong class="short">SpiderCSS</strong><span class="venue">Preprint · 2026</span><span class="resource-hits"></span></div>
 <h2>Can we prepare a protected state without checking every fault pattern?</h2>
 <div class="story">
-<figure><a href="assets/originals/08.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for SpiderCSS">
-<img src="assets/preview/08.webp" width="1774" height="887" loading="lazy" decoding="async" alt="A patchwork quilt sits in a tangle of thread. The mouse stitches a seam between two finished squares."></a>
-<figcaption><span>One large design is hard to check at once</span><span>Assemble the pieces with protected seams</span></figcaption></figure>
+<figure><a href="assets/originals/08.png?v=21f0fed53212" target="_blank" rel="noopener" aria-label="View full-resolution illustration for SpiderCSS">
+<img src="assets/preview/08.webp?v=58b5713a26e5" width="3200" height="1600" loading="lazy" decoding="async" alt="Two ZX diagrams have seven outputs each. On the right, three teal nodes have each become a loop of four nodes."></a>
+<figcaption><span>SpiderCSS uses SpiderCat to turn each four-legged Z-spider into a loop of four three-legged spiders.</span><a class="source-credit" href="https://arxiv.org/pdf/2610.03714#page=9">Adapted from Fig. 5, step 1.3.2 · p. 9</a></figcaption></figure>
 <div class="story-copy">
 <section><h3>The problem</h3><p>A CSS state can be described by two families of checks, one using X operators and one using Z operators. In the seven-qubit Steane code, even logical zero is entangled. As the code grows, checking all possible combinations of faulty gates becomes expensive.</p></section>
 <section><h3>The idea</h3><p>We simplify the checks and draw them as a two-colour ZX diagram. We split large nodes into cat-state circuits and schedule their connections. Each rewrite preserves the guarantee that, within the fault budget, any undetected output error can be represented by at most one error per fault.</p></section>
 </div></div>
-<p class="reading-note">The quilt squares are smaller preparation circuits. The way we join them matters. The proof uses the paper’s CSS noise model.</p>
+
 <div class="citation"><span class="paper-title">SpiderCSS: Scalable Fault-Tolerant CSS State Preparation</span><div class="authors">B. Poór, A.B. Khesin, <strong>S.M. Li</strong>, B. Rodatz, J. van de Wetering, R. Yeung</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for SpiderCSS"><a href="https://arxiv.org/pdf/2610.03714" aria-label="Paper PDF for SpiderCSS">Paper PDF</a>
 <a href="https://arxiv.org/abs/2610.03714" data-keywords="2610.03714 2026" aria-label="arXiv for SpiderCSS">arXiv</a><a href="https://sarahmengli.com/s/SpiderState.pdf" data-keywords="" aria-label="SpiderState slides for SpiderCSS">SpiderState slides</a><a href="https://boldar99.github.io/spidercss/" data-keywords="software documentation" aria-label="SpiderCSS API for SpiderCSS">SpiderCSS API</a><a href="https://github.com/boldar99/spidercss" data-keywords="software source code python github repository repo" aria-label="SpiderCSS on GitHub for SpiderCSS">SpiderCSS on GitHub</a></div>
 <div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for SpiderCSS"><a href="#role-spidercss" data-keywords="" aria-label="My contribution for SpiderCSS">My contribution</a><a href="#talk-2" data-keywords="" aria-label="Talk for SpiderCSS">Talk</a>
-<a class="single-sheet" aria-label="One-page illustration for SpiderCSS" href="illustrated/08.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
-<a href="assets/originals/08.png" aria-label="HD artwork for SpiderCSS" download="Sarah-Meng-Li-08.png">HD artwork · PNG</a>
+<a href="assets/originals/08.png?v=21f0fed53212" aria-label="HD artwork for SpiderCSS" download="Sarah-Meng-Li-08.png">PNG · 3200 × 1600</a>
 </div>
 <p class="source-locations">§II.A–D, §III, Figs. 5–8, §V and Table I (pp. 18–20)</p>
 </article>
@@ -574,83 +566,59 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="meta"><span class="pub-number">[9]</span><strong class="short">SpiderCat</strong><span class="venue">QPL 2026</span><span class="resource-hits"></span></div>
 <h2>Can two faults leave three errors without warning?</h2>
 <div class="story">
-<figure><a href="assets/originals/09.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for SpiderCat">
-<img src="assets/preview/09.webp" width="1774" height="887" loading="lazy" decoding="async" alt="The mouse inspects a frayed strand alongside a sleeping cat, then checks a network of yarn on pegs."></a>
-<figcaption><span>One snag pulls on several loops</span><span>Which links keep a tear from spreading?</span></figcaption></figure>
+<figure><a href="assets/originals/09.png?v=16855393b4e2" target="_blank" rel="noopener" aria-label="View full-resolution illustration for SpiderCat">
+<img src="assets/preview/09.webp?v=6e433b031c53" width="3200" height="1600" loading="lazy" decoding="async" alt="Twelve gold strokes mark edges of a graph fragment. The six boundary vertices are labelled A, B, C and their primed partners."></a>
+<figcaption><span>Each gold tick marks one output qubit. Identifying A, B, and C with their primed partners gives the Petersen graph.</span><a class="source-credit" href="https://arxiv.org/pdf/2603.05391#page=39">Adapted from Fig. 21 · p. 39</a></figcaption></figure>
 <div class="story-copy">
 <section><h3>The problem</h3><p>A cat state is an equal superposition of all zeros and all ones. It helps measure a property shared by several qubits. An early fault can spread through later gates. How few CNOT gates can prepare the state while controlling this spread?</p></section>
-<section><h3>The idea</h3><p>We mark the outputs on a graph. Cutting a connection models a fault. Flipping every bit leaves a cat state unchanged, so we count flips on the smaller side. If cutting in two places leaves three outputs on each side, two faults can cause three undetected flips. We rule out dangerous cuts and recover a circuit from a spanning tree.</p></section>
+<section><h3>The idea</h3><p>We mark outputs on a graph and model faults by cutting edges. Flipping every bit leaves a cat state unchanged, so we count flips on the smaller side of the cut. In a six-output example, if cutting two edges separates the outputs into two groups of three, two faults can leave three undetected flips.</p></section>
 </div></div>
-<p class="reading-note">A single snag can tug several loops. We look for sparse graphs that rule out dangerous cuts within the chosen fault budget.</p>
+<p class="reading-note">For four faults, the Petersen graph obtained by identifying the three labelled pairs has 10 vertices and 12 marks. Their ratio, 5/6, is optimal.</p>
 <div class="citation"><span class="paper-title">SpiderCat: Optimal Fault-Tolerant Cat State Preparation</span><div class="authors">A.B. Khesin, <strong>S.M. Li</strong>, B. Poór, B. Rodatz, J. van de Wetering, R. Yeung</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for SpiderCat"><a href="https://arxiv.org/pdf/2603.05391" aria-label="Paper PDF for SpiderCat">Paper PDF</a>
 <a href="https://arxiv.org/abs/2603.05391" data-keywords="2603.05391 2026" aria-label="arXiv for SpiderCat">arXiv</a><a href="https://sarahmengli.com/s/cat-state-prep-one-page.pdf" data-keywords="short abstract" aria-label="One-page summary for SpiderCat">One-page summary</a><a href="https://sarahmengli.com/s/cat-state-prep-three-page.pdf" data-keywords="extended abstract" aria-label="Three-page summary for SpiderCat">Three-page summary</a><a href="https://sarahmengli.com/s/SpiderCat-slides.pdf" data-keywords="" aria-label="Slides for SpiderCat">Slides</a><a href="https://sarahmengli.com/s/SpiderCat-Print-Ready.pdf" data-keywords="" aria-label="Poster PDF for SpiderCat">Poster PDF</a><a href="https://boldar99.github.io/spidercat/" data-keywords="software documentation" aria-label="SpiderCat API for SpiderCat">SpiderCat API</a><a href="https://github.com/boldar99/spidercat" data-keywords="software source code python github repository repo" aria-label="SpiderCat on GitHub for SpiderCat">SpiderCat on GitHub</a></div>
 <div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for SpiderCat"><a href="#role-spidercat" data-keywords="" aria-label="My contribution for SpiderCat">My contribution</a><a href="#talk-4" data-keywords="" aria-label="Talks for SpiderCat">Talks</a>
-<a class="single-sheet" aria-label="One-page illustration for SpiderCat" href="illustrated/09.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
-<a href="assets/originals/09.png" aria-label="HD artwork for SpiderCat" download="Sarah-Meng-Li-09.png">HD artwork · PNG</a>
+<a href="assets/originals/09.png?v=16855393b4e2" aria-label="HD artwork for SpiderCat" download="Sarah-Meng-Li-09.png">PNG · 3200 × 1600</a>
 </div>
-<p class="source-locations">Definition 2.4, §§4–6, Propositions 5.2–5.4 and Theorem 5.5, Appendix B</p>
+<p class="source-locations">Definition 5.2, §§4–6, Theorem 5.5, and Appendix C, Fig. 21</p>
 </article>
 <article class="paper" data-topic="nisq" data-keywords="Vlad Gheorghiu, Jiaxin Huang, Sarah Meng Li, Michele Mosca, Priyanka Mukhopadhyay TCAD 2023 routing optimisation optimization" id="paper-10">
 <div class="meta"><span class="pub-number">[10]</span><strong class="short">Compiling Clifford+T circuits</strong><span class="venue">IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems</span><span class="resource-hits"></span></div>
 <h2>Can we connect distant qubits without swapping them back and forth?</h2>
 <div class="story">
-<figure><a href="assets/originals/10.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Compiling Clifford+T circuits">
-<img src="assets/preview/10.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Thread criss-crosses a patterned ribbon. On a pegboard the same positions are joined by a branching tree."></a>
-<figcaption><span>A pattern interrupted by long detours</span><span>Rebuild a section along a branching tree</span></figcaption></figure>
+<figure><a href="assets/originals/10.png?v=4bcb0880fe35" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Compiling Clifford+T circuits">
+<img src="assets/preview/10.webp?v=6ea74d13964e" width="3200" height="1600" loading="lazy" decoding="async" alt="On a six-qubit grid the path 1–2–3–4–5 splits into 1–2–3, 3–4 and 4–5. Qubit 1 is the pivot."></a>
+<figcaption><span>The highlighted path connects qubits 1, 3, 4, and 5 via qubit 2. It splits into three subtrees.</span><a class="source-credit" href="https://arxiv.org/pdf/2011.12191#page=26">Adapted from Fig. 4 (tree and subtrees) · p. 26</a></figcaption></figure>
 <div class="story-copy">
 <section><h3>The problem</h3><p>Imagine three qubits in a row. A CNOT should flip the last bit when the first is one, leaving the middle bit unchanged. Only neighbours can interact. Swapping neighbouring states costs three CNOTs in the standard decomposition. Can we avoid those swaps?</p></section>
 <section><h3>The idea</h3><p>We split a Clifford+T circuit at Hadamard gates. In each section we record which parities receive a phase. A parity is a sum of bits modulo two. We connect the relevant qubits along a tree, compute the parities, apply their phases and restore the required output transformation.</p></section>
 </div></div>
-<p class="reading-note">The ribbon marks one section of the circuit. A branching tree connects the required locations while the qubit placement stays fixed.</p>
+
 <div class="citation"><span class="paper-title">Reducing the CNOT Count for Clifford+T Circuits on NISQ Architectures</span><div class="authors">V. Gheorghiu, J. Huang, <strong>S.M. Li</strong>, M. Mosca, P. Mukhopadhyay</div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Compiling Clifford+T circuits"><a href="https://arxiv.org/pdf/2011.12191" aria-label="Paper PDF for Compiling Clifford+T circuits">Paper PDF</a>
 <a href="https://arxiv.org/abs/2011.12191" data-keywords="2011.12191 2020" aria-label="arXiv for Compiling Clifford+T circuits">arXiv</a><a href="https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf" data-keywords="" aria-label="Slides for Compiling Clifford+T circuits">Slides</a><a href="https://www.youtube.com/watch?v=pn78Hy87Gcg" data-keywords="YouTube recording" aria-label="Video for Compiling Clifford+T circuits">Video</a><a href="https://github.com/SarahMLi/cnotcount" data-keywords="results dataset cnotcount github repository repo" aria-label="Benchmark data on GitHub for Compiling Clifford+T circuits">Benchmark data on GitHub</a></div>
 <div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Compiling Clifford+T circuits"><a href="#role-routing" data-keywords="" aria-label="My contribution for Compiling Clifford+T circuits">My contribution</a><a href="#talk-12" data-keywords="" aria-label="Talks for Compiling Clifford+T circuits">Talks</a>
-<a class="single-sheet" aria-label="One-page illustration for Compiling Clifford+T circuits" href="illustrated/10.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
-<a href="assets/originals/10.png" aria-label="HD artwork for Compiling Clifford+T circuits" download="Sarah-Meng-Li-10.png">HD artwork · PNG</a>
+<a href="assets/originals/10.png?v=4bcb0880fe35" aria-label="HD artwork for Compiling Clifford+T circuits" download="Sarah-Meng-Li-10.png">PNG · 3200 × 1600</a>
 </div>
 <p class="source-locations">Figure 1, §§2.2–2.3, §§3–4, Algorithms 4–6, pp. 3 and 6–19</p>
-</article>
-<article class="paper" data-topic="qec" data-keywords="Lia Yeh, Jiaxin Huang, Aleks Kissinger, Sarah Meng Li, John van de Wetering ZX-calculus stabilizer tableau" id="paper-11">
-<div class="meta"><span class="pub-number">[11]</span><strong class="short">Three views of a stabiliser code</strong><span class="venue">QPL 2026 · Submission version</span><span class="resource-hits"></span></div>
-<h2>Do a drawing, a circuit and a table describe the same encoder?</h2>
-<div class="story">
-<figure><a href="assets/originals/11.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Three views of a stabiliser code">
-<img src="assets/preview/11.webp" width="1774" height="887" loading="lazy" decoding="async" alt="A pencil sketch, a string outline and a gridded pattern depict a tabby. The mouse compares their outlines."></a>
-<figcaption><span>Three representations of one subject</span><span>Find the structure they have in common</span></figcaption></figure>
-<div class="story-copy">
-<section><h3>The problem</h3><p>Two encoders can put a qubit into the same protected subspace but disagree about which state means zero. Stabiliser checks specify the subspace. A complete tableau also records the logical X and Z operations and their signs. How can we translate between all three descriptions?</p></section>
-<section><h3>The idea</h3><p>We rewrite the encoder’s ZX diagram to separate parity constraints from phases. This lets us extract a circuit and read off its checks and logical operators. To go back, we turn the tableau’s Pauli rows into projectors and restore the input wires.</p></section>
-</div></div>
-<p class="reading-note">The bow matters as much as the cat’s outline. To specify a Clifford encoder, we need the logical information as well as the checks.</p>
-<div class="citation"><span class="paper-title">A Three-Way Normal Form for Stabiliser Codes across ZX Diagrams, Circuits, and Tableaus</span><div class="authors">L. Yeh, J. Huang, A. Kissinger, <strong>S.M. Li</strong>, J. van de Wetering</div></div>
-<div class="links paper-materials" role="group" aria-label="Resources for Three views of a stabiliser code"><a href="https://qpl2026.github.io/assets/submissions/non-final/qpl2026-paper187.pdf" aria-label="QPL manuscript for Three views of a stabiliser code">QPL manuscript</a>
-<a href="https://hva-uva.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=dcc6f13c-73aa-46c9-a4e0-b48a00c71383&amp;start=1563.656377" data-keywords="video recording" aria-label="Recorded talk for Three views of a stabiliser code">Recorded talk</a><a href="https://www.cl.cam.ac.uk/research/cascade/events/2026-11-24-posters/pdf/yeh1.pdf" data-keywords="" aria-label="Related poster for Three views of a stabiliser code">Related poster</a></div>
-<div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Three views of a stabiliser code"><a href="#role-normal-form" data-keywords="" aria-label="My contribution for Three views of a stabiliser code">My contribution</a>
-<a class="single-sheet" aria-label="One-page illustration for Three views of a stabiliser code" href="illustrated/11.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
-<a href="assets/originals/11.png" aria-label="HD artwork for Three views of a stabiliser code" download="Sarah-Meng-Li-11.png">HD artwork · PNG</a>
-</div>
-<p class="source-locations">QPL 2026 submission, Fig. 4, Def. 2.18, Theorems 4.1 and 5.1, Procedures 3–4 and §6.3</p>
 </article>
 <article class="paper" data-topic="nisq" data-keywords="Arianne Meijer-van de Griend, Sarah Meng Li PyZX PermRowCol" id="paper-12">
 <div class="meta"><span class="pub-number">[12]</span><strong class="short">Dynamic qubit routing</strong><span class="venue">QPL 2022</span><span class="resource-hits"></span></div>
 <h2>Why move the outputs back if we know where they are?</h2>
 <div class="story">
-<figure><a href="assets/originals/12.png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Dynamic qubit routing">
-<img src="assets/preview/12.webp" width="1774" height="887" loading="lazy" decoding="async" alt="The mouse carries heavy parcels to cubbies. The pair rearrange the coloured labels above them instead."></a>
-<figcaption><span>Moving every parcel back costs work</span><span>Change the labels and track the new locations</span></figcaption></figure>
+<figure><a href="assets/originals/12.png?v=d0a682124c02" target="_blank" rel="noopener" aria-label="View full-resolution illustration for Dynamic qubit routing">
+<img src="assets/preview/12.webp?v=034c2ac8ef25" width="3200" height="1600" loading="lazy" decoding="async" alt="Two five-wire circuits use six and three SWAPs respectively. The 1 ⊕ 9 output moves from the fifth wire to the fourth."></a>
+<figcaption><span>The numbers label qubits. Keeping the new order saves three SWAPs and cuts the CNOT count from 19 to 10.</span><a class="source-credit" href="https://arxiv.org/pdf/2205.00724#page=3">Adapted from Fig. 2(b–c) · p. 3</a></figcaption></figure>
 <div class="story-copy">
 <section><h3>The problem</h3><p>Suppose two answers arrive at opposite ends of the chip from where we expected them. A compiler can swap the qubits back or update its record of where each answer lives. Which work can we avoid by keeping track?</p></section>
 <section><h3>The idea</h3><p>A CNOT circuit maps input bits to sums modulo two. We write those sums in a binary matrix and simplify it until only a permutation remains. Our algorithm, PermRowCol, can choose a pivot off the diagonal, so each step can assign an output to a different physical qubit.</p></section>
 </div></div>
-<p class="reading-note">The parcels stay in their cubbies. Only their labels move. The compiler must carry the new locations into later gates or measurements.</p>
+
 <div class="citation"><span class="paper-title">Dynamic Qubit Routing with CNOT Circuit Synthesis for Quantum Compilation</span><div class="authors">A. Meijer-van de Griend, <strong>S.M. Li</strong></div></div>
 <div class="links paper-materials" role="group" aria-label="Resources for Dynamic qubit routing"><a href="https://arxiv.org/pdf/2205.00724" aria-label="Paper PDF for Dynamic qubit routing">Paper PDF</a>
 <a href="https://arxiv.org/abs/2205.00724" data-keywords="2205.00724 2022" aria-label="arXiv for Dynamic qubit routing">arXiv</a><a href="https://github.com/Aerylia/pyzx/tree/rowcol" data-keywords="software source code python PermRowCol github repository repo" aria-label="PyZX on GitHub for Dynamic qubit routing">PyZX on GitHub</a><a href="https://sarahmengli.com/s/IQC_2022_QubitMapping.pptx" data-keywords="" aria-label="Slides for Dynamic qubit routing">Slides</a></div>
 <div class="links paper-extras" role="group" aria-label="Contributions, presentations and illustrations for Dynamic qubit routing"><a href="#role-routing" data-keywords="" aria-label="My contribution for Dynamic qubit routing">My contribution</a><a href="#talk-11" data-keywords="" aria-label="Talks for Dynamic qubit routing">Talks</a>
-<a class="single-sheet" aria-label="One-page illustration for Dynamic qubit routing" href="illustrated/12.pdf" target="_blank" rel="noopener">One-page illustration · PDF</a>
-<a href="assets/originals/12.png" aria-label="HD artwork for Dynamic qubit routing" download="Sarah-Meng-Li-12.png">HD artwork · PNG</a>
+<a href="assets/originals/12.png?v=d0a682124c02" aria-label="HD artwork for Dynamic qubit routing" download="Sarah-Meng-Li-12.png">PNG · 3200 × 1600</a>
 </div>
 <p class="source-locations">Figure 2, §§2.1–2.5, §3, Algorithm 1 and Appendix A, pp. 365–372 and 379–380</p>
 </article></div>

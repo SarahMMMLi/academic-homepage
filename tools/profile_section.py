@@ -45,8 +45,8 @@ def guide_profile():
     links=' &nbsp; '.join(contact(a,True) for a in info['profiles'])
     def relink(m):
         label,dest=m.groups()
-        if dest=='#papers': dest='illustrated/Research-in-Pictures.pdf'
-        if dest.startswith('#paper-'): dest='illustrated/'+dest[7:].zfill(2)+'.pdf'
+        if dest=='#papers' or dest.startswith('#paper-'):
+            dest='https://sarahmmmli.github.io/academic-homepage/'+dest
         return f'[{label}]({dest})'
     paragraphs=[re.sub(r'\[([^\]]+)\]\(([^)]+)\)',relink,s) for s in info['paragraphs']]
     return ['PhD student in Computer Science · University of Amsterdam, QuSoft & CWI',links,'## About', *paragraphs, '## Research']

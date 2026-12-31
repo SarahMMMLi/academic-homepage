@@ -16,55 +16,61 @@ I created and curate the [Quantum Circuit Zoo](https://qc-outreach.github.io/qua
 
 ## Research
 
-[All illustrated papers](illustrated/Research-in-Pictures.pdf) · [CV](assets/Sarah-Meng-Li-CV.pdf)
+[CV](assets/Sarah-Meng-Li-CV.pdf)
 
 [Quantum circuits](#quantum-circuits) · [NISQ](#nisq) · [Quantum error correction](#quantum-error-correction) · [Fault-tolerant quantum computing](#fault-tolerant-quantum-computing)
 
 ## Quantum circuits
 
-### Can we prove this step using only the rules on the page?
+### How can we verify that a set of circuit rules is complete?
 
-[![The mouse follows a long proof scroll. The cat feeds illustrated cards into a brass checker.](assets/preview/01.webp)](illustrated/01.pdf)
+[![A person compares a paper’s claim and its formal statement. An LLM helps draft the proof for checking in Agda or Lean.](assets/preview/01.webp)](assets/originals/01.png)
+
+We check the theorem and its definitions against the paper. In this work, Agda checks the proof. [Adapted from Fig. 1 · p. 3](https://arxiv.org/pdf/2612.27300#page=3)
 
 Two circuits have the same effect. Can we replace one with the other using just the listed rules? The rule set is complete if it can prove every true circuit equality in its family. A single missing step can put an entire proof in doubt.
 
 <details>
 <summary>How we approached it</summary>
 
-We give gates a precise meaning in Agda. People check that the formal statement matches the paper, language models help write the proof, and Agda checks each step. To expose a gap, we look for a different interpretation that respects every listed rule but breaks the disputed equality.
+We formalise the circuit rules in Agda. A language model helps translate the paper’s argument into a proof that Agda can check. When one result relies on another, Agda also checks that the assumptions match.
 
-A checked proof needs both a faithful statement and a valid chain of steps. A proof assistant can check the chain.
+A proof can pass every formal check and still answer the wrong question if the definitions differ from those in the paper.
 
 </details>
 
 **[1] EquaCert: Verifying Completeness Results for Quantum Circuits in Agda**  
 X. Bian, S.M. Li, J. van de Wetering, Y. Feng  
 [Read the paper](https://arxiv.org/pdf/2612.27300) · [arXiv](https://arxiv.org/abs/2612.27300) · [EquaCert on GitHub](https://github.com/qc-outreach/EquaCert) · [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/)<br>
-[One-page illustration](illustrated/01.pdf) · [Full-resolution PNG](assets/originals/01.png)
+[Full-resolution PNG](assets/originals/01.png)
 
 ### Can one rule book work for both five and seven levels?
 
-[![A mouse and a cat inspect the gears of several clocks and compare dials of different sizes.](assets/preview/02.webp)](illustrated/02.pdf)
+[![Alternating Z and X blocks form a staircase from n qudits down to one.](assets/preview/02.webp)](assets/originals/02.png)
 
-A qudit has p basis states. X cycles through them like a clock hand. Z changes their phases. Conjugating a product of X and Z gates by a Clifford circuit gives another such product, up to phase. Can one family of rules prove all their circuit identities?
+Each Z–X pair acts on one fewer qudit. The last pair acts on just one. [Adapted from Definition 3.2, right-hand circuit · p. 19](https://arxiv.org/pdf/2609.40106#page=19)
+
+A qudit has p basis states. X cycles through them and Z changes their phases. Conjugating a product of X and Z by a Clifford circuit gives another such product, up to phase. Can the same recipe give a complete set of rules for every odd prime p?
 
 <details>
 <summary>How we approached it</summary>
 
 We track what happens to X and Z on each wire, first setting phases aside. The resulting table uses arithmetic modulo p. We build a standard circuit for this table. Comparing it with the original tells us which Pauli correction and overall phase to restore.
 
-The clock size stands for p. In each circuit all wires have the same odd prime dimension. The rules depend on p.
+For p = 5 and p = 7 the construction follows the same steps. The rules themselves depend on p.
 
 </details>
 
 **[2] A Complete and Natural Rule Set for Multi-Qudit Clifford Circuits in All Odd Prime Dimensions**  
 X. Bian, S.M. Li, N.J. Ross, J. van de Wetering, Y. Zhao  
 [Read the paper](https://arxiv.org/pdf/2609.40106) · [arXiv](https://arxiv.org/abs/2609.40106) · [Three-page summary](https://sarahmengli.com/s/qudit-ext-abs.pdf) · [Slides](https://sarahmengli.com/s/qudit-slides-sarah.pdf) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Clifford%2BMinusOne/Qupit/MainTheorem.agda)<br>
-[One-page illustration](illustrated/02.pdf) · [Full-resolution PNG](assets/originals/02.png)
+[Full-resolution PNG](assets/originals/02.png)
 
 ### Can equivalent qutrit Clifford circuits be rewritten alike?
 
-[![Two winding paths of coloured tiles lead to the same emblem. The mouse arranges the tiles in a tray.](assets/preview/03.webp)](illustrated/03.pdf)
+[![The gate g and circuit N on the left become a single N′ block after successive rewrites.](assets/preview/03.webp)](assets/originals/03.png)
+
+Successive rewrites absorb gate g into the normal form N, giving N′. [Adapted from Fig. 2 · p. 3](https://arxiv.org/pdf/2508.14670#page=3)
 
 A qutrit is a three-level quantum system. Two strings of Clifford gates can look very different yet perform the same operation. A normal form picks one standard circuit for each operation. Can local moves always get us there?
 
@@ -73,60 +79,66 @@ A qutrit is a three-level quantum system. Two strings of Clifford gates can look
 
 We build a standard sequence from small blocks. Pushing a gate through one block can leave extra gates behind, which later blocks can absorb. Count the gates still waiting before each block. The first count that changes always decreases, so the procedure ends.
 
-The tray stands for one standard form per operation. Here we consider qutrit Clifford circuits and keep track of the overall phase.
+A unique normal form lets us compare two circuits by reducing both. The comparison includes the overall phase.
 
 </details>
 
 **[3] A Complete and Natural Rule Set for Multi-Qutrit Clifford Circuits**  
 S.M. Li, M. Mosca, N.J. Ross, J. van de Wetering, Y. Zhao  
 [Read the paper](https://arxiv.org/pdf/2508.14670) · [arXiv](https://arxiv.org/abs/2508.14670) · [Proceedings](https://doi.org/10.4204/EPTCS.426.2) · [Supplement](https://cgi.cse.unsw.edu.au/~eptcs/Published/QPL2025/Papers/101/anc/supplement.pdf) · [Slides](https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/Qutrit-Clifford/MainTheorem.agda)<br>
-[One-page illustration](illustrated/03.pdf) · [Full-resolution PNG](assets/originals/03.png)
+[Full-resolution PNG](assets/originals/03.png)
 
 ### How can we hit a target exactly with a small set of gates?
 
-[![A tray of mirrors lies beneath a target. Two tilted mirrors guide a ray of light through its centre.](assets/preview/05.webp)](illustrated/05.pdf)
+[![All fourteen 8 by 8 patterns A to N in order. A dark square denotes one and a small grey dot denotes zero.](assets/preview/05.webp)](assets/originals/05.png)
 
-An exact circuit implements a matrix with no approximation. For m qubits we start with a real orthogonal matrix of size 2ᵐ with integer numerators and a shared denominator (√2)ᵏ. Using X, CNOT, Toffoli and Hadamard gates, how can we build one column without complicating the next?
+For three qubits, the global synthesis algorithm uses these 14 patterns of odd and even numerators. [Adapted from Fig. 1 · p. 9](https://arxiv.org/pdf/2305.11305#page=9)
+
+We want to synthesise a real orthogonal matrix using X, CNOT, Toffoli, and Hadamard gates. Its entries have integer numerators and a common denominator (√2)ᵏ. Reducing one column can increase the denominators in later columns.
 
 <details>
 <summary>How we approached it</summary>
 
-We add a qubit and embed the matrix in twice the dimension. Each original column determines one geometric reflection. We implement each reflection by changing basis, flipping a sign and undoing the basis change. The extra qubit returns to zero.
+For three qubits we look at the whole matrix at once. The parity pattern of the numerators tells us how to reduce the denominator. For any number of qubits, we can instead use one Householder reflection per column. The full circuit returns its extra qubit to zero.
 
-The mirrors stand for Householder reflections. Each uses an original column, so earlier reflections do not complicate the next one.
+Take the smallest possible k. For k ≥ 2, the 14 patterns cover all cases up to row and column permutations and transposition. Squares mark odd numerators and dots mark even ones.
 
 </details>
 
 **[5] Improved Synthesis of Toffoli-Hadamard Circuits**  
 M. Amy, A.N. Glaudell, S.M. Li, N.J. Ross  
 [Read the paper](https://arxiv.org/pdf/2305.11305) · [arXiv](https://arxiv.org/abs/2305.11305) · [Slides](https://sarahmengli.com/s/PCMI_ImpSyn.pdf) · [Related poster · VCQ 2022](https://sarahmengli.com/s/VCQ_2022_Poster.pdf) · [Video](https://www.youtube.com/watch?v=PLh0BoWJRmo)<br>
-[One-page illustration](illustrated/05.pdf) · [Full-resolution PNG](assets/originals/05.png)
+[Full-resolution PNG](assets/originals/05.png)
 
-### How can we prove that two recipes give the same matrix?
+### Why do different reductions of the same matrix agree?
 
-[![Two lines of wooden blocks cast matching shadows. The mouse uses a four-place frame to rearrange them.](assets/preview/06.webp)](illustrated/06.pdf)
+[![A square with paths from s through r or t to q, with single horizontal and double vertical arrows.](assets/preview/06.webp)](assets/originals/06.png)
+
+The simple step G and the normal step N extend to equivalent paths from s to q. [Adapted from Lemma 4.7, commuting square · p. 7](https://arxiv.org/pdf/2106.01175#page=7)
 
 A dyadic fraction is an integer divided by a power of two. An orthogonal matrix preserves lengths and angles. Can we reduce every such dyadic matrix to the identity and explain why two different reductions agree?
 
 <details>
 <summary>How we approached it</summary>
 
-Take a unit column such as (½, ½, ½, ½). A double Hadamard mixes those four entries into (1, 0, 0, 0). In general, we group odd numerators in fours, adjust signs and mix to reduce denominators. We show that every expression for a matrix rewrites to the same standard sequence.
+We group odd numerators in fours, change signs, and use double Hadamards to reduce denominators. To prove completeness, we show that a different first step can always be reconciled with the prescribed reduction.
 
-The square jig represents a four-coordinate operation. These are matrix identities, valid even when the dimension is not a power of two.
+A single arrow is a simple step and a double arrow is a normal reduction. The primed labels denote sequences of steps.
 
 </details>
 
 **[6] Generators and Relations for the Group Oₙ(ℤ[1/2])**  
 S.M. Li, N.J. Ross, P. Selinger  
 [Read the paper](https://arxiv.org/pdf/2106.01175) · [arXiv](https://arxiv.org/abs/2106.01175) · [Slides](https://sarahmengli.com/s/intrel_QPL2021.pdf) · [Video](https://www.youtube.com/watch?v=1P9_vbXdHEE) · [Agda proof on GitHub](https://github.com/qc-outreach/EquaCert/blob/main/Agda/Examples/Groups/CCX%2BHH-TwoLevel/MainTheorem.agda)<br>
-[One-page illustration](illustrated/06.pdf) · [Full-resolution PNG](assets/originals/06.png)
+[Full-resolution PNG](assets/originals/06.png)
 
 ## NISQ
 
 ### When is a longer route more reliable?
 
-[![The mouse and cat face a damaged footbridge. A map reveals another path across the water.](assets/preview/04.webp)](illustrated/04.pdf)
+[![Seven qubits form two rows joined by qubit 3. Each link carries its error rate, with the largest on the 3–5 link.](assets/preview/04.webp)](assets/originals/04.png)
+
+Of the six links in this Nairobi simulation, 3–5 has the highest CNOT error rate (0.01016). [Adapted from Fig. 23(a–b) · p. 51](https://arxiv.org/pdf/2405.19891#page=51)
 
 A CNOT flips its target bit when its control is one. On a chip, some connections implement this gate more reliably than others. Even if a route uses fewer gates, it may cross the noisiest connection.
 
@@ -135,18 +147,20 @@ A CNOT flips its target bit when its control is one. On a chip, some connections
 
 Fidelity measures how closely a noisy operation matches an ideal one. We weight each connection by its CNOT error rate. The compiler compares branching routes that connect the required qubits and uses the estimated loss in fidelity to choose what to build next.
 
-The shaky bridge is a noisy link. Our estimate assumes sequential CNOTs, Pauli noise and noiseless idle qubits.
+Our fidelity estimate assumes sequential CNOTs, Pauli noise, and noiseless idle qubits.
 
 </details>
 
 **[4] Improving the Fidelity of CNOT Circuits on NISQ Hardware**  
 D. Kim, M. Kim, S.M. Li, M. Mosca  
 [Read the paper](https://arxiv.org/pdf/2405.19891) · [arXiv](https://arxiv.org/abs/2405.19891) · [Slides](https://sarahmengli.com/s/IWQC_2024_final_version.pdf) · [Poster PDF](https://sarahmengli.com/s/QPL_routing_2024_v2.pdf)<br>
-[One-page illustration](illustrated/04.pdf) · [Full-resolution PNG](assets/originals/04.png)
+[Full-resolution PNG](assets/originals/04.png)
 
 ### Can we connect distant qubits without swapping them back and forth?
 
-[![Thread criss-crosses a patterned ribbon. On a pegboard the same positions are joined by a branching tree.](assets/preview/10.webp)](illustrated/10.pdf)
+[![On a six-qubit grid the path 1–2–3–4–5 splits into 1–2–3, 3–4 and 4–5. Qubit 1 is the pivot.](assets/preview/10.webp)](assets/originals/10.png)
+
+The highlighted path connects qubits 1, 3, 4, and 5 via qubit 2. It splits into three subtrees. [Adapted from Fig. 4 (tree and subtrees) · p. 26](https://arxiv.org/pdf/2011.12191#page=26)
 
 Imagine three qubits in a row. A CNOT should flip the last bit when the first is one, leaving the middle bit unchanged. Only neighbours can interact. Swapping neighbouring states costs three CNOTs in the standard decomposition. Can we avoid those swaps?
 
@@ -155,18 +169,20 @@ Imagine three qubits in a row. A CNOT should flip the last bit when the first is
 
 We split a Clifford+T circuit at Hadamard gates. In each section we record which parities receive a phase. A parity is a sum of bits modulo two. We connect the relevant qubits along a tree, compute the parities, apply their phases and restore the required output transformation.
 
-The ribbon marks one section of the circuit. A branching tree connects the required locations while the qubit placement stays fixed.
+The filled circle marks the pivot, qubit 1. Each subtree on the right uses the matching edges on the left.
 
 </details>
 
 **[10] Reducing the CNOT Count for Clifford+T Circuits on NISQ Architectures**  
 V. Gheorghiu, J. Huang, S.M. Li, M. Mosca, P. Mukhopadhyay  
 [Read the paper](https://arxiv.org/pdf/2011.12191) · [arXiv](https://arxiv.org/abs/2011.12191) · [Slides](https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf) · [Video](https://www.youtube.com/watch?v=pn78Hy87Gcg) · [Benchmark data on GitHub](https://github.com/SarahMLi/cnotcount)<br>
-[One-page illustration](illustrated/10.pdf) · [Full-resolution PNG](assets/originals/10.png)
+[Full-resolution PNG](assets/originals/10.png)
 
 ### Why move the outputs back if we know where they are?
 
-[![The mouse carries heavy parcels to cubbies. The pair rearrange the coloured labels above them instead.](assets/preview/12.webp)](illustrated/12.pdf)
+[![Two five-wire circuits use six and three SWAPs respectively. The 1 ⊕ 9 output moves from the fifth wire to the fourth.](assets/preview/12.webp)](assets/originals/12.png)
+
+The numbers label qubits. Keeping the new order saves three SWAPs and cuts the CNOT count from 19 to 10. [Adapted from Fig. 2(b–c) · p. 3](https://arxiv.org/pdf/2205.00724#page=3)
 
 Suppose two answers arrive at opposite ends of the chip from where we expected them. A compiler can swap the qubits back or update its record of where each answer lives. Which work can we avoid by keeping track?
 
@@ -175,20 +191,22 @@ Suppose two answers arrive at opposite ends of the chip from where we expected t
 
 A CNOT circuit maps input bits to sums modulo two. We write those sums in a binary matrix and simplify it until only a permutation remains. Our algorithm, PermRowCol, can choose a pivot off the diagonal, so each step can assign an output to a different physical qubit.
 
-The parcels stay in their cubbies. Only their labels move. The compiler must carry the new locations into later gates or measurements.
+Later gates and measurements must use the updated output locations.
 
 </details>
 
 **[12] Dynamic Qubit Routing with CNOT Circuit Synthesis for Quantum Compilation**  
 A. Meijer-van de Griend, S.M. Li  
 [Read the paper](https://arxiv.org/pdf/2205.00724) · [arXiv](https://arxiv.org/abs/2205.00724) · [PyZX on GitHub](https://github.com/Aerylia/pyzx/tree/rowcol) · [Slides](https://sarahmengli.com/s/IQC_2022_QubitMapping.pptx)<br>
-[One-page illustration](illustrated/12.pdf) · [Full-resolution PNG](assets/originals/12.png)
+[Full-resolution PNG](assets/originals/12.png)
 
 ## Quantum error correction
 
 ### Can we change the protection without disturbing the state?
 
-[![The mouse holds a star between two containers. The cat opens a woven cover to reveal the star inside.](assets/preview/07.webp)](illustrated/07.pdf)
+[![A k₁π phase passes through an X spider to outputs 2, 3, 10, and 11.](assets/preview/07.webp)](assets/originals/07.png)
+
+When the first gauge measurement gives −1 (k₁ = 1), the correction acts on qubits 2, 3, 10, and 11. [Adapted from Fig. 8(iv–v) · p. 15](https://arxiv.org/pdf/2307.02437#page=15)
 
 A logical qubit stores one quantum state across several physical qubits. The seven-qubit Steane code and the fifteen-qubit Reed–Muller code make different gates easy to perform. How can we switch codes without reading the logical qubit?
 
@@ -197,40 +215,22 @@ A logical qubit stores one quantum state across several physical qubits. The sev
 
 We draw the encoders as ZX diagrams and extend Steane with eight qubits in a fixed auxiliary state. The codes then differ in how three gauge qubits are set. We can measure and adjust these without learning the logical state. We also show code morphing by undoing part of an encoder.
 
-The star is the unknown state. Switching changes its container. Morphing changes how part of the container is built.
+Here k₁ records the first gauge measurement. The π-copy rule moves its effect to the four outputs numbered in red.
 
 </details>
 
 **[7] Graphical CSS Code Transformation Using ZX Calculus**  
 J. Huang, S.M. Li, L. Yeh, A. Kissinger, M. Mosca, M. Vasmer  
 [Read the paper](https://arxiv.org/pdf/2307.02437) · [arXiv](https://arxiv.org/abs/2307.02437) · [Master’s thesis](https://uwspace.uwaterloo.ca/handle/10012/20193) · [Slides](https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf) · [Poster PDF](https://sarahmengli.com/s/ZX-CSSPoster.pdf)<br>
-[One-page illustration](illustrated/07.pdf) · [Full-resolution PNG](assets/originals/07.png)
-
-### Do a drawing, a circuit and a table describe the same encoder?
-
-[![A pencil sketch, a string outline and a gridded pattern depict a tabby. The mouse compares their outlines.](assets/preview/11.webp)](illustrated/11.pdf)
-
-Two encoders can put a qubit into the same protected subspace but disagree about which state means zero. Stabiliser checks specify the subspace. A complete tableau also records the logical X and Z operations and their signs. How can we translate between all three descriptions?
-
-<details>
-<summary>How we approached it</summary>
-
-We rewrite the encoder’s ZX diagram to separate parity constraints from phases. This lets us extract a circuit and read off its checks and logical operators. To go back, we turn the tableau’s Pauli rows into projectors and restore the input wires.
-
-The bow matters as much as the cat’s outline. To specify a Clifford encoder, we need the logical information as well as the checks.
-
-</details>
-
-**[11] A Three-Way Normal Form for Stabiliser Codes across ZX Diagrams, Circuits, and Tableaus**  
-L. Yeh, J. Huang, A. Kissinger, S.M. Li, J. van de Wetering  
-[Read the paper](https://qpl2026.github.io/assets/submissions/non-final/qpl2026-paper187.pdf) · [Recorded talk](https://hva-uva.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=dcc6f13c-73aa-46c9-a4e0-b48a00c71383&start=1563.656377) · [Related poster](https://www.cl.cam.ac.uk/research/cascade/events/2026-11-24-posters/pdf/yeh1.pdf)<br>
-[One-page illustration](illustrated/11.pdf) · [Full-resolution PNG](assets/originals/11.png)
+[Full-resolution PNG](assets/originals/07.png)
 
 ## Fault-tolerant quantum computing
 
 ### Can we prepare a protected state without checking every fault pattern?
 
-[![A patchwork quilt sits in a tangle of thread. The mouse stitches a seam between two finished squares.](assets/preview/08.webp)](illustrated/08.pdf)
+[![Two ZX diagrams have seven outputs each. On the right, three teal nodes have each become a loop of four nodes.](assets/preview/08.webp)](assets/originals/08.png)
+
+SpiderCSS uses SpiderCat to turn each four-legged Z-spider into a loop of four three-legged spiders. [Adapted from Fig. 5, step 1.3.2 · p. 9](https://arxiv.org/pdf/2610.03714#page=9)
 
 A CSS state can be described by two families of checks, one using X operators and one using Z operators. In the seven-qubit Steane code, even logical zero is entangled. As the code grows, checking all possible combinations of faulty gates becomes expensive.
 
@@ -239,34 +239,36 @@ A CSS state can be described by two families of checks, one using X operators an
 
 We simplify the checks and draw them as a two-colour ZX diagram. We split large nodes into cat-state circuits and schedule their connections. Each rewrite preserves the guarantee that, within the fault budget, any undetected output error can be represented by at most one error per fault.
 
-The quilt squares are smaller preparation circuits. The way we join them matters. The proof uses the paper’s CSS noise model.
+The two diagrams have the same fault behaviour under the CSS noise model used in this paper.
 
 </details>
 
 **[8] SpiderCSS: Scalable Fault-Tolerant CSS State Preparation**  
 B. Poór, A.B. Khesin, S.M. Li, B. Rodatz, J. van de Wetering, R. Yeung  
 [Read the paper](https://arxiv.org/pdf/2610.03714) · [arXiv](https://arxiv.org/abs/2610.03714) · [SpiderState slides](https://sarahmengli.com/s/SpiderState.pdf) · [SpiderCSS API](https://boldar99.github.io/spidercss/) · [SpiderCSS on GitHub](https://github.com/boldar99/spidercss)<br>
-[One-page illustration](illustrated/08.pdf) · [Full-resolution PNG](assets/originals/08.png)
+[Full-resolution PNG](assets/originals/08.png)
 
 ### Can two faults leave three errors without warning?
 
-[![The mouse inspects a frayed strand alongside a sleeping cat, then checks a network of yarn on pegs.](assets/preview/09.webp)](illustrated/09.pdf)
+[![Twelve gold strokes mark edges of a graph fragment. The six boundary vertices are labelled A, B, C and their primed partners.](assets/preview/09.webp)](assets/originals/09.png)
+
+Each gold tick marks one output qubit. Identifying A, B, and C with their primed partners gives the Petersen graph. [Adapted from Fig. 21 · p. 39](https://arxiv.org/pdf/2603.05391#page=39)
 
 A cat state is an equal superposition of all zeros and all ones. It helps measure a property shared by several qubits. An early fault can spread through later gates. How few CNOT gates can prepare the state while controlling this spread?
 
 <details>
 <summary>How we approached it</summary>
 
-We mark the outputs on a graph. Cutting a connection models a fault. Flipping every bit leaves a cat state unchanged, so we count flips on the smaller side. If cutting in two places leaves three outputs on each side, two faults can cause three undetected flips. We rule out dangerous cuts and recover a circuit from a spanning tree.
+We mark outputs on a graph and model faults by cutting edges. Flipping every bit leaves a cat state unchanged, so we count flips on the smaller side of the cut. In a six-output example, if cutting two edges separates the outputs into two groups of three, two faults can leave three undetected flips.
 
-A single snag can tug several loops. We look for sparse graphs that rule out dangerous cuts within the chosen fault budget.
+For four faults, the Petersen graph obtained by identifying the three labelled pairs has 10 vertices and 12 marks. Their ratio, 5/6, is optimal.
 
 </details>
 
 **[9] SpiderCat: Optimal Fault-Tolerant Cat State Preparation**  
 A.B. Khesin, S.M. Li, B. Poór, B. Rodatz, J. van de Wetering, R. Yeung  
 [Read the paper](https://arxiv.org/pdf/2603.05391) · [arXiv](https://arxiv.org/abs/2603.05391) · [One-page summary](https://sarahmengli.com/s/cat-state-prep-one-page.pdf) · [Three-page summary](https://sarahmengli.com/s/cat-state-prep-three-page.pdf) · [Slides](https://sarahmengli.com/s/SpiderCat-slides.pdf) · [Poster PDF](https://sarahmengli.com/s/SpiderCat-Print-Ready.pdf) · [SpiderCat API](https://boldar99.github.io/spidercat/) · [SpiderCat on GitHub](https://github.com/boldar99/spidercat)<br>
-[One-page illustration](illustrated/09.pdf) · [Full-resolution PNG](assets/originals/09.png)
+[Full-resolution PNG](assets/originals/09.png)
 
 ## [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/)
 

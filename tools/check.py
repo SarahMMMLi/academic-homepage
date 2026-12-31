@@ -164,9 +164,10 @@ def run(root):
     require('' not in page.ids, 'Empty HTML id')
     for key, count in page.ids.items():
         require(count == 1, 'Duplicate id #'+key)
-    expected = ['paper-'+str(i) for i in range(1,13)]
-    require(sorted(page.papers) == sorted(expected), 'Expected 12 article.paper IDs, found '+str(page.papers))
     import json
+    papers = json.loads((root/'data/papers.json').read_text(encoding="utf-8"))
+    expected = ['paper-'+str(p['id']) for p in papers]
+    require(page.papers == expected, 'Paper IDs or order differ from data/papers.json')
     from html import escape
     from xml.etree import ElementTree
     about = json.loads((root/'data/about.json').read_text(encoding="utf-8"))
@@ -188,7 +189,7 @@ def run(root):
         require(page.ids[ident]==1, 'Search control missing #'+ident)
     require((root/'tools/paper-search.js').read_text(encoding="utf-8") in html, 'Rebuild to refresh paper search')
     require(html.count('class="resource-hits"') == len(page.papers), 'Missing paper resource slots')
-    for item in json.loads((root/'data/papers.json').read_text(encoding="utf-8")):
+    for item in papers:
         ident = 'paper-'+str(item['id'])
         start, _, body = html.partition('id="'+ident+'"')
         require(escape(item.get('author_names','')) in start.rpartition('<article ')[2], 'Search author names out of date for '+ident)
@@ -249,47 +250,32 @@ def run(root):
             require(anchor in docs[target].ids, 'Broken anchor at line %d: %s#%s' % (line,path,anchor))
     print('Articles',len(page.papers),'topics',topics,'talks',page.counts['talk'],'posters',page.counts['poster'],
           'local references',len(page.refs),'fragments',sum(bool(r[1]) for r in page.refs))
-    pdfinfo = shutil.which('pdfinfo')
-    if not pdfinfo:
-        warnings.append('pdfinfo unavailable, PDF page counts unchecked')
-    def file_check(path):
-        file = root/path
-        if not file.is_file():
-            errors.append('Missing '+path)
-            return
-        with file.open('rb') as f:
-            data = f.read(16)
-        if path.endswith('.png'):
-            require(data.startswith(b'\x89PNG\r\n\x1a\n'), 'Invalid PNG '+path)
-        elif path.endswith('.webp'):
-            require(data[:4] == b'RIFF' and data[8:12] == b'WEBP', 'Invalid WebP '+path)
-        else:
-            require(data.startswith(b'%PDF-'), 'Invalid PDF '+path)
-            if pdfinfo:
-                result = subprocess.run([pdfinfo,str(file)],capture_output=True,text=True)
-                m = re.search(r'^Pages:\s+(\d+)',result.stdout,re.M)
-                pages = int(m[1]) if m else None
-                if path.endswith('Research-in-Pictures.pdf'):
-                    print('Combined PDF pages:',pages)
-                    require(pages and pages >= 12, 'Combined PDF has fewer than 12 pages or is unreadable')
-                else:
-                    require(pages == 1, 'Expected one page in '+path+', found '+str(pages))
-    for i, paper in enumerate(expected, 1):
+    require('illustrated/' not in html + guide, 'Unexpected illustration PDF link')
+    require('>SVG</a>' not in html, 'Unexpected SVG download')
+    for item in papers:
+        paper = 'paper-'+str(item['id'])
         if '?' not in ''.join(page.paper_text[paper]):
             warnings.append(paper+' has no visible story question')
-        art = f'assets/originals/{i:02}.png'
-        preview = f'assets/preview/{i:02}.webp'
-        pdf = f'illustrated/{i:02}.pdf'
+        num = item['number']
+        art = f'assets/originals/{num}.png'
+        preview = f'assets/preview/{num}.webp'
         refs = page.by_paper[paper]
-        for name in (art,preview,pdf):
-            file_check(name)
-        for name in (art,pdf):
-            require(('a','href',name) in refs, paper+' missing link to '+name)
-        require(any(tag in ('img','source') and path == preview for tag, key, path in refs), paper+' missing image '+preview)
-    combined = 'illustrated/Research-in-Pictures.pdf'
-    file_check(combined)
-    intro = html.partition('<section id="papers"')[2].partition('</header>')[0]
-    require('href="'+combined+'"' in intro, 'Missing illustrated collection in Papers')
+        for name in (art,preview):
+            file = root/name
+            if not file.is_file():
+                errors.append('Missing '+name)
+                continue
+            with file.open('rb') as f:
+                head = f.read(32)
+            if name == art:
+                require(head[:8] == bytes.fromhex("89504e470d0a1a0a"), 'Invalid PNG '+name)
+                require(int.from_bytes(head[16:20],'big') >= 3200, 'Low resolution '+name)
+            else:
+                require(head[:4] == b'RIFF' and head[8:12] == b'WEBP', 'Invalid WebP '+name)
+        require(('a','href',art) in refs, paper+' missing link to '+art)
+        require(('img','src',preview) in refs, paper+' missing image '+preview)
+        credit = item['source']+'#page='+str(item['page'])
+        require('href="'+escape(credit)+'"' in html, 'Missing figure source for '+paper)
     check_js(scripts)
     for message in warnings:
         print('WARN',message)

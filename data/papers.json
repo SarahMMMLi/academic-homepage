@@ -7,7 +7,7 @@
     "venue": "Accepted at PLanQC 2027",
     "topic": "circuits",
     "source": "https://arxiv.org/pdf/2612.27300",
-    "locator": "Sections 2.2, 3.3–3.4, 4, 5.1 and 7, Appendix B.2",
+    "locator": "Fig. 1 and §§2.2, 3, 4, and 5.1",
     "links": [
       {
         "label": "arXiv",
@@ -28,16 +28,17 @@
         "href": "#role-rewriting"
       }
     ],
-    "alt": "The mouse follows a long proof scroll. The cat feeds illustrated cards into a brass checker.",
+    "alt": "A person compares a paper’s claim and its formal statement. An LLM helps draft the proof for checking in Agda or Lean.",
     "short": "EquaCert",
-    "question": "Can we prove this step using only the rules on the page?",
+    "question": "How can we verify that a set of circuit rules is complete?",
     "problem": "Two circuits have the same effect. Can we replace one with the other using just the listed rules? The rule set is complete if it can prove every true circuit equality in its family. A single missing step can put an entire proof in doubt.",
-    "idea": "We give gates a precise meaning in Agda. People check that the formal statement matches the paper, language models help write the proof, and Agda checks each step. To expose a gap, we look for a different interpretation that respects every listed rule but breaks the disputed equality.",
-    "scope": "A checked proof needs both a faithful statement and a valid chain of steps. A proof assistant can check the chain.",
-    "left": "A long proof scroll and a short list of rules",
-    "right": "A machine checks the proof one step at a time",
+    "idea": "We formalise the circuit rules in Agda. A language model helps translate the paper’s argument into a proof that Agda can check. When one result relies on another, Agda also checks that the assumptions match.",
+    "scope": "A proof can pass every formal check and still answer the wrong question if the definitions differ from those in the paper.",
     "author_names": "Xiaoning Bian, Sarah Meng Li, John van de Wetering, Yuan Feng",
-    "keywords": "formal verification equational theories rewrite rules"
+    "keywords": "formal verification equational theories rewrite rules",
+    "caption": "We check the theorem and its definitions against the paper. In this work, Agda checks the proof.",
+    "figure": "Fig. 1 · p. 3",
+    "page": 3
   },
   {
     "id": 2,
@@ -76,16 +77,17 @@
         "href": "#role-rewriting"
       }
     ],
-    "alt": "A mouse and a cat inspect the gears of several clocks and compare dials of different sizes.",
+    "alt": "Alternating Z and X blocks form a staircase from n qudits down to one.",
     "short": "Clifford circuits in odd prime dimensions",
     "question": "Can one rule book work for both five and seven levels?",
-    "problem": "A qudit has p basis states. X cycles through them like a clock hand. Z changes their phases. Conjugating a product of X and Z gates by a Clifford circuit gives another such product, up to phase. Can one family of rules prove all their circuit identities?",
+    "problem": "A qudit has p basis states. X cycles through them and Z changes their phases. Conjugating a product of X and Z by a Clifford circuit gives another such product, up to phase. Can the same recipe give a complete set of rules for every odd prime p?",
     "idea": "We track what happens to X and Z on each wire, first setting phases aside. The resulting table uses arithmetic modulo p. We build a standard circuit for this table. Comparing it with the original tells us which Pauli correction and overall phase to restore.",
-    "scope": "The clock size stands for p. In each circuit all wires have the same odd prime dimension. The rules depend on p.",
-    "left": "The clocks come in different sizes",
-    "right": "The same tools work on each clock",
+    "scope": "For p = 5 and p = 7 the construction follows the same steps. The rules themselves depend on p.",
     "author_names": "Xiaoning Bian, Sarah Meng Li, Neil J. Ross, John van de Wetering, Yuming Zhao",
-    "keywords": "completeness rewriting normal form symplectic qudits"
+    "keywords": "completeness rewriting normal form symplectic qudits",
+    "caption": "Each Z–X pair acts on one fewer qudit. The last pair acts on just one.",
+    "figure": "Definition 3.2, right-hand circuit · p. 19",
+    "page": 19
   },
   {
     "id": 3,
@@ -128,16 +130,17 @@
         "href": "#role-rewriting"
       }
     ],
-    "alt": "Two winding paths of coloured tiles lead to the same emblem. The mouse arranges the tiles in a tray.",
+    "alt": "The gate g and circuit N on the left become a single N′ block after successive rewrites.",
     "short": "Qutrit Clifford circuits",
     "question": "Can equivalent qutrit Clifford circuits be rewritten alike?",
     "problem": "A qutrit is a three-level quantum system. Two strings of Clifford gates can look very different yet perform the same operation. A normal form picks one standard circuit for each operation. Can local moves always get us there?",
     "idea": "We build a standard sequence from small blocks. Pushing a gate through one block can leave extra gates behind, which later blocks can absorb. Count the gates still waiting before each block. The first count that changes always decreases, so the procedure ends.",
-    "scope": "The tray stands for one standard form per operation. Here we consider qutrit Clifford circuits and keep track of the overall phase.",
-    "left": "Two arrangements of the same kinds of tiles",
-    "right": "One standard arrangement for each operation",
+    "scope": "A unique normal form lets us compare two circuits by reducing both. The comparison includes the overall phase.",
     "author_names": "Sarah Meng Li, Michele Mosca, Neil J. Ross, John van de Wetering, Yuming Zhao",
-    "keywords": "completeness rewriting qutrits"
+    "keywords": "completeness rewriting qutrits",
+    "caption": "Successive rewrites absorb gate g into the normal form N, giving N′.",
+    "figure": "Fig. 2 · p. 3",
+    "page": 3
   },
   {
     "id": 4,
@@ -174,16 +177,17 @@
         "href": "#role-routing"
       }
     ],
-    "alt": "The mouse and cat face a damaged footbridge. A map reveals another path across the water.",
+    "alt": "Seven qubits form two rows joined by qubit 3. Each link carries its error rate, with the largest on the 3–5 link.",
     "short": "Noise-aware CNOT synthesis",
     "question": "When is a longer route more reliable?",
     "problem": "A CNOT flips its target bit when its control is one. On a chip, some connections implement this gate more reliably than others. Even if a route uses fewer gates, it may cross the noisiest connection.",
     "idea": "Fidelity measures how closely a noisy operation matches an ideal one. We weight each connection by its CNOT error rate. The compiler compares branching routes that connect the required qubits and uses the estimated loss in fidelity to choose what to build next.",
-    "scope": "The shaky bridge is a noisy link. Our estimate assumes sequential CNOTs, Pauli noise and noiseless idle qubits.",
-    "left": "A shortcut crosses a weak plank",
-    "right": "A detour can avoid the weakest link",
+    "scope": "Our fidelity estimate assumes sequential CNOTs, Pauli noise, and noiseless idle qubits.",
     "author_names": "Dohun Kim, Minyoung Kim, Sarah Meng Li, Michele Mosca",
-    "keywords": "noise aware routing optimisation optimization NAPermRowCol"
+    "keywords": "noise aware routing optimisation optimization NAPermRowCol",
+    "caption": "Of the six links in this Nairobi simulation, 3–5 has the highest CNOT error rate (0.01016).",
+    "figure": "Fig. 23(a–b) · p. 51",
+    "page": 51
   },
   {
     "id": 5,
@@ -193,7 +197,7 @@
     "venue": "Reversible Computation 2023",
     "topic": "circuits",
     "source": "https://arxiv.org/pdf/2305.11305",
-    "locator": "§2, Definitions 3–5 and 10, §4, Propositions 3–6, §§5–6, pp. 2–4 and 6–13",
+    "locator": "§§4–5, Definition 12, Propositions 7 and 11",
     "links": [
       {
         "label": "arXiv",
@@ -221,16 +225,17 @@
         "href": "#role-synthesis"
       }
     ],
-    "alt": "A tray of mirrors lies beneath a target. Two tilted mirrors guide a ray of light through its centre.",
+    "alt": "All fourteen 8 by 8 patterns A to N in order. A dark square denotes one and a small grey dot denotes zero.",
     "short": "Exact Toffoli–Hadamard synthesis",
     "question": "How can we hit a target exactly with a small set of gates?",
-    "problem": "An exact circuit implements a matrix with no approximation. For m qubits we start with a real orthogonal matrix of size 2ᵐ with integer numerators and a shared denominator (√2)ᵏ. Using X, CNOT, Toffoli and Hadamard gates, how can we build one column without complicating the next?",
-    "idea": "We add a qubit and embed the matrix in twice the dimension. Each original column determines one geometric reflection. We implement each reflection by changing basis, flipping a sign and undoing the basis change. The extra qubit returns to zero.",
-    "scope": "The mirrors stand for Householder reflections. Each uses an original column, so earlier reflections do not complicate the next one.",
-    "left": "A fixed set of pieces and an exact target",
-    "right": "A sequence of reflections aligns the beam",
+    "problem": "We want to synthesise a real orthogonal matrix using X, CNOT, Toffoli, and Hadamard gates. Its entries have integer numerators and a common denominator (√2)ᵏ. Reducing one column can increase the denominators in later columns.",
+    "idea": "For three qubits we look at the whole matrix at once. The parity pattern of the numerators tells us how to reduce the denominator. For any number of qubits, we can instead use one Householder reflection per column. The full circuit returns its extra qubit to zero.",
+    "scope": "Take the smallest possible k. For k ≥ 2, the 14 patterns cover all cases up to row and column permutations and transposition. Squares mark odd numerators and dots mark even ones.",
     "author_names": "Matthew Amy, Andrew N. Glaudell, Sarah Meng Li, Neil J. Ross",
-    "keywords": "Householder reflections exact synthesis"
+    "keywords": "Householder reflections exact synthesis",
+    "caption": "For three qubits, the global synthesis algorithm uses these 14 patterns of odd and even numerators.",
+    "figure": "Fig. 1 · p. 9",
+    "page": 9
   },
   {
     "id": 6,
@@ -269,16 +274,17 @@
         "href": "#role-rewriting"
       }
     ],
-    "alt": "Two lines of wooden blocks cast matching shadows. The mouse uses a four-place frame to rearrange them.",
+    "alt": "A square with paths from s through r or t to q, with single horizontal and double vertical arrows.",
     "short": "Generators and relations",
-    "question": "How can we prove that two recipes give the same matrix?",
+    "question": "Why do different reductions of the same matrix agree?",
     "problem": "A dyadic fraction is an integer divided by a power of two. An orthogonal matrix preserves lengths and angles. Can we reduce every such dyadic matrix to the identity and explain why two different reductions agree?",
-    "idea": "Take a unit column such as (½, ½, ½, ½). A double Hadamard mixes those four entries into (1, 0, 0, 0). In general, we group odd numerators in fours, adjust signs and mix to reduce denominators. We show that every expression for a matrix rewrites to the same standard sequence.",
-    "scope": "The square jig represents a four-coordinate operation. These are matrix identities, valid even when the dimension is not a power of two.",
-    "left": "Different recipes give the same matrix",
-    "right": "Simplify one column, then the next",
+    "idea": "We group odd numerators in fours, change signs, and use double Hadamards to reduce denominators. To prove completeness, we show that a different first step can always be reconciled with the prescribed reduction.",
+    "scope": "A single arrow is a simple step and a double arrow is a normal reduction. The primed labels denote sequences of steps.",
     "author_names": "Sarah Meng Li, Neil J. Ross, Peter Selinger",
-    "keywords": "dyadic orthogonal matrices completeness"
+    "keywords": "dyadic orthogonal matrices completeness",
+    "caption": "The simple step G and the normal step N extend to equivalent paths from s to q.",
+    "figure": "Lemma 4.7, commuting square · p. 7",
+    "page": 7
   },
   {
     "id": 7,
@@ -320,16 +326,17 @@
         "href": "#role-switching"
       }
     ],
-    "alt": "The mouse holds a star between two containers. The cat opens a woven cover to reveal the star inside.",
+    "alt": "A k₁π phase passes through an X spider to outputs 2, 3, 10, and 11.",
     "short": "CSS code morphing and switching",
     "question": "Can we change the protection without disturbing the state?",
     "problem": "A logical qubit stores one quantum state across several physical qubits. The seven-qubit Steane code and the fifteen-qubit Reed–Muller code make different gates easy to perform. How can we switch codes without reading the logical qubit?",
     "idea": "We draw the encoders as ZX diagrams and extend Steane with eight qubits in a fixed auxiliary state. The codes then differ in how three gauge qubits are set. We can measure and adjust these without learning the logical state. We also show code morphing by undoing part of an encoder.",
-    "scope": "The star is the unknown state. Switching changes its container. Morphing changes how part of the container is built.",
-    "left": "One precious object, two ways to protect it",
-    "right": "Change the wrapping while preserving the star",
+    "scope": "Here k₁ records the first gauge measurement. The π-copy rule moves its effect to the four outputs numbered in red.",
     "author_names": "Jiaxin Huang, Sarah Meng Li, Lia Yeh, Aleks Kissinger, Michele Mosca, Michael Vasmer",
-    "keywords": "gauge fixing ZX-calculus"
+    "keywords": "gauge fixing ZX-calculus",
+    "caption": "When the first gauge measurement gives −1 (k₁ = 1), the correction acts on qubits 2, 3, 10, and 11.",
+    "figure": "Fig. 8(iv–v) · p. 15",
+    "page": 15
   },
   {
     "id": 8,
@@ -368,16 +375,17 @@
         "href": "#role-spidercss"
       }
     ],
-    "alt": "A patchwork quilt sits in a tangle of thread. The mouse stitches a seam between two finished squares.",
+    "alt": "Two ZX diagrams have seven outputs each. On the right, three teal nodes have each become a loop of four nodes.",
     "short": "SpiderCSS",
     "question": "Can we prepare a protected state without checking every fault pattern?",
     "problem": "A CSS state can be described by two families of checks, one using X operators and one using Z operators. In the seven-qubit Steane code, even logical zero is entangled. As the code grows, checking all possible combinations of faulty gates becomes expensive.",
     "idea": "We simplify the checks and draw them as a two-colour ZX diagram. We split large nodes into cat-state circuits and schedule their connections. Each rewrite preserves the guarantee that, within the fault budget, any undetected output error can be represented by at most one error per fault.",
-    "scope": "The quilt squares are smaller preparation circuits. The way we join them matters. The proof uses the paper’s CSS noise model.",
-    "left": "One large design is hard to check at once",
-    "right": "Assemble the pieces with protected seams",
+    "scope": "The two diagrams have the same fault behaviour under the CSS noise model used in this paper.",
     "author_names": "Boldizsár Poór, Andrey Boris Khesin, Sarah Meng Li, Benjamin Rodatz, John van de Wetering, Richie Yeung",
-    "keywords": "fault equivalence ZX-calculus stabiliser state preparation"
+    "keywords": "fault equivalence ZX-calculus stabiliser state preparation",
+    "caption": "SpiderCSS uses SpiderCat to turn each four-legged Z-spider into a loop of four three-legged spiders.",
+    "figure": "Fig. 5, step 1.3.2 · p. 9",
+    "page": 9
   },
   {
     "id": 9,
@@ -387,7 +395,7 @@
     "venue": "QPL 2026",
     "topic": "ftqc",
     "source": "https://arxiv.org/pdf/2603.05391",
-    "locator": "Definition 2.4, §§4–6, Propositions 5.2–5.4 and Theorem 5.5, Appendix B",
+    "locator": "Definition 5.2, §§4–6, Theorem 5.5, and Appendix C, Fig. 21",
     "links": [
       {
         "label": "arXiv",
@@ -430,16 +438,17 @@
         "href": "#role-spidercat"
       }
     ],
-    "alt": "The mouse inspects a frayed strand alongside a sleeping cat, then checks a network of yarn on pegs.",
+    "alt": "Twelve gold strokes mark edges of a graph fragment. The six boundary vertices are labelled A, B, C and their primed partners.",
     "short": "SpiderCat",
     "question": "Can two faults leave three errors without warning?",
     "problem": "A cat state is an equal superposition of all zeros and all ones. It helps measure a property shared by several qubits. An early fault can spread through later gates. How few CNOT gates can prepare the state while controlling this spread?",
-    "idea": "We mark the outputs on a graph. Cutting a connection models a fault. Flipping every bit leaves a cat state unchanged, so we count flips on the smaller side. If cutting in two places leaves three outputs on each side, two faults can cause three undetected flips. We rule out dangerous cuts and recover a circuit from a spanning tree.",
-    "scope": "A single snag can tug several loops. We look for sparse graphs that rule out dangerous cuts within the chosen fault budget.",
-    "left": "One snag pulls on several loops",
-    "right": "Which links keep a tear from spreading?",
+    "idea": "We mark outputs on a graph and model faults by cutting edges. Flipping every bit leaves a cat state unchanged, so we count flips on the smaller side of the cut. In a six-output example, if cutting two edges separates the outputs into two groups of three, two faults can leave three undetected flips.",
+    "scope": "For four faults, the Petersen graph obtained by identifying the three labelled pairs has 10 vertices and 12 marks. Their ratio, 5/6, is optimal.",
     "author_names": "Andrey Boris Khesin, Sarah Meng Li, Boldizsár Poór, Benjamin Rodatz, John van de Wetering, Richie Yeung",
-    "keywords": "GHZ fault equivalence ZX-calculus"
+    "keywords": "GHZ fault equivalence ZX-calculus",
+    "caption": "Each gold tick marks one output qubit. Identifying A, B, and C with their primed partners gives the Petersen graph.",
+    "figure": "Fig. 21 · p. 39",
+    "page": 39
   },
   {
     "id": 10,
@@ -478,50 +487,17 @@
         "href": "#role-routing"
       }
     ],
-    "alt": "Thread criss-crosses a patterned ribbon. On a pegboard the same positions are joined by a branching tree.",
+    "alt": "On a six-qubit grid the path 1–2–3–4–5 splits into 1–2–3, 3–4 and 4–5. Qubit 1 is the pivot.",
     "short": "Compiling Clifford+T circuits",
     "question": "Can we connect distant qubits without swapping them back and forth?",
     "problem": "Imagine three qubits in a row. A CNOT should flip the last bit when the first is one, leaving the middle bit unchanged. Only neighbours can interact. Swapping neighbouring states costs three CNOTs in the standard decomposition. Can we avoid those swaps?",
     "idea": "We split a Clifford+T circuit at Hadamard gates. In each section we record which parities receive a phase. A parity is a sum of bits modulo two. We connect the relevant qubits along a tree, compute the parities, apply their phases and restore the required output transformation.",
-    "scope": "The ribbon marks one section of the circuit. A branching tree connects the required locations while the qubit placement stays fixed.",
-    "left": "A pattern interrupted by long detours",
-    "right": "Rebuild a section along a branching tree",
+    "scope": "The filled circle marks the pivot, qubit 1. Each subtree on the right uses the matching edges on the left.",
     "author_names": "Vlad Gheorghiu, Jiaxin Huang, Sarah Meng Li, Michele Mosca, Priyanka Mukhopadhyay",
-    "keywords": "TCAD 2023 routing optimisation optimization"
-  },
-  {
-    "id": 11,
-    "number": "11",
-    "title": "A Three-Way Normal Form for Stabiliser Codes across ZX Diagrams, Circuits, and Tableaus",
-    "authors": "L. Yeh, J. Huang, A. Kissinger, S.M. Li, J. van de Wetering",
-    "venue": "QPL 2026 · Submission version",
-    "topic": "qec",
-    "source": "https://qpl2026.github.io/assets/submissions/non-final/qpl2026-paper187.pdf",
-    "locator": "QPL 2026 submission, Fig. 4, Def. 2.18, Theorems 4.1 and 5.1, Procedures 3–4 and §6.3",
-    "links": [
-      {
-        "label": "Recorded talk",
-        "href": "https://hva-uva.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=dcc6f13c-73aa-46c9-a4e0-b48a00c71383&start=1563.656377"
-      },
-      {
-        "label": "Related poster",
-        "href": "https://www.cl.cam.ac.uk/research/cascade/events/2026-11-24-posters/pdf/yeh1.pdf"
-      },
-      {
-        "label": "My contribution",
-        "href": "#role-normal-form"
-      }
-    ],
-    "alt": "A pencil sketch, a string outline and a gridded pattern depict a tabby. The mouse compares their outlines.",
-    "short": "Three views of a stabiliser code",
-    "question": "Do a drawing, a circuit and a table describe the same encoder?",
-    "problem": "Two encoders can put a qubit into the same protected subspace but disagree about which state means zero. Stabiliser checks specify the subspace. A complete tableau also records the logical X and Z operations and their signs. How can we translate between all three descriptions?",
-    "idea": "We rewrite the encoder’s ZX diagram to separate parity constraints from phases. This lets us extract a circuit and read off its checks and logical operators. To go back, we turn the tableau’s Pauli rows into projectors and restore the input wires.",
-    "scope": "The bow matters as much as the cat’s outline. To specify a Clifford encoder, we need the logical information as well as the checks.",
-    "left": "Three representations of one subject",
-    "right": "Find the structure they have in common",
-    "author_names": "Lia Yeh, Jiaxin Huang, Aleks Kissinger, Sarah Meng Li, John van de Wetering",
-    "keywords": "ZX-calculus stabilizer tableau"
+    "keywords": "TCAD 2023 routing optimisation optimization",
+    "caption": "The highlighted path connects qubits 1, 3, 4, and 5 via qubit 2. It splits into three subtrees.",
+    "figure": "Fig. 4 (tree and subtrees) · p. 26",
+    "page": 26
   },
   {
     "id": 12,
@@ -555,15 +531,16 @@
         "href": "#role-routing"
       }
     ],
-    "alt": "The mouse carries heavy parcels to cubbies. The pair rearrange the coloured labels above them instead.",
+    "alt": "Two five-wire circuits use six and three SWAPs respectively. The 1 ⊕ 9 output moves from the fifth wire to the fourth.",
     "short": "Dynamic qubit routing",
     "question": "Why move the outputs back if we know where they are?",
     "problem": "Suppose two answers arrive at opposite ends of the chip from where we expected them. A compiler can swap the qubits back or update its record of where each answer lives. Which work can we avoid by keeping track?",
     "idea": "A CNOT circuit maps input bits to sums modulo two. We write those sums in a binary matrix and simplify it until only a permutation remains. Our algorithm, PermRowCol, can choose a pivot off the diagonal, so each step can assign an output to a different physical qubit.",
-    "scope": "The parcels stay in their cubbies. Only their labels move. The compiler must carry the new locations into later gates or measurements.",
-    "left": "Moving every parcel back costs work",
-    "right": "Change the labels and track the new locations",
+    "scope": "Later gates and measurements must use the updated output locations.",
     "author_names": "Arianne Meijer-van de Griend, Sarah Meng Li",
-    "keywords": "PyZX PermRowCol"
+    "keywords": "PyZX PermRowCol",
+    "caption": "The numbers label qubits. Keeping the new order saves three SWAPs and cuts the CNOT count from 19 to 10.",
+    "figure": "Fig. 2(b–c) · p. 3",
+    "page": 3
   }
 ]
