@@ -674,19 +674,18 @@ section.page[hidden]{display:block!important}
 </a>
 <div class="poster-tools"><button class="poster-open" type="button" aria-label="Enlarge poster for SpiderCat">Enlarge</button><a href="assets/posters/SpiderCat.pdf?v=45d242c459a4" download="SpiderCat.pdf" aria-label="Download PDF for SpiderCat">Download PDF</a></div>
 </div><div class="event-info"><div class="links"><a href="#paper-9">Paper</a></div><ul><li><span><time datetime="2026-06-11">11 Jun 2026</time></span><span><a href="https://qec-conference.org/2026/schedule/">QEC 2026</a>, Santa Barbara, CA, USA. Board 66.</span></li></ul></div></div></details>
-<details class="appearance" id="poster-1"><summary><span class="year">2024</span><span>Repping CSS Codes in ZX: Stabilizer Tableaus, Encoder Circuits, and Code Transformations</span><span class="count">1 poster</span></summary><div class="dates"><ul><li><span>Jul 2024</span><span>The 21st International Conference on Quantum Physics and Logic (QPL 2024), Buenos Aires, Argentina.</span></li></ul></div></details>
 <details class="appearance" id="poster-2"><summary><span class="year">2024</span><span>Improving the Fidelity of CNOT Circuits on NISQ Hardware</span><span class="count">1 poster</span></summary><div class="dates with-poster"><div class="poster-view">
 <a class="poster-thumb" href="assets/posters/CNOT-Routing.webp?v=38339da0a737" aria-label="Enlarge poster for CNOT routing">
 <img data-src="assets/posters/CNOT-Routing.webp?v=38339da0a737" width="2123" height="3000" alt="Mapping CNOT circuits to noisy hardware, with routing examples and comparisons on IBM backends." decoding="async">
 </a>
 <div class="poster-tools"><button class="poster-open" type="button" aria-label="Enlarge poster for CNOT routing">Enlarge</button><a href="assets/posters/CNOT-Routing.pdf?v=bd07c44cf734" download="CNOT-Routing.pdf" aria-label="Download PDF for CNOT routing">Download PDF</a></div>
 </div><div class="event-info"><div class="links"><a href="#paper-4">Paper</a></div><ul><li><span>Jul 2024</span><span>QPL 2024, Buenos Aires, Argentina.</span></li></ul></div></div></details>
-<details class="appearance" id="poster-3"><summary><span class="year">2023–24</span><span>Pushing Through the Encoder: Graphical Derivations of Fault-Tolerant Operations on CSS Codes</span><span class="count">2 posters</span></summary><div class="dates with-poster"><div class="poster-view">
+<details class="appearance" id="poster-3"><summary><span class="year">2023–24</span><span>Pushing Through the Encoder: Graphical Derivations of Fault-Tolerant Operations on CSS Codes</span><span class="count">1 poster <br>3 events</span></summary><div class="dates with-poster"><div class="poster-view">
 <a class="poster-thumb" href="assets/posters/Pushing-Through-the-Encoder.webp?v=8b5aa906c9a8" aria-label="Enlarge poster for Pushing Through the Encoder">
 <img data-src="assets/posters/Pushing-Through-the-Encoder.webp?v=8b5aa906c9a8" width="2122" height="3000" alt="ZX diagrams showing how logical operations pass through CSS encoders, with worked examples." decoding="async">
 </a>
 <div class="poster-tools"><button class="poster-open" type="button" aria-label="Enlarge poster for Pushing Through the Encoder">Enlarge</button><a href="assets/posters/Pushing-Through-the-Encoder.pdf?v=d9fc0ad4557f" download="Pushing-Through-the-Encoder.pdf" aria-label="Download PDF for Pushing Through the Encoder">Download PDF</a></div>
-</div><div class="event-info"><ul><li><span>Jan 2024</span><span>The international conference on Quantum Information Processing (QIP), Taipei, Taiwan.</span></li><li><span>Oct 2023</span><span>The 6th International Conference on Quantum Error Correction (QEC 23), Sydney, Australia.</span></li></ul></div></div></details>
+</div><div class="event-info"><ul><li id="poster-1"><span>Jul 2024</span><span>The 21st International Conference on Quantum Physics and Logic (QPL 2024), Buenos Aires, Argentina. Presented as <em>Repping CSS Codes in ZX: Stabilizer Tableaus, Encoder Circuits, and Code Transformations</em>.</span></li><li><span>Jan 2024</span><span>The international conference on Quantum Information Processing (QIP), Taipei, Taiwan.</span></li><li><span>Oct 2023</span><span>The 6th International Conference on Quantum Error Correction (QEC 23), Sydney, Australia.</span></li></ul></div></div></details>
 <details class="appearance" id="poster-4"><summary><span class="year">2023–24</span><span>Graphical CSS Code Transformation Using ZX Calculus</span><span class="count">3 posters</span></summary><div class="dates with-poster"><div class="poster-view">
 <a class="poster-thumb" href="assets/posters/Graphical-CSS.webp?v=8e9e3d6216c3" aria-label="Enlarge poster for Graphical CSS code transformation">
 <img data-src="assets/posters/Graphical-CSS.webp?v=8e9e3d6216c3" width="2122" height="3000" alt="Geometric codes, Tanner graphs, and encoder circuits linked by ZX diagrams for CSS code transformations." decoding="async">
@@ -885,7 +884,9 @@ function saveView(){
  }catch(e){ /* Local readers can restrict history changes. */ }
 }
 function show(id,move=true){
- const dest=document.getElementById(id);
+ const linked=document.getElementById(id);
+ // Event links, including old poster URLs, open their parent entry.
+ const dest=linked?.closest('details.appearance')||linked;
  const target=dest&&dest.closest('.page')?dest:$('#about');
  const page=target.closest('.page');
  let saved=null;
@@ -898,7 +899,7 @@ function show(id,move=true){
   compact(saved?Boolean(saved.compact):false);
  }
  if(page.id==='talks'||page.id==='posters'){
-  if(saved?.opened)page.querySelectorAll('.appearance').forEach(d=>{d.open=saved.opened.includes(d.id)});
+  if(saved?.opened)page.querySelectorAll('.appearance').forEach(d=>{d.open=saved.opened.some(key=>document.getElementById(key)?.closest('details.appearance')===d)});
   else if(target.matches('details'))target.open=true;
  }
  document.title=page.id==='home'?'Sarah Meng Li · Research':page.querySelector('h1').textContent+' · Sarah Meng Li';

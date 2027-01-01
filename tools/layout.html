@@ -378,7 +378,9 @@ function saveView(){
  }catch(e){ /* Local readers can restrict history changes. */ }
 }
 function show(id,move=true){
- const dest=document.getElementById(id);
+ const linked=document.getElementById(id);
+ // Event links, including old poster URLs, open their parent entry.
+ const dest=linked?.closest('details.appearance')||linked;
  const target=dest&&dest.closest('.page')?dest:$('#about');
  const page=target.closest('.page');
  let saved=null;
@@ -391,7 +393,7 @@ function show(id,move=true){
   compact(saved?Boolean(saved.compact):false);
  }
  if(page.id==='talks'||page.id==='posters'){
-  if(saved?.opened)page.querySelectorAll('.appearance').forEach(d=>{d.open=saved.opened.includes(d.id)});
+  if(saved?.opened)page.querySelectorAll('.appearance').forEach(d=>{d.open=saved.opened.some(key=>document.getElementById(key)?.closest('details.appearance')===d)});
   else if(target.matches('details'))target.open=true;
  }
  document.title=page.id==='home'?'Sarah Meng Li · Research':page.querySelector('h1').textContent+' · Sarah Meng Li';
