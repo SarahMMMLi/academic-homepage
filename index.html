@@ -333,12 +333,12 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <div class="work" id="rewriting" data-pubs="1 2 3 6">
 <h3>Completeness and formal verification</h3>
 <div><p class="problem">Two Clifford circuits look different but do the same thing. Can a short list of local rules prove every such equality? How can we check the proof that the list is complete?</p>
-<details class="contribution" id="role-rewriting" open><summary aria-label="My contribution to completeness and verification">My contribution</summary><p>I led the work on dyadic orthogonal matrices and on complete rules for qutrit Clifford circuits. We extended those rules to all odd prime dimensions. I also set the research direction for EquaCert, where we checked completeness proofs in Agda.</p></details>
+<details class="contribution" id="role-rewriting" open><summary aria-label="My contribution to completeness and verification">My contribution</summary><p>I derived the relations for dyadic orthogonal matrices and proved them complete. For qutrit Clifford circuits, I adapted Selinger’s normal form and used it to prove completeness. I then developed a symplectic normal form and proved that 16 rules suffice in every odd prime dimension. I also set the research direction for EquaCert, where we checked completeness proofs in Agda.</p></details>
 <div class="links"><a href="#paper-3">Qutrits [3]</a><a href="#paper-2">Odd prime dimensions [2]</a><a href="#paper-1">EquaCert [1]</a><a href="#paper-6">Generators and relations [6]</a></div></div></div>
 <div class="work" id="synthesis" data-pubs="5">
 <h3>Exact synthesis of Toffoli–Hadamard circuits</h3>
 <div><p class="problem">Given a target matrix, can we build it exactly using Toffoli and Hadamard gates together with X and CNOT? How many gates will it take?</p>
-<details class="contribution" id="role-synthesis" open><summary aria-label="My contribution to exact synthesis">My contribution</summary><p>I led the project and wrote the paper. We used one reflection per column of the target matrix, so building an earlier column never makes a later one harder.</p></details>
+<details class="contribution" id="role-synthesis" open><summary aria-label="My contribution to exact synthesis">My contribution</summary><p>I led the project, developed both synthesis algorithms, and wrote the paper. The three-qubit method grew out of my honours thesis. For the general case, I adapted Kliuchnikov’s method to Toffoli–Hadamard circuits, using one Householder reflection per column of the target matrix.</p></details>
 <div class="links"><a href="#paper-5">Toffoli–Hadamard synthesis [5]</a></div></div></div>
 </section>
 <section class="area" id="nisq">
