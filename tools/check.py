@@ -245,7 +245,7 @@ def run(root):
         section = research.partition('<section class="area" id="'+area+'">')[2].partition('</section>')[0]
         pubs = {int(n) for ids in re.findall(r'data-pubs="([^"]+)"', section) for n in ids.split()}
         require(pubs == {n for n,t in assigned.items() if t == area}, 'Research and Papers disagree for '+area)
-    for label, count in [('talk',54), ('poster',8)]:
+    for label, count in [('talk',55), ('poster',8)]:
         require(page.counts[label] == count, 'Expected %d %s appearances, found %d' % (count,label,page.counts[label]))
     scripts = list(page.scripts)
     docs = {index:page}
