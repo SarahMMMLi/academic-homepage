@@ -68,14 +68,36 @@ def article(item):
 <p class="source-locations">{p['locator']}</p>
 </article>"""
 
+def appearances(name):
+    """Render the same on-demand poster in the event and poster listings."""
+    html = read('data/' + name + '.html')
+    for item in json.loads(read('data/poster-files.json')):
+        stem = item['file']
+        key = '@@poster:' + stem + '@@'
+        if key not in html:
+            continue
+        path = 'assets/posters/' + stem
+        thumb, pdf = artwork(path + '.webp'), artwork(path + '.pdf')
+        label = escape(item['label'])
+        alt = escape(item['alt'])
+        width, height = item['size']
+        html = html.replace(key, f"""<div class="poster-view">
+<a class="poster-thumb" href="{thumb}" aria-label="Enlarge poster for {label}">
+<img data-src="{thumb}" width="{width}" height="{height}" alt="{alt}" decoding="async">
+</a>
+<div class="poster-tools"><button class="poster-open" type="button" aria-label="Enlarge poster for {label}">Enlarge</button><a href="{pdf}" download="{stem}.pdf" aria-label="Download PDF for {label}">Download PDF</a></div>
+</div>""")
+    return html
+
+
 def main():
     papers = json.loads(read('data/papers.json'))
     assert len(set(p['id'] for p in papers)) == len(papers)
     # CV numbers are stable link targets, independent of publication order.
     papers.sort(key=lambda p: (p.get('featured', False), p['date']), reverse=True)
     html = read('tools/layout.html')
-    pieces = {'PROFILE':header(), 'SEARCH':read('tools/paper-search.js'), 'PAPERS': '\n'.join(map(article,papers)), 'TALKS':read('data/talks.html'),
-              'POSTERS':read('data/posters.html'), 'STYLES':read('tools/illustrations.css')}
+    pieces = {'PROFILE':header(), 'SEARCH':read('tools/paper-search.js'), 'PAPERS': '\n'.join(map(article,papers)), 'TALKS':appearances('talks'),
+              'POSTERS':appearances('posters'), 'STYLES':read('tools/illustrations.css')}
     for name,value in pieces.items():
         key = '@@'+name+'@@'
         assert html.count(key)==1, name

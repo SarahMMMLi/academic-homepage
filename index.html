@@ -282,6 +282,40 @@ nav .cv{min-width:44px;justify-content:center}
 .story figure>a{cursor:zoom-in}
 
 
+
+/* The event record and the poster share one expandable row. */
+.dates.with-poster{display:grid;grid-template-columns:minmax(0, min(42%,24rem)) minmax(0,1fr);align-items:start;gap:clamp(1.3rem,3vw,2.4rem);padding-bottom:1.55rem}
+.poster-view{min-width:0;display:flex;flex-direction:column;gap:.45rem}
+.poster-thumb{display:block;cursor:zoom-in;background:white;box-shadow:0 1px 5px #34241122;outline:1px solid var(--rule)}
+.poster-thumb:focus-visible{outline:3px solid #bf7731}
+.poster-thumb img{display:block;width:100%;height:auto}
+.poster-tools,.poster-bar{display:flex;align-items:center;justify-content:space-between;font-size:.95rem;gap:.8rem}
+.poster-tools a,.poster-tools button,.poster-bar a,.poster-bar button{display:inline-flex;align-items:center;min-height:44px;font-weight:550;white-space:nowrap}
+.poster-tools .poster-open:before{content:'＋';font-size:1.05rem;margin-right:.27rem}
+.poster-tools a:before{content:'↓';font-size:1.12rem;margin-right:.35rem}
+.poster-tools{order:-1}
+.event-info .links{margin:0;min-height:44px}
+.event-info ul{margin:.35rem 0 0}
+.event-info .links+ul{border-top:1px solid var(--rule);padding-top:.6rem}
+#poster-reader{width:min(96vw,1200px);max-width:100%;height:94vh;height:94dvh;max-height:100%;padding:0;border:0;border-radius:6px;overflow:hidden;color:var(--ink);background:var(--paper)}
+#poster-reader[open]{display:flex;flex-direction:column}
+#poster-reader::backdrop{background:#211b16ba}
+html:has(#poster-reader[open]){overflow:hidden}
+.poster-bar{padding:.32rem 1rem;flex:none;border-bottom:1px solid var(--rule)}
+.poster-bar a{margin-right:auto}
+.poster-scroll{flex:auto;min-height:0;overflow:auto;overscroll-behavior:contain;background:#e6e1d9;scrollbar-gutter:stable both-edges}
+.poster-scroll img{display:block;margin:auto;width:100%;max-width:none;cursor:zoom-in;height:auto}
+.poster-scroll.zoomed img{width:var(--poster-width);cursor:zoom-out}
+@media(min-width:761px) and (max-width:1000px){.dates.with-poster{padding-left:0}}
+@media(max-width:760px){
+ .dates.with-poster{grid-template-columns:minmax(0,1fr);gap:.85rem;padding-left:0}
+ .poster-view{width:min(100%,25rem);justify-self:center;gap:.2rem}
+ .poster-bar{padding:.2rem .75rem;gap:.6rem;font-size:.9rem}
+ #poster-reader{width:100%;height:100vh;height:100dvh;border-radius:0}
+ .event-info .links+ul{border-top:0;padding:0}
+}
+@media print{.poster-tools,#poster-reader{display:none!important}}
+
 </style>
 <noscript><style>
 section.page[hidden],#poster-list[hidden]{display:block!important}
@@ -364,7 +398,7 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <h3>CAT states</h3>
 <div><p class="problem">A fault early in preparation can spread through later gates. How few CNOTs do we need to prepare a CAT state while tolerating a given number of faults?</p>
 <details class="contribution" id="role-spidercat" open><summary aria-label="My contribution to CAT states">My contribution</summary><p>I co-designed SpiderCat, contributed to the proofs and optimisation, and helped write the paper. Boldizsár Poór implemented the software. We translated the problem of error propagation into a search for graphs with no dangerous cuts.</p></details>
-<div class="links"><a href="#paper-9">SpiderCat [9]</a><a href="#talk-4">Talks and slides</a></div></div></div>
+<div class="links"><a href="#paper-9">SpiderCat [9]</a><a href="#talk-4">Talks and slides</a><a href="#poster-6">Poster</a></div></div></div>
 <div class="work" id="spidercss" data-pubs="8">
 <h3>CSS states</h3>
 <div><p class="problem">Suppose we want to prepare a logical zero in a large CSS code. Can we build a fault-tolerant circuit directly, without searching through a huge space of possible circuits?</p>
@@ -593,31 +627,75 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </section>
 <section id="talks" class="page" hidden>
 <header class="intro"><h1>Talks &amp; posters</h1><p>Open a title for dates, venues, and materials.</p></header>
-<div id="kinds" class="filter" role="group" aria-label="Presentation type"><button data-kind="talk" aria-pressed="true">Talks</button><button data-kind="poster" aria-pressed="false">Posters</button></div>
+<div id="kinds" class="filter" role="group" aria-label="Presentation type"><button aria-controls="talk-list" data-kind="talk" aria-pressed="true">Talks</button><button id="posters" aria-controls="poster-list" data-kind="poster" aria-pressed="false">Posters</button></div>
 <div id="talk-list"><details class="appearance" id="talk-1"><summary><span class="year">2026–27</span><span>SpiderState: Scalable Fault-Tolerant CAT and CSS State Preparation</span><span class="count">4 talks</span></summary><div class="dates"><div class="links"><a href="#paper-9">SpiderCat</a><a href="#paper-8">SpiderCSS</a></div><ul><li><span>Mar 2027</span><span><a href="https://www.simis.cn/">SIMIS</a>, Shanghai, China. <em>Upcoming invited talk.</em></span></li><li><span>Mar 2027</span><span>Eastern Institute of Technology, Ningbo, China. <em>Upcoming invited talk.</em></span></li><li><span>Mar 2027</span><span>Tsinghua University, Beijing, China. <em>Upcoming invited talk.</em></span></li><li><span>Dec 2026</span><span>Rutgers QEC &amp; Beyond, Series Talk 45, online. <em>Invited talk.</em></span></li></ul></div></details>
 <details class="appearance" id="talk-16"><summary><span class="year">2027</span><span>EquaCert: Verifying Completeness Results for Quantum Circuits in Agda</span><span class="count">1 talk</span></summary><div class="dates"><div class="links"><a href="#paper-1">Paper</a></div><ul><li><span><time datetime="2027-01-12">12 Jan 2027</time></span><span><a href="https://popl27.sigplan.org/details/planqc-2027-papers/14/QCert-Verifying-Sixteen-Quantum-Circuit-Completeness-Results-in-One-Agda-Framework">PLanQC 2027</a> at POPL, Mexico City, Mexico. <em>Upcoming talk.</em></span></li></ul></div></details>
 <details class="appearance" id="talk-2"><summary><span class="year">2026</span><span>SpiderCSS: Scalable Fault-Tolerant CSS State Preparation</span><span class="count">2 talks</span></summary><div class="dates"><div class="links"><a href="#paper-8">Paper</a></div><ul><li><span>Nov 2026</span><span>Inria QEC Seminar, Inria de Paris, Paris, France. <em>Invited talk.</em></span></li><li><span><time datetime="2026-09-19">19 Sep 2026</time></span><span><a href="https://quantum-compilers.github.io/iwqc2026/iwqc26-schedule.pdf#page=1">IWQC 2026</a>, Toronto, Canada.</span></li></ul></div></details>
-<details class="appearance" id="talk-4"><summary><span class="year">2026</span><span>SpiderCat: Optimal Fault-Tolerant CAT State Preparation</span><span class="count">6 talks</span></summary><div class="dates"><div class="links"><a href="https://sarahmengli.com/s/SpiderCat-slides.pdf" target="_blank" rel="noopener noreferrer">Slides</a><a href="#paper-9">Paper</a><a href="https://boldar99.github.io/spidercat/" target="_blank" rel="noopener noreferrer">SpiderCat software</a></div><ul><li><span><time datetime="2026-09-19">19 Sep 2026</time></span><span><a href="https://quantum-compilers.github.io/iwqc2026/iwqc26-schedule.pdf#page=1">IWQC 2026</a>, Toronto, Canada.</span></li><li><span>Aug 2026</span><span>Fault-Tolerant Quantum Technologies, Benasque Science Center, Benasque, Spain.</span></li><li><span>Jul 2026</span><span>Automated Reasoning for Quantum Mechanics Workshop, Leiden, Netherlands.</span></li><li><span>Jun 2026</span><span>Inria. <em>Invited talk.</em></span></li><li><span>May 2026</span><span>QuSoft Junior Seminar, Amsterdam, Netherlands.</span></li><li><span>May 2026</span><span>aQa Seminar, Leiden, Netherlands.</span></li></ul></div></details>
+<details class="appearance" id="talk-4"><summary><span class="year">2026</span><span>SpiderCat: Optimal Fault-Tolerant CAT State Preparation</span><span class="count">6 talks</span></summary><div class="dates with-poster"><div class="poster-view">
+<a class="poster-thumb" href="assets/posters/SpiderCat.webp?v=57ecdd3847ae" aria-label="Enlarge poster for SpiderCat">
+<img data-src="assets/posters/SpiderCat.webp?v=57ecdd3847ae" width="2250" height="3000" alt="SpiderCat poster showing the graph construction, the fault model, and CNOT counts for preparing CAT states." decoding="async">
+</a>
+<div class="poster-tools"><button class="poster-open" type="button" aria-label="Enlarge poster for SpiderCat">Enlarge</button><a href="assets/posters/SpiderCat.pdf?v=45d242c459a4" download="SpiderCat.pdf" aria-label="Download PDF for SpiderCat">Download PDF</a></div>
+</div><div class="event-info"><div class="links"><a href="https://sarahmengli.com/s/SpiderCat-slides.pdf" target="_blank" rel="noopener noreferrer">Slides</a><a href="#paper-9">Paper</a><a href="https://boldar99.github.io/spidercat/" target="_blank" rel="noopener noreferrer">SpiderCat software</a></div><ul><li><span><time datetime="2026-09-19">19 Sep 2026</time></span><span><a href="https://quantum-compilers.github.io/iwqc2026/iwqc26-schedule.pdf#page=1">IWQC 2026</a>, Toronto, Canada.</span></li><li><span>Aug 2026</span><span>Fault-Tolerant Quantum Technologies, Benasque Science Center, Benasque, Spain.</span></li><li><span>Jul 2026</span><span>Automated Reasoning for Quantum Mechanics Workshop, Leiden, Netherlands.</span></li><li><span>Jun 2026</span><span>Inria. <em>Invited talk.</em></span></li><li><span>May 2026</span><span>QuSoft Junior Seminar, Amsterdam, Netherlands.</span></li><li><span>May 2026</span><span>aQa Seminar, Leiden, Netherlands.</span></li></ul></div></div></details>
 <details class="appearance" id="talk-3"><summary><span class="year">2026</span><span>A Complete and Natural Rule Set for Multi-Qudit Clifford Circuits in All Odd Prime Dimensions</span><span class="count">2 talks</span></summary><div class="dates"><div class="links"><a href="#paper-2">Paper</a></div><ul><li><span>Jun 2026</span><span>Logic in Quantum Computer Science (LIQCS), Inria de Paris, Paris, France.</span></li><li><span>May 2026</span><span>QuLunch @ QuSoft, Amsterdam, Netherlands.</span></li></ul></div></details>
 <details class="appearance" id="talk-5"><summary><span class="year">2025</span><span>Fault-Tolerant CSS State Preparation Using Distance-Preserving ZX Rewrites</span><span class="count">2 talks</span></summary><div class="dates"><ul><li><span>Dec 2025</span><span>QuLunch @ QuSoft, Amsterdam, Netherlands.</span></li><li><span>Nov 2025</span><span>Atlantic Category Theory (ATCAT) Seminar (virtual).</span></li></ul></div></details>
 <details class="appearance" id="talk-6"><summary><span class="year">2025</span><span>A Complete and Natural Rule Set for Multi-Qutrit Clifford Circuits</span><span class="count">3 talks</span></summary><div class="dates"><div class="links"><a href="https://drive.google.com/file/d/1nQWYLXOQ-81qu_QqpFjcOLTwM1az-Mfm/view?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a><a href="#paper-3">Paper</a></div><ul><li><span>Jul 2025</span><span>The 22nd International Conference on Quantum Physics and Logic, Varna, Bulgaria.</span></li><li><span>May 2025</span><span>QuLunch @ QuSoft, Amsterdam, Netherlands.</span></li><li><span>Mar 2025</span><span>ATCAT Seminar (virtual).</span></li></ul></div></details>
-<details class="appearance" id="talk-7"><summary><span class="year">2024</span><span>Improving the Fidelity of CNOT Circuits on NISQ Hardware</span><span class="count">6 talks</span></summary><div class="dates"><div class="links"><a href="https://sarahmengli.com/s/IWQC_2024_final_version.pdf" target="_blank" rel="noopener noreferrer">Slides</a><a href="#paper-4">Paper</a></div><ul><li><span>Oct 2024</span><span>QuSoft Junior Seminar, Amsterdam, Netherlands.</span></li><li><span>Sep 2024</span><span>The 6th International Workshop on Quantum Compilation, Berlin, Germany.</span></li><li><span>Jun 2024</span><span>Quantum Circuit Design Automation, Banff International Research Station, Canada.</span></li><li><span>Mar 2024</span><span>ATCAT Seminar (virtual).</span></li><li><span>Mar 2024</span><span>Institute for Quantum Computing (IQC) Seminar, Waterloo, Canada.</span></li><li><span>Mar 2024</span><span>Perimeter Institute Graduate Student Seminar, Waterloo, Canada.</span></li></ul></div></details>
+<details class="appearance" id="talk-7"><summary><span class="year">2024</span><span>Improving the Fidelity of CNOT Circuits on NISQ Hardware</span><span class="count">6 talks</span></summary><div class="dates with-poster"><div class="poster-view">
+<a class="poster-thumb" href="assets/posters/CNOT-Routing.webp?v=38339da0a737" aria-label="Enlarge poster for CNOT routing">
+<img data-src="assets/posters/CNOT-Routing.webp?v=38339da0a737" width="2123" height="3000" alt="Mapping CNOT circuits to noisy hardware, with routing examples and comparisons on IBM backends." decoding="async">
+</a>
+<div class="poster-tools"><button class="poster-open" type="button" aria-label="Enlarge poster for CNOT routing">Enlarge</button><a href="assets/posters/CNOT-Routing.pdf?v=bd07c44cf734" download="CNOT-Routing.pdf" aria-label="Download PDF for CNOT routing">Download PDF</a></div>
+</div><div class="event-info"><div class="links"><a href="https://sarahmengli.com/s/IWQC_2024_final_version.pdf" target="_blank" rel="noopener noreferrer">Slides</a><a href="#paper-4">Paper</a></div><ul><li><span>Oct 2024</span><span>QuSoft Junior Seminar, Amsterdam, Netherlands.</span></li><li><span>Sep 2024</span><span>The 6th International Workshop on Quantum Compilation, Berlin, Germany.</span></li><li><span>Jun 2024</span><span>Quantum Circuit Design Automation, Banff International Research Station, Canada.</span></li><li><span>Mar 2024</span><span>ATCAT Seminar (virtual).</span></li><li><span>Mar 2024</span><span>Institute for Quantum Computing (IQC) Seminar, Waterloo, Canada.</span></li><li><span>Mar 2024</span><span>Perimeter Institute Graduate Student Seminar, Waterloo, Canada.</span></li></ul></div></div></details>
 <details class="appearance" id="talk-8"><summary><span class="year">2024</span><span>Algebraic Methods in Quantum Compilation</span><span class="count">1 talk</span></summary><div class="dates"><ul><li><span>Jun 2024</span><span>IQC Seminar, Waterloo, Canada.</span></li></ul></div></details>
-<details class="appearance" id="talk-9"><summary><span class="year">2022–23</span><span>Graphical CSS Code Transformation Using ZX Calculus</span><span class="count">9 talks</span></summary><div class="dates"><div class="links"><a href="https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf" target="_blank" rel="noopener noreferrer">Slides</a><a href="#paper-7">Paper</a></div><ul><li><span>Nov 2023</span><span>NTT Research Group: Quantum Informative Theory Consortium (virtual).</span></li><li><span>Aug 2023</span><span>Institute for Advanced Study (IAS) -- Park City Mathematics Institute (PCMI) Graduate Summer School (GSS), Park City, US.</span></li><li><span>Jul 2023</span><span>The 20th International Conference on Quantum Physics and Logic, Paris, France.</span></li><li><span>May 2023</span><span>IQC Seminar, Waterloo, Canada.</span></li><li><span>Apr 2023</span><span>ATCAT Seminar, Halifax, Canada.</span></li><li><span>Feb 2023</span><span>Google CS Research Mentorship Program (CSRMP) Alumni Panel (virtual).</span></li><li><span>Feb 2023</span><span>QuSoft Seminar, Amsterdam, Netherlands.</span></li><li><span>Jan 2023</span><span>Canadian Graduate Quantum Conference, Waterloo, Canada.</span></li><li><span>Dec 2022</span><span>ATCAT seminar, Halifax, Canada.</span></li></ul></div></details>
+<details class="appearance" id="talk-9"><summary><span class="year">2022–23</span><span>Graphical CSS Code Transformation Using ZX Calculus</span><span class="count">9 talks</span></summary><div class="dates with-poster"><div class="poster-view">
+<a class="poster-thumb" href="assets/posters/Graphical-CSS.webp?v=8e9e3d6216c3" aria-label="Enlarge poster for Graphical CSS code transformation">
+<img data-src="assets/posters/Graphical-CSS.webp?v=8e9e3d6216c3" width="2122" height="3000" alt="Geometric codes, Tanner graphs, and encoder circuits linked by ZX diagrams for CSS code transformations." decoding="async">
+</a>
+<div class="poster-tools"><button class="poster-open" type="button" aria-label="Enlarge poster for Graphical CSS code transformation">Enlarge</button><a href="assets/posters/Graphical-CSS.pdf?v=9eb4c5c36657" download="Graphical-CSS.pdf" aria-label="Download PDF for Graphical CSS code transformation">Download PDF</a></div>
+</div><div class="event-info"><div class="links"><a href="https://sarahmengli.com/s/IQC_ZX_CSS-gmc5.pdf" target="_blank" rel="noopener noreferrer">Slides</a><a href="#paper-7">Paper</a></div><ul><li><span>Nov 2023</span><span>NTT Research Group: Quantum Informative Theory Consortium (virtual).</span></li><li><span>Aug 2023</span><span>Institute for Advanced Study (IAS) -- Park City Mathematics Institute (PCMI) Graduate Summer School (GSS), Park City, US.</span></li><li><span>Jul 2023</span><span>The 20th International Conference on Quantum Physics and Logic, Paris, France.</span></li><li><span>May 2023</span><span>IQC Seminar, Waterloo, Canada.</span></li><li><span>Apr 2023</span><span>ATCAT Seminar, Halifax, Canada.</span></li><li><span>Feb 2023</span><span>Google CS Research Mentorship Program (CSRMP) Alumni Panel (virtual).</span></li><li><span>Feb 2023</span><span>QuSoft Seminar, Amsterdam, Netherlands.</span></li><li><span>Jan 2023</span><span>Canadian Graduate Quantum Conference, Waterloo, Canada.</span></li><li><span>Dec 2022</span><span>ATCAT seminar, Halifax, Canada.</span></li></ul></div></div></details>
 <details class="appearance" id="talk-10"><summary><span class="year">2021–23</span><span>Improved Synthesis of Toffoli-Hadamard Circuits</span><span class="count">6 talks</span></summary><div class="dates"><div class="links"><a href="https://sarahmengli.com/s/PCMI_ImpSyn.pdf" target="_blank" rel="noopener noreferrer">Slides</a><a href="#paper-5">Paper</a></div><ul><li><span>Jul 2023</span><span>IAS-PCMI GSS, Park City, US.</span></li><li><span>Jul 2023</span><span>Reversible Computation, Giessen, Germany.</span></li><li><span>Apr 2023</span><span>ZX Seminar (virtual).</span></li><li><span>Mar 2023</span><span>PsiQuantum (virtual).</span></li><li><span>Aug 2022</span><span>IQC Seminar, Waterloo, Canada.</span></li><li><span>Mar 2021</span><span>Dalhousie Honours Seminar, Halifax, Canada.</span></li></ul></div></details>
 <details class="appearance" id="talk-11"><summary><span class="year">2022</span><span>Dynamic Qubit Allocation and Routing for Constrained Topologies by CNOT Circuit Re-synthesis</span><span class="count">2 talks</span></summary><div class="dates"><div class="links"><a href="#paper-12">Paper</a></div><ul><li><span>Aug 2022</span><span>IQC Seminar, Waterloo, Canada.</span></li><li><span>Jul 2022</span><span>The 19th International Conference on Quantum Physics and Logic, Oxford, UK.</span></li></ul></div></details>
 <details class="appearance" id="talk-12"><summary><span class="year">2021</span><span>Reducing the CNOT Count for Clifford+T Circuits on NISQ Architectures</span><span class="count">5 talks</span></summary><div class="dates"><div class="links"><a href="https://sarahmengli.com/s/red_cnot_PLDI_Li.pdf" target="_blank" rel="noopener noreferrer">Slides</a><a href="#paper-10">Paper</a></div><ul><li><span>Jul 2021</span><span>The 16th Conference on the Theory of Quantum Computation, Communication, and Cryptography (TQC 2021).</span></li><li><span>Jun 2021</span><span>The 3rd International Workshop on Quantum Resource Estimation (QRE), Valencia, Spain.</span></li><li><span>Jun 2021</span><span>The 2nd International Workshop on Programming Languages for Quantum Computing (PlanQC, PLDI Series).</span></li><li><span>Apr 2021</span><span>The 6th International Conference for Young Quantum Information Scientists (YQIS), Michigan, USA.</span></li><li><span>Apr 2021</span><span>ATCAT seminar, Halifax, Canada.</span></li></ul></div></details>
 <details class="appearance" id="talk-13"><summary><span class="year">2020–21</span><span>Generators and Relations for the Group Oₙ(ℤ[1/2])</span><span class="count">4 talks</span></summary><div class="dates"><div class="links"><a href="https://sarahmengli.com/s/intrel_QPL2021.pdf" target="_blank" rel="noopener noreferrer">Slides</a><a href="#paper-6">Paper</a></div><ul><li><span>Jun 2021</span><span>The 18th International Conference on Quantum Physics and Logic, Gdansk, Poland.</span></li><li><span>Sep 2020</span><span>The 4th International Workshop on Quantum Compilation, Cambridge, UK.</span></li><li><span>Aug 2020</span><span>IQC Mathematics and Computer Science Seminar, UW, Waterloo, Canada.</span></li><li><span>Jul 2020</span><span>ZX Calculus Seminar, University of Oxford, Oxford, UK.</span></li></ul></div></details>
 <details class="appearance" id="talk-14"><summary><span class="year">2019–20</span><span>Number Theoretic Perspectives on Integral Clifford+T circuits</span><span class="count">3 talks</span></summary><div class="dates"><ul><li><span>Nov 2020</span><span>ATCAT Seminar, Halifax, Canada.</span></li><li><span>Oct 2019</span><span>Science Atlantic 2019 Conference for Mathematics, Statistics, and Computer Science, Halifax, Canada.</span></li><li><span>Oct 2019</span><span>Dalhousie Honours Seminar, Halifax, Canada.</span></li></ul></div></details>
 <details class="appearance" id="talk-15"><summary><span class="year">2019</span><span>Insights on the Decision Table: A Case Study of Bay of Fundy Sea scallop Fishery</span><span class="count">1 talk</span></summary><div class="dates"><ul><li><span>Feb 2019</span><span>Applied Fishery Data Analytics Workshop, Bedford Institute of Oceanography, Dartmouth, Canada.</span></li></ul></div></details>
-</div><div id="poster-list" hidden><details class="appearance" id="poster-6"><summary><span class="year">2026</span><span>SpiderCat: Optimal Fault-Tolerant CAT State Preparation</span><span class="count">1 poster</span></summary><div class="dates"><div class="links"><a href="#paper-9">Paper</a><a href="https://sarahmengli.com/s/SpiderCat-Print-Ready.pdf" target="_blank" rel="noopener noreferrer">Poster PDF</a></div><ul><li><span><time datetime="2026-06-11">11 Jun 2026</time></span><span><a href="https://qec-conference.org/2026/schedule/">QEC 2026</a>, Santa Barbara, CA, USA. Board 66.</span></li></ul></div></details>
+</div><div id="poster-list" hidden><details class="appearance" id="poster-6"><summary><span class="year">2026</span><span>SpiderCat: Optimal Fault-Tolerant CAT State Preparation</span><span class="count">1 poster</span></summary><div class="dates with-poster"><div class="poster-view">
+<a class="poster-thumb" href="assets/posters/SpiderCat.webp?v=57ecdd3847ae" aria-label="Enlarge poster for SpiderCat">
+<img data-src="assets/posters/SpiderCat.webp?v=57ecdd3847ae" width="2250" height="3000" alt="SpiderCat poster showing the graph construction, the fault model, and CNOT counts for preparing CAT states." decoding="async">
+</a>
+<div class="poster-tools"><button class="poster-open" type="button" aria-label="Enlarge poster for SpiderCat">Enlarge</button><a href="assets/posters/SpiderCat.pdf?v=45d242c459a4" download="SpiderCat.pdf" aria-label="Download PDF for SpiderCat">Download PDF</a></div>
+</div><div class="event-info"><div class="links"><a href="#paper-9">Paper</a></div><ul><li><span><time datetime="2026-06-11">11 Jun 2026</time></span><span><a href="https://qec-conference.org/2026/schedule/">QEC 2026</a>, Santa Barbara, CA, USA. Board 66.</span></li></ul></div></div></details>
 <details class="appearance" id="poster-1"><summary><span class="year">2024</span><span>Repping CSS Codes in ZX: Stabilizer Tableaus, Encoder Circuits, and Code Transformations</span><span class="count">1 poster</span></summary><div class="dates"><ul><li><span>Jul 2024</span><span>The 21st International Conference on Quantum Physics and Logic (QPL 2024), Buenos Aires, Argentina.</span></li></ul></div></details>
-<details class="appearance" id="poster-2"><summary><span class="year">2024</span><span>Improving the Fidelity of CNOT Circuits on NISQ Hardware</span><span class="count">1 poster</span></summary><div class="dates"><div class="links"><a href="#paper-4">Paper</a><a href="https://sarahmengli.com/s/QPL_routing_2024_v2.pdf" target="_blank" rel="noopener noreferrer">Poster PDF</a></div><ul><li><span>Jul 2024</span><span>QPL 2024, Buenos Aires, Argentina.</span></li></ul></div></details>
-<details class="appearance" id="poster-3"><summary><span class="year">2023–24</span><span>Pushing Through the Encoder: Graphical Derivations of Fault-Tolerant Operations on CSS Codes</span><span class="count">2 posters</span></summary><div class="dates"><ul><li><span>Jan 2024</span><span>The international conference on Quantum Information Processing (QIP), Taipei, Taiwan.</span></li><li><span>Oct 2023</span><span>The 6th International Conference on Quantum Error Correction (QEC 23), Sydney, Australia.</span></li></ul></div></details>
-<details class="appearance" id="poster-4"><summary><span class="year">2023–24</span><span>Graphical CSS Code Transformation Using ZX Calculus</span><span class="count">3 posters</span></summary><div class="dates"><div class="links"><a href="#paper-7">Paper</a><a href="https://sarahmengli.com/s/ZX-CSSPoster.pdf" target="_blank" rel="noopener noreferrer">Poster PDF</a></div><ul><li><span>Jan 2024</span><span>The international conference on Quantum Information Processing (QIP), Taipei, Taiwan.</span></li><li><span>Oct 2023</span><span>QEC 23, Sydney, Australia.</span></li><li><span>May 2023</span><span>IQC Graduate Student Conference 2023, Waterloo, Canada.</span></li></ul></div></details>
-<details class="appearance" id="poster-5"><summary><span class="year">2022</span><span>Improved Synthesis for Integral Clifford+T Circuits</span><span class="count">1 poster</span></summary><div class="dates"><div class="links"><a href="https://sarahmengli.com/s/VCQ_2022_Poster.pdf" target="_blank" rel="noopener noreferrer">Poster</a></div><ul><li><span>Sep 2022</span><span>Vienna Center for Quantum Science and Technology, Vienna, Austria.</span></li></ul></div></details>
+<details class="appearance" id="poster-2"><summary><span class="year">2024</span><span>Improving the Fidelity of CNOT Circuits on NISQ Hardware</span><span class="count">1 poster</span></summary><div class="dates with-poster"><div class="poster-view">
+<a class="poster-thumb" href="assets/posters/CNOT-Routing.webp?v=38339da0a737" aria-label="Enlarge poster for CNOT routing">
+<img data-src="assets/posters/CNOT-Routing.webp?v=38339da0a737" width="2123" height="3000" alt="Mapping CNOT circuits to noisy hardware, with routing examples and comparisons on IBM backends." decoding="async">
+</a>
+<div class="poster-tools"><button class="poster-open" type="button" aria-label="Enlarge poster for CNOT routing">Enlarge</button><a href="assets/posters/CNOT-Routing.pdf?v=bd07c44cf734" download="CNOT-Routing.pdf" aria-label="Download PDF for CNOT routing">Download PDF</a></div>
+</div><div class="event-info"><div class="links"><a href="#paper-4">Paper</a></div><ul><li><span>Jul 2024</span><span>QPL 2024, Buenos Aires, Argentina.</span></li></ul></div></div></details>
+<details class="appearance" id="poster-3"><summary><span class="year">2023–24</span><span>Pushing Through the Encoder: Graphical Derivations of Fault-Tolerant Operations on CSS Codes</span><span class="count">2 posters</span></summary><div class="dates with-poster"><div class="poster-view">
+<a class="poster-thumb" href="assets/posters/Pushing-Through-the-Encoder.webp?v=8b5aa906c9a8" aria-label="Enlarge poster for Pushing Through the Encoder">
+<img data-src="assets/posters/Pushing-Through-the-Encoder.webp?v=8b5aa906c9a8" width="2122" height="3000" alt="ZX diagrams showing how logical operations pass through CSS encoders, with worked examples." decoding="async">
+</a>
+<div class="poster-tools"><button class="poster-open" type="button" aria-label="Enlarge poster for Pushing Through the Encoder">Enlarge</button><a href="assets/posters/Pushing-Through-the-Encoder.pdf?v=d9fc0ad4557f" download="Pushing-Through-the-Encoder.pdf" aria-label="Download PDF for Pushing Through the Encoder">Download PDF</a></div>
+</div><div class="event-info"><ul><li><span>Jan 2024</span><span>The international conference on Quantum Information Processing (QIP), Taipei, Taiwan.</span></li><li><span>Oct 2023</span><span>The 6th International Conference on Quantum Error Correction (QEC 23), Sydney, Australia.</span></li></ul></div></div></details>
+<details class="appearance" id="poster-4"><summary><span class="year">2023–24</span><span>Graphical CSS Code Transformation Using ZX Calculus</span><span class="count">3 posters</span></summary><div class="dates with-poster"><div class="poster-view">
+<a class="poster-thumb" href="assets/posters/Graphical-CSS.webp?v=8e9e3d6216c3" aria-label="Enlarge poster for Graphical CSS code transformation">
+<img data-src="assets/posters/Graphical-CSS.webp?v=8e9e3d6216c3" width="2122" height="3000" alt="Geometric codes, Tanner graphs, and encoder circuits linked by ZX diagrams for CSS code transformations." decoding="async">
+</a>
+<div class="poster-tools"><button class="poster-open" type="button" aria-label="Enlarge poster for Graphical CSS code transformation">Enlarge</button><a href="assets/posters/Graphical-CSS.pdf?v=9eb4c5c36657" download="Graphical-CSS.pdf" aria-label="Download PDF for Graphical CSS code transformation">Download PDF</a></div>
+</div><div class="event-info"><div class="links"><a href="#paper-7">Paper</a></div><ul><li><span>Jan 2024</span><span>The international conference on Quantum Information Processing (QIP), Taipei, Taiwan.</span></li><li><span>Oct 2023</span><span>QEC 23, Sydney, Australia.</span></li><li><span>May 2023</span><span>IQC Graduate Student Conference 2023, Waterloo, Canada.</span></li></ul></div></div></details>
+<details class="appearance" id="poster-5"><summary><span class="year">2022</span><span>Improved Synthesis for Integral Clifford+T Circuits</span><span class="count">1 poster</span></summary><div class="dates with-poster"><div class="poster-view">
+<a class="poster-thumb" href="assets/posters/VCQ-2022.webp?v=7debbcc19942" aria-label="Enlarge poster for VCQ 2022">
+<img data-src="assets/posters/VCQ-2022.webp?v=7debbcc19942" width="2119" height="3000" alt="Improved Synthesis of Restricted Clifford+T Circuits. The VCQ poster compares local and global synthesis algorithms." decoding="async">
+</a>
+<div class="poster-tools"><button class="poster-open" type="button" aria-label="Enlarge poster for VCQ 2022">Enlarge</button><a href="assets/posters/VCQ-2022.pdf?v=624a0615a66d" download="VCQ-2022.pdf" aria-label="Download PDF for VCQ 2022">Download PDF</a></div>
+</div><div class="event-info"><ul><li><span>Sep 2022</span><span>Vienna Center for Quantum Science and Technology, Vienna, Austria.</span></li></ul></div></div></details>
 </div>
 </section>
+<dialog id="poster-reader" aria-label="Poster preview">
+<div class="poster-bar"><a id="poster-save" download>Download PDF</a><button type="button" id="poster-zoom">Zoom in</button><button type="button" id="poster-close">Close ×</button></div>
+<div class="poster-scroll" tabindex="0" role="region" aria-label="Poster"><img id="poster-page" alt=""></div>
+</dialog>
 </main>
 <footer class="footer">
 <p class="site-credit">This website was created in close collaboration with <span class="credit-name"><strong>ChatGPT Astra 6.3</strong>,</span> which contributed to its design, implementation, and research illustrations.</p>
@@ -741,11 +819,67 @@ paperQuery.addEventListener('keydown',e=>{
 });
 topics.forEach(b=>b.onclick=()=>filter(b.dataset.filter));
 
+// Only request a poster when its event opens. The file stays cached on re-open.
+const posterReader=$('#poster-reader'), posterPage=$('#poster-page'), viewport=$('.poster-scroll');
+const zoom=$('#poster-zoom'), download=$('#poster-save');
+function posterSize(large,x=.5,y=0){
+ const px=(viewport.scrollLeft+x*viewport.clientWidth)/posterPage.clientWidth;
+ const py=(viewport.scrollTop+y*viewport.clientHeight)/posterPage.clientHeight;
+ viewport.classList.toggle('zoomed',large);
+ zoom.textContent=large?'Fit width':'Zoom in';
+ if(large){
+  viewport.scrollLeft=px*posterPage.clientWidth-x*viewport.clientWidth;
+  viewport.scrollTop=py*posterPage.clientHeight-y*viewport.clientHeight;
+ }else{
+  viewport.scrollTop=py*posterPage.clientHeight-y*viewport.clientHeight;
+ }
+}
+zoom.onclick=()=>posterSize(!viewport.classList.contains('zoomed'));
+posterPage.onclick=e=>{
+ const b=viewport.getBoundingClientRect();
+ posterSize(!viewport.classList.contains('zoomed'),(e.clientX-b.left)/viewport.clientWidth,(e.clientY-b.top)/viewport.clientHeight);
+};
+$('#poster-close').onclick=()=>posterReader.close();
+posterReader.onclick=e=>{if(e.target===posterReader)posterReader.close()};
+window.addEventListener('hashchange',()=>{if(posterReader.open)posterReader.close()});
+all('.poster-view').forEach(box=>{
+ const row=box.closest('details'), thumb=box.querySelector('.poster-thumb'), img=thumb.querySelector('img');
+ const file=box.querySelector('[download]'), open=box.querySelector('.poster-open');
+ function load(){if(row.open&&!img.hasAttribute('src'))img.src=img.dataset.src}
+ row.addEventListener('toggle',load);
+ load();
+ function enlarge(e){
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  if(!posterReader.showModal){if(e.currentTarget===open)thumb.click();return}
+  e.preventDefault();
+  posterPage.src=img.dataset.src;
+  posterPage.alt=img.alt;
+  posterPage.width=img.width;
+  posterPage.height=img.height;
+  posterReader.style.setProperty('--poster-width',img.getAttribute('width')+'px');
+  download.href=file.href;
+  download.download=file.download;
+  viewport.classList.remove('zoomed');
+  zoom.textContent='Zoom in';
+  posterReader.showModal();
+  viewport.scrollTo(0,0);
+  viewport.focus({preventScroll:true});
+ }
+ thumb.addEventListener('click',enlarge);
+ open.addEventListener('click',enlarge);
+});
+
 function kind(t){
  all('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===t)));
  $('#talk-list').hidden=t!=='talk';$('#poster-list').hidden=t!=='poster'
 }
-all('[data-kind]').forEach(b=>b.onclick=()=>kind(b.dataset.kind));
+all('[data-kind]').forEach(b=>b.onclick=()=>{
+ const id=b.dataset.kind==='poster'?'posters':'talks';
+ if(b.getAttribute('aria-pressed')==='true')return;
+ saveView();
+ try{history.pushState(null,'','#'+id)}catch(ignore){}
+ kind(b.dataset.kind);
+});
 function saveView(){
  try{
   history.replaceState({key:location.hash,y:window.scrollY,compact:$('#paperlist').classList.contains('compact'),filter:currentTopic,query:paperQuery.value,
@@ -766,7 +900,7 @@ function show(id,move=true){
   compact(saved?Boolean(saved.compact):false);
  }
  if(page.id==='talks'){
-  kind(saved?saved.kind:id.startsWith('poster-')?'poster':'talk');
+  kind(saved?saved.kind:(id==='posters'||id.startsWith('poster-'))?'poster':'talk');
   if(saved)all('.appearance').forEach(d=>{d.open=saved.opened.includes(d.id)});
   else if(target.matches('details'))target.open=true;
  }
@@ -774,11 +908,11 @@ function show(id,move=true){
  if(target.matches('.contribution'))target.open=true;
  if(!move)return;
  if(saved){window.scrollTo(0,saved.y);return}
- const destination=target.closest('.work')||target;
+ const destination=id==='posters'?page:target.closest('.work')||target;
  const focus=destination.querySelector('h1,h2,h3,summary')||destination;
  if(!focus.matches('summary'))focus.setAttribute('tabindex','-1');
  focus.focus({preventScroll:true});
- if(target===page||target.id==='about')window.scrollTo(0,0);
+ if(destination===page||target.id==='about')window.scrollTo(0,0);
  else destination.scrollIntoView({block:'start'});
 }
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));

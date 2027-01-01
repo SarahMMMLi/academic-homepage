@@ -14,6 +14,7 @@ html=re.sub(r'(assets/(?:originals|preview)/[0-9]+[.](?:png|webp))[?]v=[0-9a-f]{
 html=re.sub(r'<a href="assets/originals/\d+.png" download="[^"]+"[^>]*>[^<]*</a>','',html)
 html=re.sub(r'<a href="assets/originals/\d+.png" aria-label="HD artwork[^"]+"[^>]*>[^<]*</a>','',html)
 html=re.sub(r'<a href="assets/originals/(\d+).png" target="_blank" rel="noopener" aria-label="View full-resolution illustration for ([^"]+)">',r'<a class="enlarge" href="#art-dialog" aria-label="View full-resolution illustration for \2">',html)
+html=re.sub(r'(assets/posters/[A-Za-z0-9-]+[.](?:pdf|webp))[?]v=[0-9a-f]{12}',lambda m:data(m[1]),html)
 html=html.replace('assets/portrait.webp',data('assets/portrait.webp'))
 # Embed the reader in the offline edition using the site's existing hash navigation.
 cv=(ROOT/'cv.html').read_text(encoding='utf-8')

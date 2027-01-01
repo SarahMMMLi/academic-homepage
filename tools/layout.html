@@ -135,6 +135,40 @@ nav .cv{min-width:44px;justify-content:center}
 @media(max-width:420px){.profile{grid-template-columns:4.6rem minmax(0,1fr);column-gap:.8rem}.profile .links{font-size:.91rem;column-gap:.85rem}.links{column-gap:.95rem}.identity p{font-size:.9rem}.focus-title{gap:.8rem}}
 @media print{nav,.footer,.filter{display:none!important}.wrap{width:100%}.work,.appearance,.paper,.focus-area{break-inside:avoid}a{text-decoration:none}body{font-size:11pt}}
 @@STYLES@@
+
+/* The event record and the poster share one expandable row. */
+.dates.with-poster{display:grid;grid-template-columns:minmax(0, min(42%,24rem)) minmax(0,1fr);align-items:start;gap:clamp(1.3rem,3vw,2.4rem);padding-bottom:1.55rem}
+.poster-view{min-width:0;display:flex;flex-direction:column;gap:.45rem}
+.poster-thumb{display:block;cursor:zoom-in;background:white;box-shadow:0 1px 5px #34241122;outline:1px solid var(--rule)}
+.poster-thumb:focus-visible{outline:3px solid #bf7731}
+.poster-thumb img{display:block;width:100%;height:auto}
+.poster-tools,.poster-bar{display:flex;align-items:center;justify-content:space-between;font-size:.95rem;gap:.8rem}
+.poster-tools a,.poster-tools button,.poster-bar a,.poster-bar button{display:inline-flex;align-items:center;min-height:44px;font-weight:550;white-space:nowrap}
+.poster-tools .poster-open:before{content:'＋';font-size:1.05rem;margin-right:.27rem}
+.poster-tools a:before{content:'↓';font-size:1.12rem;margin-right:.35rem}
+.poster-tools{order:-1}
+.event-info .links{margin:0;min-height:44px}
+.event-info ul{margin:.35rem 0 0}
+.event-info .links+ul{border-top:1px solid var(--rule);padding-top:.6rem}
+#poster-reader{width:min(96vw,1200px);max-width:100%;height:94vh;height:94dvh;max-height:100%;padding:0;border:0;border-radius:6px;overflow:hidden;color:var(--ink);background:var(--paper)}
+#poster-reader[open]{display:flex;flex-direction:column}
+#poster-reader::backdrop{background:#211b16ba}
+html:has(#poster-reader[open]){overflow:hidden}
+.poster-bar{padding:.32rem 1rem;flex:none;border-bottom:1px solid var(--rule)}
+.poster-bar a{margin-right:auto}
+.poster-scroll{flex:auto;min-height:0;overflow:auto;overscroll-behavior:contain;background:#e6e1d9;scrollbar-gutter:stable both-edges}
+.poster-scroll img{display:block;margin:auto;width:100%;max-width:none;cursor:zoom-in;height:auto}
+.poster-scroll.zoomed img{width:var(--poster-width);cursor:zoom-out}
+@media(min-width:761px) and (max-width:1000px){.dates.with-poster{padding-left:0}}
+@media(max-width:760px){
+ .dates.with-poster{grid-template-columns:minmax(0,1fr);gap:.85rem;padding-left:0}
+ .poster-view{width:min(100%,25rem);justify-self:center;gap:.2rem}
+ .poster-bar{padding:.2rem .75rem;gap:.6rem;font-size:.9rem}
+ #poster-reader{width:100%;height:100vh;height:100dvh;border-radius:0}
+ .event-info .links+ul{border-top:0;padding:0}
+}
+@media print{.poster-tools,#poster-reader{display:none!important}}
+
 </style>
 <noscript><style>
 section.page[hidden],#poster-list[hidden]{display:block!important}
@@ -196,7 +230,7 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 <h3>CAT states</h3>
 <div><p class="problem">A fault early in preparation can spread through later gates. How few CNOTs do we need to prepare a CAT state while tolerating a given number of faults?</p>
 <details class="contribution" id="role-spidercat" open><summary aria-label="My contribution to CAT states">My contribution</summary><p>I co-designed SpiderCat, contributed to the proofs and optimisation, and helped write the paper. Boldizsár Poór implemented the software. We translated the problem of error propagation into a search for graphs with no dangerous cuts.</p></details>
-<div class="links"><a href="#paper-9">SpiderCat [9]</a><a href="#talk-4">Talks and slides</a></div></div></div>
+<div class="links"><a href="#paper-9">SpiderCat [9]</a><a href="#talk-4">Talks and slides</a><a href="#poster-6">Poster</a></div></div></div>
 <div class="work" id="spidercss" data-pubs="8">
 <h3>CSS states</h3>
 <div><p class="problem">Suppose we want to prepare a logical zero in a large CSS code. Can we build a fault-tolerant circuit directly, without searching through a huge space of possible circuits?</p>
@@ -228,9 +262,13 @@ section.page[hidden],#poster-list[hidden]{display:block!important}
 </section>
 <section id="talks" class="page" hidden>
 <header class="intro"><h1>Talks &amp; posters</h1><p>Open a title for dates, venues, and materials.</p></header>
-<div id="kinds" class="filter" role="group" aria-label="Presentation type"><button data-kind="talk" aria-pressed="true">Talks</button><button data-kind="poster" aria-pressed="false">Posters</button></div>
+<div id="kinds" class="filter" role="group" aria-label="Presentation type"><button aria-controls="talk-list" data-kind="talk" aria-pressed="true">Talks</button><button id="posters" aria-controls="poster-list" data-kind="poster" aria-pressed="false">Posters</button></div>
 <div id="talk-list">@@TALKS@@</div><div id="poster-list" hidden>@@POSTERS@@</div>
 </section>
+<dialog id="poster-reader" aria-label="Poster preview">
+<div class="poster-bar"><a id="poster-save" download>Download PDF</a><button type="button" id="poster-zoom">Zoom in</button><button type="button" id="poster-close">Close ×</button></div>
+<div class="poster-scroll" tabindex="0" role="region" aria-label="Poster"><img id="poster-page" alt=""></div>
+</dialog>
 </main>
 <footer class="footer">
 <p class="site-credit">This website was created in close collaboration with <span class="credit-name"><strong>ChatGPT Astra 6.3</strong>,</span> which contributed to its design, implementation, and research illustrations.</p>
@@ -268,11 +306,67 @@ function compact(on){
 }
 $('#compact').onclick=()=>compact(!$('#paperlist').classList.contains('compact'));
 @@SEARCH@@
+// Only request a poster when its event opens. The file stays cached on re-open.
+const posterReader=$('#poster-reader'), posterPage=$('#poster-page'), viewport=$('.poster-scroll');
+const zoom=$('#poster-zoom'), download=$('#poster-save');
+function posterSize(large,x=.5,y=0){
+ const px=(viewport.scrollLeft+x*viewport.clientWidth)/posterPage.clientWidth;
+ const py=(viewport.scrollTop+y*viewport.clientHeight)/posterPage.clientHeight;
+ viewport.classList.toggle('zoomed',large);
+ zoom.textContent=large?'Fit width':'Zoom in';
+ if(large){
+  viewport.scrollLeft=px*posterPage.clientWidth-x*viewport.clientWidth;
+  viewport.scrollTop=py*posterPage.clientHeight-y*viewport.clientHeight;
+ }else{
+  viewport.scrollTop=py*posterPage.clientHeight-y*viewport.clientHeight;
+ }
+}
+zoom.onclick=()=>posterSize(!viewport.classList.contains('zoomed'));
+posterPage.onclick=e=>{
+ const b=viewport.getBoundingClientRect();
+ posterSize(!viewport.classList.contains('zoomed'),(e.clientX-b.left)/viewport.clientWidth,(e.clientY-b.top)/viewport.clientHeight);
+};
+$('#poster-close').onclick=()=>posterReader.close();
+posterReader.onclick=e=>{if(e.target===posterReader)posterReader.close()};
+window.addEventListener('hashchange',()=>{if(posterReader.open)posterReader.close()});
+all('.poster-view').forEach(box=>{
+ const row=box.closest('details'), thumb=box.querySelector('.poster-thumb'), img=thumb.querySelector('img');
+ const file=box.querySelector('[download]'), open=box.querySelector('.poster-open');
+ function load(){if(row.open&&!img.hasAttribute('src'))img.src=img.dataset.src}
+ row.addEventListener('toggle',load);
+ load();
+ function enlarge(e){
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  if(!posterReader.showModal){if(e.currentTarget===open)thumb.click();return}
+  e.preventDefault();
+  posterPage.src=img.dataset.src;
+  posterPage.alt=img.alt;
+  posterPage.width=img.width;
+  posterPage.height=img.height;
+  posterReader.style.setProperty('--poster-width',img.getAttribute('width')+'px');
+  download.href=file.href;
+  download.download=file.download;
+  viewport.classList.remove('zoomed');
+  zoom.textContent='Zoom in';
+  posterReader.showModal();
+  viewport.scrollTo(0,0);
+  viewport.focus({preventScroll:true});
+ }
+ thumb.addEventListener('click',enlarge);
+ open.addEventListener('click',enlarge);
+});
+
 function kind(t){
  all('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===t)));
  $('#talk-list').hidden=t!=='talk';$('#poster-list').hidden=t!=='poster'
 }
-all('[data-kind]').forEach(b=>b.onclick=()=>kind(b.dataset.kind));
+all('[data-kind]').forEach(b=>b.onclick=()=>{
+ const id=b.dataset.kind==='poster'?'posters':'talks';
+ if(b.getAttribute('aria-pressed')==='true')return;
+ saveView();
+ try{history.pushState(null,'','#'+id)}catch(ignore){}
+ kind(b.dataset.kind);
+});
 function saveView(){
  try{
   history.replaceState({key:location.hash,y:window.scrollY,compact:$('#paperlist').classList.contains('compact'),filter:currentTopic,query:paperQuery.value,
@@ -293,7 +387,7 @@ function show(id,move=true){
   compact(saved?Boolean(saved.compact):false);
  }
  if(page.id==='talks'){
-  kind(saved?saved.kind:id.startsWith('poster-')?'poster':'talk');
+  kind(saved?saved.kind:(id==='posters'||id.startsWith('poster-'))?'poster':'talk');
   if(saved)all('.appearance').forEach(d=>{d.open=saved.opened.includes(d.id)});
   else if(target.matches('details'))target.open=true;
  }
@@ -301,11 +395,11 @@ function show(id,move=true){
  if(target.matches('.contribution'))target.open=true;
  if(!move)return;
  if(saved){window.scrollTo(0,saved.y);return}
- const destination=target.closest('.work')||target;
+ const destination=id==='posters'?page:target.closest('.work')||target;
  const focus=destination.querySelector('h1,h2,h3,summary')||destination;
  if(!focus.matches('summary'))focus.setAttribute('tabindex','-1');
  focus.focus({preventScroll:true});
- if(target===page||target.id==='about')window.scrollTo(0,0);
+ if(destination===page||target.id==='about')window.scrollTo(0,0);
  else destination.scrollIntoView({block:'start'});
 }
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));

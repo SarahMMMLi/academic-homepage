@@ -1,0 +1,47 @@
+[
+  {
+    "file": "SpiderCat",
+    "label": "SpiderCat",
+    "alt": "SpiderCat poster showing the graph construction, the fault model, and CNOT counts for preparing CAT states.",
+    "size": [
+      2250,
+      3000
+    ]
+  },
+  {
+    "file": "CNOT-Routing",
+    "label": "CNOT routing",
+    "alt": "Mapping CNOT circuits to noisy hardware, with routing examples and comparisons on IBM backends.",
+    "size": [
+      2123,
+      3000
+    ]
+  },
+  {
+    "file": "Pushing-Through-the-Encoder",
+    "label": "Pushing Through the Encoder",
+    "alt": "ZX diagrams showing how logical operations pass through CSS encoders, with worked examples.",
+    "size": [
+      2122,
+      3000
+    ]
+  },
+  {
+    "file": "Graphical-CSS",
+    "label": "Graphical CSS code transformation",
+    "alt": "Geometric codes, Tanner graphs, and encoder circuits linked by ZX diagrams for CSS code transformations.",
+    "size": [
+      2122,
+      3000
+    ]
+  },
+  {
+    "file": "VCQ-2022",
+    "label": "VCQ 2022",
+    "alt": "Improved Synthesis of Restricted Clifford+T Circuits. The VCQ poster compares local and global synthesis algorithms.",
+    "size": [
+      2119,
+      3000
+    ]
+  }
+]
