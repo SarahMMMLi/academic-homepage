@@ -75,6 +75,7 @@
 .bio-copy strong{font-weight:650;color:var(--berry)}
 .bio-copy .lead strong{color:var(--blue)}
 .zoo a{font-weight:650}
+.zoo a strong{color:inherit}
 .gold-star{color:#bc7e09;display:inline-block;margin-right:.45em;font-size:1.08rem}
 #research{scroll-margin-top:1rem}
 @media(min-width:691px) and (max-width:1180px){

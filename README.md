@@ -12,7 +12,7 @@ I use algebraic number theory to study the structure of quantum circuit families
 
 I use ZX calculus to understand how quantum information flows through quantum protocols and to construct fault-tolerant circuits that implement them.
 
-I created and curate the [Quantum Circuit Zoo](https://qc-outreach.github.io/quantum-circuit-zoo/), an interactive guide to circuit synthesis, rewrite rules and open problems.
+In collaboration with ChatGPT Astra 6.3, I designed and created the [**Quantum Circuit Zoo**](https://qc-outreach.github.io/quantum-circuit-zoo/), an interactive guide to circuit synthesis, rewrite rules, and open problems.
 
 ## Research
 
