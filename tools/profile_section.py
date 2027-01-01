@@ -28,7 +28,7 @@ def header():
 <div class="portrait"><img id="photo" src="assets/portrait.webp" width="1504" height="1128" alt="Sarah Meng Li"></div>
 <div class="identity">
 <h1 id="name">Sarah Meng Li</h1>
-<p>PhD student in Computer Science <span>·</span> <span class="institution">University of Amsterdam, QuSoft &amp; CWI</span></p>
+<p>PhD student in Computer Science <span>·</span> <span class="institution">University of Amsterdam, QuSoft, and CWI</span></p>
 <div class="contacts" role="group" aria-label="Contact and profiles">{links}</div>
 </div>
 </header>
@@ -49,4 +49,4 @@ def guide_profile():
             dest='https://sarahmmmli.github.io/academic-homepage/'+dest
         return f'[{label}]({dest})'
     paragraphs=[re.sub(r'\[([^\]]+)\]\(([^)]+)\)',relink,s) for s in info['paragraphs']]
-    return ['PhD student in Computer Science · University of Amsterdam, QuSoft & CWI',links,'## About', *paragraphs, '## Research']
+    return ['PhD student in Computer Science · University of Amsterdam, QuSoft, and CWI',links,'## About', *paragraphs, '## Research']

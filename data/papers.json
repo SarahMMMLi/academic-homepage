@@ -49,7 +49,7 @@
     "date_kind": "preprint",
     "topic": "circuits",
     "source": "https://arxiv.org/pdf/2609.40106",
-    "locator": "Sections 1.1–1.2 and 2.2.4, Figure 3, Proposition 3.13, Theorems 4.4 and 4.10",
+    "locator": "Sections 1.1–1.2 and 2.2.4, Figure 3, Proposition 3.13, and Theorems 4.4 and 4.10",
     "links": [
       {
         "label": "arXiv",
@@ -92,7 +92,7 @@
     "date_kind": "proceedings",
     "topic": "circuits",
     "source": "https://arxiv.org/pdf/2508.14670",
-    "locator": "Figures 2–3, Proposition 3.9, Lemma 4.2, Proposition 4.3, Theorem 4.4 and Appendix E",
+    "locator": "Figures 2–3, Proposition 3.9, Lemma 4.2, Proposition 4.3, Theorem 4.4, and Appendix E",
     "links": [
       {
         "label": "arXiv",
@@ -139,7 +139,7 @@
     "date_kind": "preprint",
     "topic": "nisq",
     "source": "https://arxiv.org/pdf/2405.19891",
-    "locator": "§2.4.2, §3.3, Definition 3.3, §§4–5, pp. 22–23 and 28–42",
+    "locator": "§2.4.2, §3.3, Definition 3.3, and §§4–5 · pp. 22–23 and 28–42",
     "links": [
       {
         "label": "arXiv",
@@ -176,7 +176,7 @@
     "date_kind": "proceedings",
     "topic": "circuits",
     "source": "https://arxiv.org/pdf/2305.11305",
-    "locator": "§§4–5, Definition 12, Propositions 7 and 11",
+    "locator": "§§4–5, Definition 12, and Propositions 7 and 11",
     "links": [
       {
         "label": "arXiv",
@@ -218,7 +218,7 @@
     "date_kind": "proceedings",
     "topic": "circuits",
     "source": "https://arxiv.org/pdf/2106.01175",
-    "locator": "Definitions 2.3–2.6, Lemmas 3.1–3.4, Algorithm 1, Lemma 4.7 and Theorem 4.10",
+    "locator": "Definitions 2.3–2.6, Lemmas 3.1–3.4, Algorithm 1, Lemma 4.7, and Theorem 4.10",
     "links": [
       {
         "label": "arXiv",
@@ -261,7 +261,7 @@
     "date_kind": "proceedings",
     "topic": "qec",
     "source": "https://arxiv.org/pdf/2307.02437",
-    "locator": "§2.2, Lemma 2.1, §3 and §5, Figs. 6–8 (pp. 12–15)",
+    "locator": "§2.2, Lemma 2.1, §3, §5, and Figs. 6–8 (pp. 12–15)",
     "links": [
       {
         "label": "arXiv",
@@ -303,7 +303,7 @@
     "date_kind": "preprint",
     "topic": "ftqc",
     "source": "https://arxiv.org/pdf/2610.03714",
-    "locator": "§II.A–D, §III, Figs. 5–8, §V and Table I (pp. 18–20)",
+    "locator": "§II.A–D, §III, Figs. 5–8, §V, and Table I (pp. 18–20)",
     "links": [
       {
         "label": "arXiv",
@@ -381,7 +381,7 @@
         "keywords": "software source code python"
       }
     ],
-    "alt": "Twelve gold strokes mark edges of a graph fragment. The six boundary vertices are labelled A, B, C and their primed partners.",
+    "alt": "Twelve gold strokes mark edges of a graph fragment. The six boundary vertices are labelled A, B, C, and their primed partners.",
     "short": "SpiderCat",
     "question": "Can two faults leave three errors without warning?",
     "problem": "A CAT state is an equal superposition of all zeros and all ones. It helps measure a property shared by several qubits. An early fault can spread through later gates. How few CNOT gates can prepare the state while controlling this spread?",
@@ -403,7 +403,7 @@
     "date_kind": "journal",
     "topic": "nisq",
     "source": "https://arxiv.org/pdf/2011.12191",
-    "locator": "Figure 1, §§2.2–2.3, §§3–4, Algorithms 4–6, pp. 3 and 6–19",
+    "locator": "Figure 1, §§2.2–2.3, §§3–4, and Algorithms 4–6 · pp. 3 and 6–19",
     "links": [
       {
         "label": "arXiv",
@@ -424,11 +424,11 @@
         "keywords": "results dataset cnotcount"
       }
     ],
-    "alt": "On a six-qubit grid the path 1–2–3–4–5 splits into 1–2–3, 3–4 and 4–5. Qubit 1 is the pivot.",
+    "alt": "On a six-qubit grid the path 1–2–3–4–5 splits into 1–2–3, 3–4, and 4–5. Qubit 1 is the pivot.",
     "short": "Compiling Clifford+T circuits",
     "question": "Can we connect distant qubits without swapping them back and forth?",
     "problem": "Imagine three qubits in a row. A CNOT should flip the last bit when the first is one, leaving the middle bit unchanged. Only neighbours can interact. Swapping neighbouring states costs three CNOTs in the standard decomposition. Can we avoid those swaps?",
-    "idea": "We split a Clifford+T circuit at Hadamard gates. In each section we record which parities receive a phase. A parity is a sum of bits modulo two. We connect the relevant qubits along a tree, compute the parities, apply their phases and restore the required output transformation.",
+    "idea": "We split a Clifford+T circuit at Hadamard gates. In each section we record which parities receive a phase. A parity is a sum of bits modulo two. We connect the relevant qubits along a tree, compute the parities, apply their phases, and restore the required output transformation.",
     "scope": "The filled circle marks the pivot, qubit 1. Each subtree on the right uses the matching edges on the left.",
     "author_names": "Vlad Gheorghiu, Jiaxin Huang, Sarah Meng Li, Michele Mosca, Priyanka Mukhopadhyay",
     "keywords": "TCAD 2023 routing optimisation optimization",
@@ -446,7 +446,7 @@
     "date_kind": "proceedings",
     "topic": "nisq",
     "source": "https://arxiv.org/pdf/2205.00724",
-    "locator": "Figure 2, §§2.1–2.5, §3, Algorithm 1 and Appendix A, pp. 365–372 and 379–380",
+    "locator": "Figure 2, §§2.1–2.5, §3, Algorithm 1, and Appendix A · pp. 365–372 and 379–380",
     "links": [
       {
         "label": "arXiv",

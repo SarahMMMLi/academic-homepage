@@ -1,6 +1,6 @@
 # Sarah Meng Li
 
-PhD student in Computer Science · University of Amsterdam, QuSoft & CWI
+PhD student in Computer Science · University of Amsterdam, QuSoft, and CWI
 
 <a href="https://www.linkedin.com/in/sarah-li/" title="LinkedIn"><img width="34" height="34" src="assets/icons/linkedin.svg" alt="LinkedIn"></a> &nbsp; <a href="mailto:sarah.li@uva.nl" title="sarah.li@uva.nl"><img width="34" height="34" src="assets/icons/email.svg" alt="sarah.li@uva.nl"></a> &nbsp; <a href="https://scholar.google.com/citations?user=PvIx1RcAAAAJ&amp;hl=en" title="Google Scholar"><img width="34" height="34" src="assets/icons/googlescholar.svg" alt="Google Scholar"></a> &nbsp; <a href="https://x.com/SarahMMMLi" title="X"><img width="34" height="34" src="assets/icons/x.svg" alt="X"></a> &nbsp; <a href="https://www.youtube.com/@sarah-meng-li" title="YouTube"><img width="34" height="34" src="assets/icons/youtube.svg" alt="YouTube"></a> &nbsp; <a href="https://github.com/SarahMMMLi" title="GitHub"><img width="34" height="34" src="assets/icons/github.svg" alt="GitHub"></a> &nbsp; <a href="https://sarahmengli.com/" title="Personal website"><img width="34" height="34" src="assets/icons/website.svg" alt="Personal website"></a>
 
@@ -152,7 +152,7 @@ D. Kim, M. Kim, S.M. Li, M. Mosca
 
 ### Can we connect distant qubits without swapping them back and forth?
 
-[![On a six-qubit grid the path 1–2–3–4–5 splits into 1–2–3, 3–4 and 4–5. Qubit 1 is the pivot.](assets/preview/10.webp)](assets/originals/10.png)
+[![On a six-qubit grid the path 1–2–3–4–5 splits into 1–2–3, 3–4, and 4–5. Qubit 1 is the pivot.](assets/preview/10.webp)](assets/originals/10.png)
 
 The highlighted path connects qubits 1, 3, 4, and 5 via qubit 2. It splits into three subtrees. [Adapted from Fig. 4 (tree and subtrees) · p. 26](https://arxiv.org/pdf/2011.12191#page=26)
 
@@ -161,7 +161,7 @@ Imagine three qubits in a row. A CNOT should flip the last bit when the first is
 <details>
 <summary>How we approached it</summary>
 
-We split a Clifford+T circuit at Hadamard gates. In each section we record which parities receive a phase. A parity is a sum of bits modulo two. We connect the relevant qubits along a tree, compute the parities, apply their phases and restore the required output transformation.
+We split a Clifford+T circuit at Hadamard gates. In each section we record which parities receive a phase. A parity is a sum of bits modulo two. We connect the relevant qubits along a tree, compute the parities, apply their phases, and restore the required output transformation.
 
 The filled circle marks the pivot, qubit 1. Each subtree on the right uses the matching edges on the left.
 
@@ -240,7 +240,7 @@ B. Poór, A.B. Khesin, S.M. Li, B. Rodatz, J. van de Wetering, R. Yeung
 
 ### Can two faults leave three errors without warning?
 
-[![Twelve gold strokes mark edges of a graph fragment. The six boundary vertices are labelled A, B, C and their primed partners.](assets/preview/09.webp)](assets/originals/09.png)
+[![Twelve gold strokes mark edges of a graph fragment. The six boundary vertices are labelled A, B, C, and their primed partners.](assets/preview/09.webp)](assets/originals/09.png)
 
 Each gold tick marks one output qubit. Identifying A, B, and C with their primed partners gives the Petersen graph. [Adapted from Fig. 21 · p. 39](https://arxiv.org/pdf/2603.05391#page=39)
 
@@ -267,4 +267,4 @@ A.B. Khesin, S.M. Li, B. Poór, B. Rodatz, J. van de Wetering, R. Yeung
 
 ---
 
-[Search the papers and resources](https://sarahmmmli.github.io/academic-homepage/#papers). Try `SpiderCat slides`, `GitHub` or a coauthor’s name. See [editing and export notes](tools/EDITING.md).
+[Search the papers and resources](https://sarahmmmli.github.io/academic-homepage/#papers). Try `SpiderCat slides`, `GitHub`, or a coauthor’s name. See [editing and export notes](tools/EDITING.md).

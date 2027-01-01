@@ -24,7 +24,7 @@ def write_guide():
     out.append(f"## [{zoo[0]['label']}]({zoo[0]['href']})")
     for group in (zoo[1:4], zoo[4:]):
         out.append(' · '.join(f"[{entry['label']}]({entry['href']})" for entry in group))
-    out.extend(['---','[Search the papers and resources](https://sarahmmmli.github.io/academic-homepage/#papers). Try `SpiderCat slides`, `GitHub` or a coauthor’s name. See [editing and export notes](tools/EDITING.md).'])
+    out.extend(['---','[Search the papers and resources](https://sarahmmmli.github.io/academic-homepage/#papers). Try `SpiderCat slides`, `GitHub`, or a coauthor’s name. See [editing and export notes](tools/EDITING.md).'])
     (ROOT/'README.md').write_text('\n\n'.join(out)+'\n',encoding='utf-8')
 if __name__=='__main__':
     write_guide()

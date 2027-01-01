@@ -62,7 +62,7 @@ function filter(topic){
  $('#filter-status').textContent=count===1?'1 paper':count+' papers';
  $('#no-papers').hidden=count!==0;
  if(!count){
-  $('#search-hint').textContent=total?'This search matches papers in other topics.':'Try a surname, an arXiv ID or a resource such as slides or GitHub.';
+  $('#search-hint').textContent=total?'This search matches papers in other topics.':'Try a surname, an arXiv ID, or a resource such as slides or GitHub.';
   $('#reset-papers').textContent=total?'Search all topics':'Show all papers';
   $('#reset-papers').onclick=()=>{
    if(!total)paperQuery.value='';
